@@ -22,7 +22,7 @@ export default function ChapterDock({ activeSection }: ChapterDockProps) {
             key={ch.id}
             type="button"
             onClick={() => jumpTo(ch.id)}
-            className={`relative px-3.5 py-2 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
+            className={`relative px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
               isActive
                 ? 'bg-[#CC5731] text-white'
                 : 'text-[#A3BBC6] hover:text-[#F7F4EE] hover:bg-white/8'

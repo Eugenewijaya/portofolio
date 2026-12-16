@@ -306,7 +306,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
               onClick={() => onOpenStory(0)}
               className="text-[#E59856] hover:text-white font-bold transition"
             >
-              Putar IG Story
+              Putar Cerita Singkat
             </button>
             <a href="#hero" className="hover:text-white font-semibold transition">
               Kembali ke Atas ↑

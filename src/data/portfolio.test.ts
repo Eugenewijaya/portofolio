@@ -7,6 +7,7 @@ import {
   COLLAGE_ASSETS,
   CREATIVE_PROOF,
   DUAL_TRACKS,
+  PALUGADA_ROLES,
   PARTNER_LOGOS,
   PROFILE,
   PROJECTS,
@@ -19,12 +20,15 @@ import {
 const publicDir = resolve(process.cwd(), 'public')
 
 describe('portfolio data integrity & local asset existence', () => {
-  it('contains exact verified ratecard pricing and 4x revision quota', () => {
+  it('contains exact verified ratecard pricing, 4x revision quota, and zero Gemini Neon/Carbon codenames', () => {
     const videoCat = RATECARDS.find((c) => c.id === 'video')
     const webCat = RATECARDS.find((c) => c.id === 'web')
     expect(videoCat).toBeDefined()
     expect(webCat).toBeDefined()
-    expect(videoCat?.engineNote).toContain('Gemini Neon / Carbon')
+
+    const serialized = JSON.stringify({ PROFILE, DUAL_TRACKS, STUDIO_TOUR_STATIONS, RATECARDS, STORY_SLIDES })
+    expect(serialized.toLowerCase()).not.toContain('gemini neon')
+    expect(serialized.toLowerCase()).not.toContain('carbon')
 
     const videoPrices = videoCat?.packages.map((p) => p.price)
     expect(videoPrices).toContain('Rp 1.600.000')
@@ -48,7 +52,7 @@ describe('portfolio data integrity & local asset existence', () => {
     expect(REVISION_POLICY.major.webExamples.length).toBeGreaterThanOrEqual(3)
   })
 
-  it('verifies every referenced local asset (including halftone cutouts, Reels & partner logos) exists in public/', () => {
+  it('verifies every referenced local asset (including all 46 tech stack SVGs, halftone cutouts, Reels & partner logos) exists in public/', () => {
     const paths = [
       PROFILE.avatarStudio,
       PROFILE.avatarCandid,
@@ -76,11 +80,13 @@ describe('portfolio data integrity & local asset existence', () => {
     }
   })
 
-  it('has 7 chapters, 5 studio tour stations, 8 IG Story slides, 14 live GitHub projects & 8 real partner logos', () => {
+  it('has complete chapters, studio stations, full tech stack, roles, slides, projects & partner logos', () => {
     expect(CHAPTERS).toHaveLength(7)
     expect(STUDIO_TOUR_STATIONS).toHaveLength(5)
     expect(STORY_SLIDES).toHaveLength(8)
     expect(PROJECTS).toHaveLength(14)
     expect(PARTNER_LOGOS).toHaveLength(8)
+    expect(PALUGADA_ROLES.length).toBeGreaterThanOrEqual(5)
+    expect(BRAND_LOGOS.length).toBeGreaterThanOrEqual(40)
   })
 })

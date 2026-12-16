@@ -35,8 +35,8 @@ export function buildStoryReplyUrl(slideTitle: string, message: string): string 
   const safeSlide = sanitizeField(slideTitle, 80)
   const safeMsg = sanitizeField(message, 280)
   const text = safeMsg
-    ? `Hai Evid, habis lihat Story "${safeSlide}": ${safeMsg}`
-    : `Hai Evid, baru selesai swipe Story "${safeSlide}" di portofoliomu—yuk ngobrol!`
+    ? `Hai Evid, habis lihat bagian "${safeSlide}": ${safeMsg}`
+    : `Hai Evid, baru selesai baca "${safeSlide}" di portofoliomu—yuk ngobrol!`
   return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }
 

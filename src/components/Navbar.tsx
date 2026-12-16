@@ -77,7 +77,7 @@ export default function Navbar({ activeSection, onOpenStory, onOpenBooking }: Na
             className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#CC5731] hover:bg-[#B04422] active:scale-[0.98] text-white text-xs font-bold whitespace-nowrap transition min-h-[42px]"
           >
             <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-            <span>Quick Story</span>
+            <span>Cerita Singkat</span>
           </button>
 
           <button

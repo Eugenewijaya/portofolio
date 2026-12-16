@@ -1,7 +1,8 @@
 export interface BrandLogo {
   name: string
   file: string
-  group: 'dev' | 'creative'
+  group: 'frontend' | 'backend' | 'desktop' | 'creative'
+  role: string
 }
 
 export interface ProjectItem {
@@ -83,7 +84,7 @@ export const PROFILE = {
   tagline: 'A BOY WITH PALUGADA',
   roleHeadline: 'Full-Stack Developer & AI Social Media Video Editor',
   shortBio:
-    'Lulusan S1 Sistem Informasi STMIK Kuwera (IPK 3.88) yang sehari-hari bangun web & aplikasi beneran, sekaligus ngedit video sosmed bareng Gemini Neon/Carbon.',
+    'Lulusan S1 Sistem Informasi STMIK Kuwera (IPK 3.88) yang sehari-hari bangun web & aplikasi beneran, sekaligus ngedit konten video & motion buat media sosial.',
   location: 'Tangerang, Indonesia',
   email: 'evidwijaya@gmail.com',
   whatsappDisplay: '0895 2609 0649',
@@ -97,17 +98,25 @@ export const PROFILE = {
   avatarCandid: '/evid-candid.jpg',
 } as const
 
+export const PALUGADA_ROLES = [
+  'Full-Stack Web & App Developer',
+  'AI Social Media Video Editor',
+  'Graphic Designer & Visual Storyteller',
+  'Cloud & Internal System Builder',
+  'IT Project & Event Coordinator',
+] as const
+
 export const VERIFIED_METRICS = [
-  { value: '200+', label: 'Desain Udah Terbit', source: 'Star Champs Indonesia' },
-  { value: '+200%', label: 'Growth @starchamp.id', source: 'Dalam < 1 Tahun' },
-  { value: '14+', label: 'Web & App Beneran Live', source: 'GitHub & Vercel' },
-  { value: '3.88', label: 'IPK S1 Sistem Informasi', source: 'STMIK Kuwera' },
+  { value: '200+', numeric: 200, prefix: '', suffix: '+', decimals: 0, label: 'Desain Udah Terbit', source: 'Star Champs Indonesia' },
+  { value: '+200%', numeric: 200, prefix: '+', suffix: '%', decimals: 0, label: 'Growth @starchamp.id', source: 'Dalam < 1 Tahun' },
+  { value: '14+', numeric: 14, prefix: '', suffix: '+', decimals: 0, label: 'Web & App Beneran Live', source: 'GitHub & Vercel' },
+  { value: '3.88', numeric: 3.88, prefix: '', suffix: '', decimals: 2, label: 'IPK S1 Sistem Informasi', source: 'STMIK Kuwera' },
 ] as const
 
 export const CHAPTERS = [
   { id: 'hero', num: '01', label: 'Kenalan' },
-  { id: 'craft', num: '02', label: 'Kerjaanku' },
-  { id: 'tour', num: '03', label: 'Cara Kerja' },
+  { id: 'craft', num: '02', label: 'Stack' },
+  { id: 'tour', num: '03', label: 'Alur' },
   { id: 'works', num: '04', label: 'Karya' },
   { id: 'ratecard', num: '05', label: 'Ratecard' },
   { id: 'career', num: '06', label: 'Cerita' },
@@ -154,8 +163,8 @@ export const STUDIO_TOUR_STATIONS: StudioTourStation[] = [
     deliverables: ['Hook & pacing script video AI', 'Struktur section web yang enak dibaca', 'Kamu cek dulu, kalau cocok baru gas'],
     illustration: '/illustrations/content-creator.svg',
     sticker: '/collage/halftone-camera.webp',
-    logos: ['/logos/googlegemini.svg', '/logos/framer.svg'],
-    accentLabel: 'Gemini Neon / Carbon Assist',
+    logos: ['/logos/framer.svg', '/logos/figma.svg'],
+    accentLabel: 'AI-Assisted Creative Flow',
   },
   {
     num: '03',
@@ -255,24 +264,59 @@ export const PARTNER_LOGOS = [
 ] as const
 
 export const BRAND_LOGOS: BrandLogo[] = [
-  { name: 'React', file: '/logos/react.svg', group: 'dev' },
-  { name: 'Next.js', file: '/logos/nextjs.svg', group: 'dev' },
-  { name: 'TypeScript', file: '/logos/typescript.svg', group: 'dev' },
-  { name: 'Tailwind CSS', file: '/logos/tailwindcss.svg', group: 'dev' },
-  { name: 'Node.js', file: '/logos/nodejs.svg', group: 'dev' },
-  { name: 'Python', file: '/logos/python.svg', group: 'dev' },
-  { name: 'Rust', file: '/logos/rust.svg', group: 'dev' },
-  { name: 'PostgreSQL', file: '/logos/postgresql.svg', group: 'dev' },
-  { name: 'Google Cloud', file: '/logos/googlecloud.svg', group: 'dev' },
-  { name: 'Vercel', file: '/logos/vercel.svg', group: 'dev' },
-  { name: 'GitHub', file: '/logos/github.svg', group: 'dev' },
-  { name: 'Google Gemini', file: '/logos/googlegemini.svg', group: 'creative' },
-  { name: 'Canva', file: '/logos/canva.svg', group: 'creative' },
-  { name: 'Figma', file: '/logos/figma.svg', group: 'creative' },
-  { name: 'Meta Business', file: '/logos/meta.svg', group: 'creative' },
-  { name: 'FFmpeg', file: '/logos/ffmpeg.svg', group: 'creative' },
-  { name: 'OpenCV', file: '/logos/opencv.svg', group: 'creative' },
-  { name: 'Framer', file: '/logos/framer.svg', group: 'creative' },
+  // Frontend, Web & Motion (12)
+  { name: 'React', file: '/logos/react.svg', group: 'frontend', role: 'UI Library' },
+  { name: 'Next.js', file: '/logos/nextjs.svg', group: 'frontend', role: 'Full-Stack React' },
+  { name: 'TypeScript', file: '/logos/typescript.svg', group: 'frontend', role: 'Type-Safe JS' },
+  { name: 'JavaScript', file: '/logos/javascript.svg', group: 'frontend', role: 'Web Core' },
+  { name: 'Tailwind CSS', file: '/logos/tailwindcss.svg', group: 'frontend', role: 'Styling System' },
+  { name: 'Vite', file: '/logos/vite.svg', group: 'frontend', role: 'Fast Bundler' },
+  { name: 'HTML5', file: '/logos/html5.svg', group: 'frontend', role: 'Semantic Web' },
+  { name: 'CSS3', file: '/logos/css3.svg', group: 'frontend', role: 'Layout & Motion' },
+  { name: 'Three.js', file: '/logos/threejs.svg', group: 'frontend', role: '3D & WebGL' },
+  { name: 'Framer Motion', file: '/logos/framer.svg', group: 'frontend', role: 'Spring Motion' },
+  { name: 'shadcn/ui', file: '/logos/shadcnui.svg', group: 'frontend', role: 'UI Primitives' },
+  { name: 'PWA', file: '/logos/pwa.svg', group: 'frontend', role: 'Installable Web' },
+
+  // Backend, Database & Cloud (13)
+  { name: 'Node.js', file: '/logos/nodejs.svg', group: 'backend', role: 'JS Runtime' },
+  { name: 'Python', file: '/logos/python.svg', group: 'backend', role: 'AI & Scripting' },
+  { name: 'PostgreSQL', file: '/logos/postgresql.svg', group: 'backend', role: 'SQL Database' },
+  { name: 'Drizzle ORM', file: '/logos/drizzle.svg', group: 'backend', role: 'Type-Safe SQL' },
+  { name: 'Firebase', file: '/logos/firebase.svg', group: 'backend', role: 'Cloud Firestore' },
+  { name: 'Google Cloud', file: '/logos/googlecloud.svg', group: 'backend', role: '4x Certified' },
+  { name: 'Vercel', file: '/logos/vercel.svg', group: 'backend', role: 'Edge Hosting' },
+  { name: 'cPanel', file: '/logos/cpanel.svg', group: 'backend', role: 'Web Hosting' },
+  { name: 'Docker', file: '/logos/docker.svg', group: 'backend', role: 'Containers' },
+  { name: 'Git', file: '/logos/git.svg', group: 'backend', role: 'Version Control' },
+  { name: 'GitHub', file: '/logos/github.svg', group: 'backend', role: '40+ Repos' },
+  { name: 'Google Sheets API', file: '/logos/googlesheets.svg', group: 'backend', role: 'Live Sync DB' },
+  { name: 'Google Drive API', file: '/logos/googledrive.svg', group: 'backend', role: 'Cloud Media' },
+
+  // Desktop, Vision, Testing & CLI (11)
+  { name: 'Rust', file: '/logos/rust.svg', group: 'desktop', role: 'Native Desktop' },
+  { name: 'Electron', file: '/logos/electron.svg', group: 'desktop', role: 'Cross-Platform App' },
+  { name: 'OpenCV', file: '/logos/opencv.svg', group: 'desktop', role: 'Computer Vision' },
+  { name: 'Telegram API', file: '/logos/telegram.svg', group: 'desktop', role: 'Bot Webhook' },
+  { name: 'Spicetify / Spotify', file: '/logos/spotify.svg', group: 'desktop', role: 'Audio Extension' },
+  { name: 'Playwright', file: '/logos/playwright.svg', group: 'desktop', role: 'Browser QA' },
+  { name: 'Vitest', file: '/logos/vitest.svg', group: 'desktop', role: 'Unit Testing' },
+  { name: 'Biome', file: '/logos/biome.svg', group: 'desktop', role: 'Fast Linter' },
+  { name: 'VS Code', file: '/logos/vscode.svg', group: 'desktop', role: 'Daily Editor' },
+  { name: 'PowerShell', file: '/logos/powershell.svg', group: 'desktop', role: 'Windows CLI' },
+  { name: 'Linux', file: '/logos/linux.svg', group: 'desktop', role: 'Server & Shell' },
+
+  // Video Editing, Design & AI Creative (10)
+  { name: 'Canva', file: '/logos/canva.svg', group: 'creative', role: '200+ Designs' },
+  { name: 'Figma', file: '/logos/figma.svg', group: 'creative', role: 'UI & Wireframe' },
+  { name: 'FFmpeg', file: '/logos/ffmpeg.svg', group: 'creative', role: 'Video Pipeline' },
+  { name: 'Google Gemini', file: '/logos/googlegemini.svg', group: 'creative', role: 'AI Workflow' },
+  { name: 'Claude', file: '/logos/claude.svg', group: 'creative', role: 'AI Coding & Copy' },
+  { name: 'Meta Business', file: '/logos/meta.svg', group: 'creative', role: 'Social Growth' },
+  { name: 'Instagram', file: '/logos/instagram.svg', group: 'creative', role: 'Reels & Feeds' },
+  { name: 'TikTok', file: '/logos/tiktok.svg', group: 'creative', role: 'Short-Form Video' },
+  { name: 'YouTube', file: '/logos/youtube.svg', group: 'creative', role: 'Shorts & Long' },
+  { name: 'Google Docs', file: '/logos/googledocs.svg', group: 'creative', role: 'Auto Reports' },
 ]
 
 export const DUAL_TRACKS = [
@@ -285,18 +329,18 @@ export const DUAL_TRACKS = [
     illustration: '/illustrations/developer.svg',
     lottiePath: '/lottie/coding.json',
     chips: ['Web Company Profile', 'Next.js & React', 'Cloud GCP & Vercel', 'Desktop Rust / Windows'],
-    logos: ['/logos/react.svg', '/logos/nextjs.svg', '/logos/typescript.svg', '/logos/googlecloud.svg', '/logos/vercel.svg'],
+    logos: ['/logos/react.svg', '/logos/nextjs.svg', '/logos/typescript.svg', '/logos/rust.svg', '/logos/googlecloud.svg', '/logos/vercel.svg'],
   },
   {
     id: 'editor',
     num: '02',
     badge: 'SISI KONTEN & AI EDITOR',
     title: 'Ngedit Video Sosmed yang Enak Ditonton Sampai Habis',
-    caption: 'Pakai workflow Gemini Neon/Carbon buat Reels, TikTok, dan Shorts—mau pakai talent asli + B-Roll animasi atau full animation, dua-duanya jalan.',
+    caption: 'Workflow AI visual & motion buat Reels, TikTok, dan Shorts—mau pakai talent asli + B-Roll animasi atau full animation, dua-duanya jalan.',
     illustration: '/illustrations/video-editor.svg',
     lottiePath: '/lottie/build.json',
-    chips: ['Gemini Neon / Carbon', 'A-Roll + B-Roll Motion', 'Full Animation', 'CapCut & FFmpeg'],
-    logos: ['/logos/googlegemini.svg', '/logos/canva.svg', '/logos/figma.svg', '/logos/ffmpeg.svg', '/logos/meta.svg'],
+    chips: ['AI Motion Workflow', 'A-Roll + B-Roll Motion', 'Full Animation', 'CapCut & FFmpeg'],
+    logos: ['/logos/canva.svg', '/logos/figma.svg', '/logos/ffmpeg.svg', '/logos/tiktok.svg', '/logos/instagram.svg', '/logos/meta.svg'],
   },
 ] as const
 
@@ -305,14 +349,14 @@ export const PROJECTS: ProjectItem[] = [
     id: 'seeyou-babe-photobooth',
     indexLabel: '01 / 14',
     title: 'seeyou babe photobooth',
-    subtitle: 'Photobooth LDR + Langsung Jadi Video IG Story 9:16',
+    subtitle: 'Photobooth LDR + Langsung Export Video Vertikal 9:16',
     category: 'Creative & Motion',
     year: '2026',
     image: '/projects/seeyou-babe-photobooth.webp',
     liveUrl: 'https://seeyou-babe-photobooth.vercel.app',
     repoUrl: 'https://github.com/Eugenewijaya/seeyou-babe-photobooth',
     summary:
-      'Awalnya iseng bikin photobooth split-strip 2×4 buat pasangan LDR—eh sekalian aku tambahin peta jarak kota dan generator video IG Story 9:16 langsung di browser.',
+      'Awalnya iseng bikin photobooth split-strip 2×4 buat pasangan LDR—eh sekalian aku tambahin peta jarak kota dan generator video vertikal 9:16 langsung di browser.',
     highlights: [
       'Render animasi rute pesawat + odometer KM langsung lewat HTML5 Canvas & MediaRecorder',
       'Link otomatis hapus dalam 24 jam & foto 7 hari biar privasi tetap aman',
@@ -397,7 +441,7 @@ export const PROJECTS: ProjectItem[] = [
       'Voice changer DSP super cepet dengan latensi <25ms',
       'Langsung kebaca di Zoom, Google Meet, dan Discord',
     ],
-    stack: ['TypeScript', 'Computer Vision', 'DSP Audio', 'Windows NSIS'],
+    stack: ['Electron', 'Three.js', 'Computer Vision', 'DSP Audio'],
   },
   {
     id: 'outing-sci-2026',
@@ -416,7 +460,7 @@ export const PROJECTS: ProjectItem[] = [
       'Pembagian akses rapi (Admin, PIC Divisi, Viewer) + bisa di-install kayak app',
       'Lolos 19/19 unit test Vitest & gampang dipakai ulang buat event lain',
     ],
-    stack: ['Next.js 15', 'TypeScript', 'Google Sheets API', 'Vercel'],
+    stack: ['Next.js 15', 'TypeScript', 'Google Sheets API', 'shadcn/ui'],
   },
   {
     id: 'sci-dekstop',
@@ -489,7 +533,7 @@ export const PROJECTS: ProjectItem[] = [
       'Salah satu proyek paling bermakna: papan komunikasi web bersuara Bahasa Indonesia biar anak non-verbal lebih gampang nyampein keinginannya.',
     highlights: [
       'Ada Kid Mode layar penuh dikunci PIN 4 digit biar anak nggak salah pencet',
-      'Backend Neon PostgreSQL + Drizzle ORM + upload foto kartu sendiri',
+      'Backend PostgreSQL + Drizzle ORM + upload foto kartu sendiri',
       'Orang tua & terapis gampang nambah kosakata baru kapan aja',
     ],
     stack: ['Next.js 15', 'PostgreSQL', 'Drizzle ORM', 'PWA'],
@@ -511,7 +555,7 @@ export const PROJECTS: ProjectItem[] = [
       'Login aman pakai HMAC-SHA256 HttpOnly cookie + mode tamu buat nyoba',
       '6 aplikasi mini nyatu di satu layar browser',
     ],
-    stack: ['JavaScript', 'Firestore', 'Vercel Serverless', 'CSS'],
+    stack: ['JavaScript', 'Firebase', 'Vercel Serverless', 'CSS3'],
   },
   {
     id: 'antigravity-telebridge',
@@ -578,7 +622,7 @@ export const RATECARDS: RatecardCategory[] = [
     eyebrow: 'LAYANAN 01 · KONTEN & MOTION',
     title: 'AI Editor Social Media',
     tagline: 'Lagi butuh stok Reels, TikTok, atau Shorts yang cepet, rapi, dan bikin orang betah nonton? Aku bantuin dari raw footage sampai siap upload.',
-    engineNote: 'Ditenagai Gemini Neon / Carbon',
+    engineNote: 'AI-Assisted Motion & Editing',
     illustration: '/illustrations/content-creator.svg',
     lottiePath: '/lottie/build.json',
     requirement: 'Syaratnya santai tapi penting: brief di awal harus jelas ya (tujuan, referensi gaya, naskah/footage A-roll kalau pakai talent) · Gratis 4x Tiket Revisi.',
@@ -594,7 +638,7 @@ export const RATECARDS: RatecardCategory[] = [
         highlights: [
           '12 video konten siap upload (TikTok / Reels / Shorts)',
           'Bebas pilih: A-Roll Real Talent + B-Roll Animation, ATAU Full Animation',
-          'Dibantu workflow AI visual & motion Gemini Neon / Carbon',
+          'Workflow AI visual, motion graphics, subtitle rapi & pacing retensi',
           'Gratis 4x Tiket Revisi (minor)',
           'Syarat: brief konten jelas dulu sebelum mulai produksi',
         ],
@@ -801,7 +845,7 @@ export const STORY_SLIDES: StorySlide[] = [
     timeLabel: '2m',
     kicker: 'SEHARI-HARI NGAPAIN SIH?',
     title: 'Ngoding Web & Ngedit Konten',
-    subtitle: 'Pagi bangun web/app pakai React & Next.js, sore ngerakit video Reels/TikTok bareng Gemini Neon/Carbon.',
+    subtitle: 'Pagi bangun web/app pakai React, Next.js & Rust, sore ngerakit video Reels/TikTok dengan AI motion & editing.',
     accent: 'cream',
     visualType: 'dual',
   },
@@ -830,9 +874,9 @@ export const STORY_SLIDES: StorySlide[] = [
   {
     id: 'rate-video',
     chapter: '05 / 08',
-    ringLabel: 'Video AI',
+    ringLabel: 'Video',
     timeLabel: '18m',
-    kicker: 'RATECARD · GEMINI NEON / CARBON',
+    kicker: 'RATECARD · VIDEO & MOTION',
     title: 'Butuh Edit Video Sosmed?',
     subtitle: '12 Video Rp 1,6jt atau satuan Rp 185rb (max 3 mnt). A-Roll + B-Roll Animasi / Full Animasi.',
     accent: 'terracotta',

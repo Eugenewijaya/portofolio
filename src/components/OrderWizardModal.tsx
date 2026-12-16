@@ -337,7 +337,7 @@ export default function OrderWizardModal({ isOpen, preset, onClose }: OrderWizar
                   {categoryId === 'video' && (
                     <div className="pt-2">
                       <p className="text-xs font-bold text-[#131A20] mb-2">
-                        Pilih Gaya Produksi Video (Gemini Neon / Carbon):
+                        Pilih Gaya Produksi Video yang Kamu Mau:
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {VIDEO_FORMATS.map((fmt) => {

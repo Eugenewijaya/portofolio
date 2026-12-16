@@ -16,7 +16,7 @@ interface PaperCollageLayerProps {
   stickers: CollageStickerSpec[]
 }
 
-function ParallaxSticker({ spec }: { spec: CollageStickerSpec }) {
+function ParallaxSticker({ spec, index }: { spec: CollageStickerSpec; index: number }) {
   const ref = useRef<HTMLDivElement | null>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -36,7 +36,8 @@ function ParallaxSticker({ spec }: { spec: CollageStickerSpec }) {
       <img
         src={spec.src}
         alt=""
-        className="w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(4,16,24,0.34)]"
+        style={{ animationDelay: `${(index % 4) * 1.1}s` }}
+        className="w-full h-full object-contain float-organic drop-shadow-[0_14px_24px_rgba(4,16,24,0.34)]"
         loading="lazy"
       />
     </motion.div>
@@ -44,14 +45,14 @@ function ParallaxSticker({ spec }: { spec: CollageStickerSpec }) {
 }
 
 /**
- * Multi-layer Z-depth scroll-parallax collage overlay inspired by Video 2 (JAWA)
- * and Evid's Canva halftone paper-cutout portfolio stickers.
+ * Multi-layer Z-depth scroll-parallax + gentle ambient float collage overlay
+ * showcasing Evid's authentic Canva halftone paper-cutout stickers.
  */
 export default function PaperCollageLayer({ stickers }: PaperCollageLayerProps) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-[2]">
       {stickers.map((spec, idx) => (
-        <ParallaxSticker key={`${spec.src}-${idx}`} spec={spec} />
+        <ParallaxSticker key={`${spec.src}-${idx}`} spec={spec} index={idx} />
       ))}
     </div>
   )

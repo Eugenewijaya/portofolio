@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, CalendarCheck2, Download, Play } from 'lucide-react'
 import { COLLAGE_ASSETS, PROFILE, STORY_SLIDES, VERIFIED_METRICS } from '../data/portfolio'
+import CountUpMetric from './CountUpMetric'
 import HalftonePortraitCanvas from './HalftonePortraitCanvas'
+import KineticRoleFlip from './KineticRoleFlip'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
+import TiltCard from './TiltCard'
 
 interface HeroSectionProps {
   onOpenStory: (startIdx: number) => void
@@ -12,7 +15,7 @@ interface HeroSectionProps {
 const STORY_HIGHLIGHTS = [
   { slideIdx: 0, label: 'Kenalan', img: PROFILE.avatarStudio },
   { slideIdx: 3, label: 'Karya', img: '/projects/seeyou-babe-photobooth.webp' },
-  { slideIdx: 4, label: 'Video AI', img: '/creative/reel-3.webp' },
+  { slideIdx: 4, label: 'Video', img: '/creative/reel-3.webp' },
   { slideIdx: 5, label: 'Web', img: '/projects/star-champs.webp' },
   { slideIdx: 7, label: 'Ngobrol', img: PROFILE.avatarCandid },
 ]
@@ -30,7 +33,7 @@ const HERO_PARALLAX_STICKERS: CollageStickerSpec[] = [
     className: 'top-10 -left-24 w-64 sm:w-80 h-auto',
     parallaxY: [16, -20],
     rotateRange: [2, -3],
-    opacity: 0.32,
+    opacity: 0.34,
   },
   {
     src: COLLAGE_ASSETS.dots,
@@ -39,19 +42,26 @@ const HERO_PARALLAX_STICKERS: CollageStickerSpec[] = [
     rotateRange: [0, 0],
     opacity: 0.35,
   },
+  {
+    src: COLLAGE_ASSETS.chevrons,
+    className: 'bottom-28 -left-4 sm:left-3 w-7 sm:w-9 h-auto invert opacity-20',
+    parallaxY: [14, -14],
+    rotateRange: [0, 0],
+    opacity: 0.2,
+  },
 ]
 
 export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="surface-ocean relative pt-20 sm:pt-24 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 text-[#F7F4EE] overflow-hidden"
+      className="surface-ocean relative pt-20 sm:pt-22 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 text-[#F7F4EE] overflow-hidden"
     >
       {/* Multi-Layer Z-Depth Canva Bokeh & Halftone Dot Parallax */}
       <PaperCollageLayer stickers={HERO_PARALLAX_STICKERS} />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-7">
-        {/* Top Editorial Rule (Exact Canva Slide 1 motif: @EPIDOEY ────────── Portofolio 2026) */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-5">
+        {/* Top Editorial Rule (Exact Canva Slide 1 motif) */}
         <div className="flex items-center gap-4 text-xs sm:text-sm font-medium tracking-wider text-[#F7F4EE]/85">
           <span className="font-mono uppercase tracking-[0.2em]">{PROFILE.handle}</span>
           <span className="h-[1px] flex-1 bg-white/30" />
@@ -66,7 +76,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
 
         {/* Main Asymmetric Dense Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
-          {/* Left Column — Wide Canva-Matched Display Typography + Friendly Storytelling Intro */}
+          {/* Left Column — Wide Display Typography + Kinetic Role Ticker + Genuine Personal Intro */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -83,10 +93,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
               >
                 {PROFILE.chineseName}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[10px] font-semibold text-[#E59856]">
-                <img src="/logos/googlegemini.svg" alt="" className="w-3.5 h-3.5 object-contain" />
-                <span>Gemini Neon / Carbon</span>
-              </span>
+              <KineticRoleFlip />
             </div>
 
             <h1 className="font-display text-[clamp(2.35rem,6vw,4.7rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[#F7F4EE]">
@@ -96,21 +103,21 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
             </h1>
 
             <p className="mt-3 text-base sm:text-xl font-semibold text-[#F7F4EE]/95 max-w-xl leading-snug">
-              Hai, kenalin aku Evid — Full-Stack Developer yang juga aktif jadi AI Social Media Video Editor.
+              Hai, kenalin aku Evid — lulusan Sistem Informasi yang sehari-hari ngoding web &amp; aplikasi, sekaligus ngedit konten video buat media sosial.
             </p>
 
             <p className="mt-2 text-sm text-[#A3BBC6] max-w-xl leading-relaxed">
-              Lagi nyari partner buat bikin web &amp; konten video, atau lagi nge-review kandidat buat timmu? Santai aja, scroll pelan-pelan—atau langsung intip versi ringkasnya kayak lagi buka IG Story di bawah.
+              Aku tipe yang senang ngerjain ide sampai beneran jalan—dari bikin sistem kerja, company profile bisnis, sampai nge-cut video Reels &amp; animasi. Baik kamu lagi cari partner proyek atau kandidat buat timmu, santai aja kenalan lebih dekat di sini.
             </p>
 
-            {/* Instagram Story Highlights Strip (Using real Reels & Live App thumbnails) */}
+            {/* Personal Highlights Strip (Zero IG Story meta-jargon!) */}
             <div className="mt-5 w-full rounded-2xl bg-white/[0.05] border border-white/12 p-3 sm:p-4 backdrop-blur-sm">
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#A3BBC6]">
-                  Lagi buru-buru? Cek Quick Review ala IG Story
+                  Cerita Singkatku · Tap Buat Kenalan
                 </span>
                 <span className="font-mono text-[10px] sm:text-[11px] text-[#E59856] font-bold tabular-nums shrink-0">
-                  {STORY_SLIDES.length} Slides
+                  {STORY_SLIDES.length} Bagian
                 </span>
               </div>
               <div className="grid grid-cols-5 sm:flex sm:items-center gap-1.5 sm:gap-3.5">
@@ -125,7 +132,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                       <span className="w-full h-full rounded-full bg-[#071E2B] p-[2px] flex items-center justify-center overflow-hidden">
                         <img
                           src={item.img}
-                          alt={`Story ${item.label}`}
+                          alt={`Highlight ${item.label}`}
                           className="w-full h-full rounded-full object-cover object-top"
                         />
                       </span>
@@ -138,7 +145,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
               </div>
             </div>
 
-            {/* Action Buttons: Story + Multi-Step Booking Wizard + CV Download */}
+            {/* Action Buttons: Personal Quick Intro + Booking Wizard + CV Download */}
             <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
@@ -146,7 +153,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#CC5731] hover:bg-[#B04422] active:scale-[0.98] text-white font-bold text-xs sm:text-sm transition min-h-[46px]"
               >
                 <Play className="w-4 h-4 fill-current shrink-0" />
-                <span>Quick Review Story</span>
+                <span>Kenalan Cepat</span>
               </button>
 
               <button
@@ -169,7 +176,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
             </div>
           </motion.div>
 
-          {/* Right Column — Video 3 Halftone Dot-Matrix Portrait + Exact Canva Slide 1 Rose & Hand Cutouts */}
+          {/* Right Column — Interactive 2.5D Halftone Dot-Matrix Portrait + Floating Rose & Hand Cutouts */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -177,7 +184,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
             className="lg:col-span-5 flex flex-col items-center lg:items-end"
           >
             <div className="relative w-full max-w-[390px]">
-              {/* Signature Canva Slide 1 Halftone Rose Cutout (Top-Right overlap) */}
+              {/* Signature Canva Slide 1 Halftone Rose Cutout (Floating Top-Right) */}
               <motion.img
                 src={COLLAGE_ASSETS.rose}
                 alt=""
@@ -185,7 +192,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                 initial={{ opacity: 0, scale: 0.85, rotate: -10 }}
                 animate={{ opacity: 1, scale: 1, rotate: 6 }}
                 transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.25 }}
-                className="pointer-events-none select-none absolute -top-7 -right-5 sm:-right-7 z-20 w-24 sm:w-28 h-auto drop-shadow-[0_14px_22px_rgba(4,16,24,0.55)]"
+                className="pointer-events-none select-none float-organic absolute -top-7 -right-5 sm:-right-7 z-20 w-24 sm:w-28 h-auto drop-shadow-[0_14px_22px_rgba(4,16,24,0.55)]"
               />
 
               {/* Signature Canva Slide 1 Halftone Reaching Hand Cutout (Bottom-Left frame overlap) */}
@@ -199,25 +206,25 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                 className="pointer-events-none select-none absolute bottom-14 sm:bottom-14 -left-7 sm:-left-10 z-20 w-22 sm:w-26 h-auto drop-shadow-[0_16px_24px_rgba(4,16,24,0.55)]"
               />
 
-              {/* Video 3 Interactive 2.5D Halftone Dot-Matrix Portrait Canvas */}
+              {/* Interactive 2.5D Halftone Dot-Matrix Portrait Canvas */}
               <HalftonePortraitCanvas
                 src={PROFILE.avatarStudio}
                 alt="Potret Studio Evid Wijaya"
               />
 
-              {/* Dense Below-Frame Caption Bar (No text overlapping face or hand!) */}
+              {/* Dense Below-Frame Caption Bar */}
               <div className="mt-3.5 px-1 flex items-center justify-between gap-3">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A3BBC6]">
                     {PROFILE.location}
                   </p>
                   <p className="text-xs sm:text-sm font-semibold text-[#F7F4EE] mt-0.5">
-                    Developer · AI Editor · Graphic Designer
+                    Developer · Video Editor · Graphic Designer
                   </p>
                 </div>
                 <a
-                  href="#tour"
-                  aria-label="Lanjut ke Alur Kerja Studio"
+                  href="#craft"
+                  aria-label="Lanjut ke Tech Stack & Peran"
                   className="shrink-0 w-11 h-11 rounded-2xl border border-white/30 hover:bg-[#CC5731] hover:border-[#CC5731] flex items-center justify-center text-[#F7F4EE] transition"
                 >
                   <ArrowDownRight className="w-5 h-5" />
@@ -227,21 +234,29 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
           </motion.div>
         </div>
 
-        {/* Compact Bottom Verified Metrics Strip (100% factual from CV & GitHub) */}
+        {/* Interactive 3D Tilt + Animated Count-Up Verified Metrics Strip */}
         <div className="pt-5 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
           {VERIFIED_METRICS.map((m) => (
-            <div
+            <TiltCard
               key={m.label}
-              className="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-3"
+              tone="dark"
+              maxTilt={5}
+              className="rounded-2xl bg-white/[0.045] border border-white/12 px-4 py-3.5 hover:border-[#E59856]/50 transition-colors"
             >
               <div className="font-display text-xl sm:text-2xl font-extrabold text-[#F7F4EE] tabular-nums">
-                {m.value}
+                <CountUpMetric
+                  numeric={m.numeric}
+                  prefix={m.prefix}
+                  suffix={m.suffix}
+                  decimals={m.decimals}
+                  fallback={m.value}
+                />
               </div>
               <div className="text-xs font-semibold text-[#E59856] mt-0.5">{m.label}</div>
               <div className="font-mono text-[10px] uppercase tracking-wider text-[#A3BBC6] mt-0.5">
                 {m.source}
               </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
       </div>

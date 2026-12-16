@@ -12,6 +12,8 @@ import ChapterDock from './components/ChapterDock'
 import StoryModeModal from './components/StoryModeModal'
 import OrderWizardModal, { type BookingPreset } from './components/OrderWizardModal'
 import TornPaperDivider from './components/TornPaperDivider'
+import ScrollProgressBar from './components/ScrollProgressBar'
+import KineticMarqueeBanner from './components/KineticMarqueeBanner'
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hero')
@@ -65,6 +67,9 @@ export default function App() {
 
   return (
     <div className="min-h-[100dvh] relative">
+      {/* Spring Scroll Progress Hairline */}
+      <ScrollProgressBar />
+
       {/* Subtle Canva-Inspired Film Grain Overlay */}
       <div className="film-grain" aria-hidden="true" />
 
@@ -76,7 +81,7 @@ export default function App() {
 
       <main>
         <HeroSection onOpenStory={openStory} onOpenBooking={(cat) => openBooking(cat)} />
-        <TornPaperDivider topColor="#071E2B" bottomColor="#F6F2EB" />
+        <KineticMarqueeBanner />
         <DualCraftSection />
         <StudioTourSection onOpenBooking={(cat) => openBooking(cat)} />
         <TornPaperDivider topColor="#EFE9DF" bottomColor="#071E2B" flip />

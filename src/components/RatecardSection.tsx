@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   CalendarCheck2,
   CheckCircle2,
+  Film,
   Info,
   ShieldCheck,
 } from 'lucide-react'
@@ -12,6 +13,7 @@ import { COLLAGE_ASSETS, COOPERATION_STEPS, RATECARDS, REVISION_POLICY } from '.
 import { buildWhatsAppOrderUrl } from '../lib/contact'
 import LottieVisual from './LottieVisual'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
+import TiltCard from './TiltCard'
 
 interface RatecardSectionProps {
   onOpenBooking: (presetCategory?: 'video' | 'web', packageId?: string) => void
@@ -77,11 +79,7 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
                     </span>
                     {cat.engineNote && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#071E2B] text-[#F7F4EE] text-[10px] font-bold">
-                        <img
-                          src="/logos/googlegemini.svg"
-                          alt="Google Gemini"
-                          className="w-3.5 h-3.5 object-contain"
-                        />
+                        <Film className="w-3.5 h-3.5 text-[#E59856]" />
                         <span>{cat.engineNote}</span>
                       </span>
                     )}
@@ -120,7 +118,7 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
                 </div>
               </div>
 
-              {/* Packages Grid */}
+              {/* Packages Grid with 3D Tilt Motion */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {cat.packages.map((pkg, idx) => (
                   <motion.div
@@ -129,12 +127,16 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ type: 'spring', stiffness: 105, damping: 20, delay: idx * 0.06 }}
-                    className={`rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition ${
-                      pkg.recommended
-                        ? 'bg-[#071E2B] text-[#F7F4EE] border border-[#071E2B]'
-                        : 'bg-[#F6F2EB] text-[#131A20] border border-[#131A20]/12'
-                    }`}
                   >
+                    <TiltCard
+                      tone={pkg.recommended ? 'dark' : 'light'}
+                      maxTilt={3.5}
+                      className={`h-full rounded-2xl p-5 sm:p-6 transition ${
+                        pkg.recommended
+                          ? 'bg-[#071E2B] text-[#F7F4EE] border border-[#071E2B]'
+                          : 'bg-[#F6F2EB] text-[#131A20] border border-[#131A20]/12'
+                      }`}
+                    >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="font-display text-base sm:text-lg font-bold leading-snug">
@@ -215,6 +217,7 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     </div>
+                    </TiltCard>
                   </motion.div>
                 ))}
               </div>

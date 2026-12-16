@@ -171,7 +171,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Instagram Story Quick Review Evid Wijaya"
+      aria-label="Cerita Singkat Evid Wijaya"
       className="fixed inset-0 z-50 bg-[#050C12]/94 backdrop-blur-xl flex items-center justify-center sm:p-4 select-none"
     >
       {/* Desktop Prev Story Peek */}
@@ -347,7 +347,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
               value={replyText}
               onFocus={() => setIsPaused(true)}
               onChange={(e) => setReplyText(e.target.value)}
-              placeholder={`Balas story ${PROFILE.handle}, santai aja...`}
+              placeholder={`Kirim pesan singkat buat ${PROFILE.handle}...`}
               className={`w-full px-4 py-2.5 rounded-full text-xs focus:outline-none border ${
                 isLightSlide
                   ? 'bg-white border-[#131A20]/20 text-[#131A20] placeholder:text-[#52606A]'
@@ -441,7 +441,7 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
                 className="w-full h-24 object-contain mb-2 bg-[#F6F2EB] rounded-xl p-1"
               />
               <div className="font-display text-xs font-bold">AI Video Editor</div>
-              <div className="text-[11px] text-[#E59856] mt-0.5">Gemini Neon/Carbon</div>
+              <div className="text-[11px] text-[#E59856] mt-0.5">Motion · Reels · TikTok</div>
             </div>
           </div>
           <p className="text-xs text-[#52606A] leading-relaxed">{slide.subtitle}</p>
@@ -505,7 +505,6 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
       return (
         <div className="space-y-3.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#071E2B] text-white font-mono text-[10px] font-bold uppercase">
-            <img src="/logos/googlegemini.svg" alt="" className="w-3.5 h-3.5" />
             <span>{slide.kicker}</span>
           </span>
           <h3 className="font-display text-2xl font-extrabold leading-tight">{slide.title}</h3>
