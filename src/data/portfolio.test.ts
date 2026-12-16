@@ -1,0 +1,70 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import {
+  BRAND_LOGOS,
+  DUAL_TRACKS,
+  PROFILE,
+  PROJECTS,
+  RATECARDS,
+  REVISION_POLICY,
+  STORY_SLIDES,
+} from './portfolio'
+
+const publicDir = resolve(process.cwd(), 'public')
+
+describe('portfolio data integrity & local asset existence', () => {
+  it('contains exact verified ratecard pricing and 4x revision quota', () => {
+    const videoCat = RATECARDS.find((c) => c.id === 'video')
+    const webCat = RATECARDS.find((c) => c.id === 'web')
+    expect(videoCat).toBeDefined()
+    expect(webCat).toBeDefined()
+    expect(videoCat?.engineNote).toContain('Gemini Neon / Carbon')
+
+    const videoPrices = videoCat?.packages.map((p) => p.price)
+    expect(videoPrices).toContain('Rp 1.600.000')
+    expect(videoPrices).toContain('Rp 185.000')
+
+    const webPrices = webCat?.packages.map((p) => p.price)
+    expect(webPrices).toContain('Rp 500.000')
+    expect(webPrices).toContain('Rp 300.000')
+
+    for (const cat of RATECARDS) {
+      for (const pkg of cat.packages) {
+        expect(pkg.highlights.join(' ')).toContain('4x Tiket Revisi')
+      }
+    }
+  })
+
+  it('defines both Minor and Major revision examples for Video and Web', () => {
+    expect(REVISION_POLICY.minor.videoExamples.length).toBeGreaterThanOrEqual(3)
+    expect(REVISION_POLICY.minor.webExamples.length).toBeGreaterThanOrEqual(3)
+    expect(REVISION_POLICY.major.videoExamples.length).toBeGreaterThanOrEqual(3)
+    expect(REVISION_POLICY.major.webExamples.length).toBeGreaterThanOrEqual(3)
+  })
+
+  it('verifies every referenced local asset exists in public/', () => {
+    const paths = [
+      PROFILE.avatarStudio,
+      PROFILE.avatarCandid,
+      PROFILE.cvPdfUrl,
+      ...BRAND_LOGOS.map((b) => b.file),
+      ...DUAL_TRACKS.flatMap((t) => [t.illustration, t.lottiePath, ...t.logos]),
+      ...PROJECTS.map((p) => p.image),
+      ...RATECARDS.flatMap((r) => [r.illustration, r.lottiePath]),
+      '/illustrations/cloud-hosting.svg',
+      '/illustrations/revision-guide.svg',
+      '/illustrations/launch.svg',
+    ]
+
+    for (const assetPath of paths) {
+      const fullPath = resolve(publicDir, assetPath.replace(/^\//, ''))
+      expect(existsSync(fullPath), `Missing local asset: ${assetPath}`).toBe(true)
+    }
+  })
+
+  it('has 8 IG Story Quick Review slides and 14 live GitHub projects', () => {
+    expect(STORY_SLIDES).toHaveLength(8)
+    expect(PROJECTS).toHaveLength(14)
+  })
+})
