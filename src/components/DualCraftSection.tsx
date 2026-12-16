@@ -1,10 +1,29 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import {
+  ArrowUpRight,
+  BookOpen,
+  CalendarDays,
+  Camera,
+  Code2,
+  Mic,
+  Scissors,
+  Smile,
+} from 'lucide-react'
 import { COLLAGE_ASSETS, DUAL_TRACKS } from '../data/portfolio'
 import LottieVisual from './LottieVisual'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
 import TechStackShowcase from './TechStackShowcase'
 import TiltCard from './TiltCard'
+
+const PALUGADA_HATS = [
+  { icon: Camera, label: 'Photographer', note: 'Event & potret' },
+  { icon: CalendarDays, label: 'Event Organizer', note: 'Pegang acara & PIC' },
+  { icon: Scissors, label: 'Video Editor', note: 'Reels, TikTok & motion' },
+  { icon: Mic, label: 'Talent', note: 'Depan kamera oke' },
+  { icon: Code2, label: 'Programmer', note: 'Web, app & sistem' },
+  { icon: BookOpen, label: 'Peer Tutor', note: 'Ngajarin adik-adik belajar' },
+  { icon: Smile, label: 'Komedian', note: 'Skill pasif biar nggak kaku wkwkwk', passive: true },
+] as const
 
 const CRAFT_STICKERS: CollageStickerSpec[] = [
   {
@@ -32,19 +51,52 @@ export default function DualCraftSection() {
       <PaperCollageLayer stickers={CRAFT_STICKERS} />
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Compact Editorial Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-8">
-          <div>
+        {/* Authentic Palugada Storytelling Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-end mb-5 sm:mb-6">
+          <div className="lg:col-span-5">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
-              02 · KERJAANKU SEHARI-HARI &amp; TECH STACK
+              02 · KENAPA PALUGADA? &amp; TECH STACK
             </p>
             <h2 className="font-display text-[clamp(1.65rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.03em] leading-[1.04] mt-1.5">
-              Kenapa Satu Orang, Dua Bidang?
+              Kenapa Aku Banyak Bisanya?
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#52606A] max-w-md md:pr-12 leading-relaxed">
-            Simpel sih: aku betah di dua-duanya. Pagi bisa ngoding web buat operasional, sore lanjut ngedit Reels biar pesan brand-nya nyampe—jadi kamu nggak perlu bolak-balik ke dua orang terpisah.
+          <p className="lg:col-span-7 text-xs sm:text-sm text-[#52606A] lg:pr-14 leading-relaxed">
+            Ya karena <strong className="text-[#131A20]">in this economy</strong>, kalau cuma bisa satu atau dua skill cuma cukup buat menghidupi diri sendiri. Makanya keadaan yang bawa aku buat belajar banyak hal sampai jadi <strong className="text-[#CC5731]">palugada</strong>—dan kemampuanku tetap aku tempah terus:
           </p>
+        </div>
+
+        {/* Interactive 7-Hat Palugada Skill Strip (Visual-First + Witty Passive Skill) */}
+        <div className="flex flex-wrap gap-2 mb-6 sm:mb-7">
+          {PALUGADA_HATS.map((hat, idx) => {
+            const Icon = hat.icon
+            const isPassive = 'passive' in hat && hat.passive
+            return (
+              <motion.div
+                key={hat.label}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                whileHover={{ y: -2 }}
+                transition={{ type: 'spring', stiffness: 180, damping: 20, delay: idx * 0.04 }}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border text-xs transition-colors ${
+                  isPassive
+                    ? 'bg-[#CC5731] text-white border-[#CC5731] shadow-sm'
+                    : 'bg-white text-[#131A20] border-[#131A20]/10 hover:border-[#CC5731]/50'
+                }`}
+              >
+                <Icon
+                  className={`w-3.5 h-3.5 shrink-0 ${isPassive ? 'text-white' : 'text-[#CC5731]'}`}
+                />
+                <span className="font-bold">{hat.label}</span>
+                <span
+                  className={`text-[11px] ${isPassive ? 'text-white/90 font-medium' : 'text-[#52606A]'}`}
+                >
+                  · {hat.note}
+                </span>
+              </motion.div>
+            )
+          })}
         </div>
 
         {/* Asymmetric 2-Track Studio Cards wrapped in 3D TiltCard */}
