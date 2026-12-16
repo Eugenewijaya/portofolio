@@ -1,7 +1,7 @@
 # PRD — Evid Wijaya (`@epidoey`) Personal Portfolio & Ratecard Studio v2.0
 
 > **Repository:** `Eugenewijaya/portofolio`  
-> **Hosting Target:** Vercel (`https://portofolio-steel-nu.vercel.app`)  
+> **Hosting Target:** Vercel (`https://evid-portofolio.vercel.app`)  
 > **Owner:** Evid Wijaya (`@epidoey` / 黄玉金) — Full-Stack Developer & AI Social Media Video Editor  
 > **Status:** Complete Rebuild (replacing legacy template)  
 > **Date:** 2026-12-16
