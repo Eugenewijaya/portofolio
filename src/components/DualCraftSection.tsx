@@ -10,20 +10,14 @@ import {
   Smile,
 } from 'lucide-react'
 import { COLLAGE_ASSETS, DUAL_TRACKS } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
 import LottieVisual from './LottieVisual'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
+import ScrambleText from './ScrambleText'
 import TechStackShowcase from './TechStackShowcase'
 import TiltCard from './TiltCard'
 
-const PALUGADA_HATS = [
-  { icon: Camera, label: 'Photographer', note: 'Event & potret' },
-  { icon: CalendarDays, label: 'Event Organizer', note: 'Pegang acara & PIC' },
-  { icon: Scissors, label: 'Video Editor', note: 'Reels, TikTok & motion' },
-  { icon: Mic, label: 'Talent', note: 'Depan kamera oke' },
-  { icon: Code2, label: 'Programmer', note: 'Web, app & sistem' },
-  { icon: BookOpen, label: 'Peer Tutor', note: 'Ngajarin adik-adik belajar' },
-  { icon: Smile, label: 'Komedian', note: 'Skill pasif biar nggak kaku wkwkwk', passive: true },
-] as const
+const HAT_ICONS = [Camera, CalendarDays, Scissors, Mic, Code2, BookOpen, Smile] as const
 
 const CRAFT_STICKERS: CollageStickerSpec[] = [
   {
@@ -43,6 +37,8 @@ const CRAFT_STICKERS: CollageStickerSpec[] = [
 ]
 
 export default function DualCraftSection() {
+  const { t } = useLanguage()
+
   return (
     <section
       id="craft"
@@ -55,25 +51,33 @@ export default function DualCraftSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-end mb-5 sm:mb-6">
           <div className="lg:col-span-5">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
-              02 · KENAPA PALUGADA? &amp; TECH STACK
+              <ScrambleText text={t.craft.eyebrow} />
             </p>
             <h2 className="font-display text-[clamp(1.65rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.03em] leading-[1.04] mt-1.5">
-              Kenapa Aku Banyak Bisanya?
+              <ScrambleText text={t.craft.title} />
             </h2>
           </div>
           <p className="lg:col-span-7 text-xs sm:text-sm text-[#52606A] lg:pr-14 leading-relaxed">
-            Ya karena <strong className="text-[#131A20]">in this economy</strong>, kalau cuma bisa satu atau dua skill cuma cukup buat menghidupi diri sendiri. Makanya keadaan yang bawa aku buat belajar banyak hal sampai jadi <strong className="text-[#CC5731]">palugada</strong>—dan kemampuanku tetap aku tempah terus:
+            <ScrambleText text={t.craft.introBeforeEconomy} />
+            <strong className="text-[#131A20]">
+              <ScrambleText text={t.craft.introEconomy} />
+            </strong>
+            <ScrambleText text={t.craft.introMid} />
+            <strong className="text-[#CC5731]">
+              <ScrambleText text={t.craft.introPalugada} />
+            </strong>
+            <ScrambleText text={t.craft.introAfter} />
           </p>
         </div>
 
-        {/* Interactive 7-Hat Palugada Skill Strip (Visual-First + Witty Passive Skill) */}
+        {/* Interactive 7-Hat Palugada Skill Strip */}
         <div className="flex flex-wrap gap-2 mb-6 sm:mb-7">
-          {PALUGADA_HATS.map((hat, idx) => {
-            const Icon = hat.icon
-            const isPassive = 'passive' in hat && hat.passive
+          {t.craft.hats.map((hat, idx) => {
+            const Icon = HAT_ICONS[idx] ?? Code2
+            const isPassive = Boolean(hat.passive)
             return (
               <motion.div
-                key={hat.label}
+                key={idx}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -88,11 +92,13 @@ export default function DualCraftSection() {
                 <Icon
                   className={`w-3.5 h-3.5 shrink-0 ${isPassive ? 'text-white' : 'text-[#CC5731]'}`}
                 />
-                <span className="font-bold">{hat.label}</span>
+                <span className="font-bold">
+                  <ScrambleText text={hat.label} />
+                </span>
                 <span
                   className={`text-[11px] ${isPassive ? 'text-white/90 font-medium' : 'text-[#52606A]'}`}
                 >
-                  · {hat.note}
+                  · <ScrambleText text={hat.note} />
                 </span>
               </motion.div>
             )
@@ -103,6 +109,7 @@ export default function DualCraftSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {DUAL_TRACKS.map((track, idx) => {
             const isDev = idx === 0
+            const loc = t.craft.tracks[idx]
             return (
               <motion.div
                 key={track.id}
@@ -128,46 +135,44 @@ export default function DualCraftSection() {
                           isDev ? 'bg-[#CC5731]/12 text-[#CC5731]' : 'bg-[#CC5731] text-white'
                         }`}
                       >
-                        {track.badge}
+                        <ScrambleText text={loc?.badge ?? track.badge} />
                       </span>
                       <span
                         className={`font-mono text-xs font-bold tabular-nums ${
                           isDev ? 'text-[#52606A]' : 'text-[#A3BBC6]'
                         }`}
                       >
-                        TRACK {track.num}
+                        <ScrambleText text={loc?.trackNum ?? `TRACK ${track.num}`} />
                       </span>
                     </div>
 
-                    {/* Real Motion Lottie + Editorial unDraw Stage */}
                     <div className="rounded-2xl p-3.5 sm:p-4 mb-4 grid grid-cols-2 gap-3 items-center bg-[#F6F2EB]">
                       <LottieVisual
                         src={track.lottiePath}
                         fallbackIllustration={track.illustration}
-                        alt={`Animasi ${track.title}`}
+                        alt={`Animasi ${loc?.title ?? track.title}`}
                         className="w-full h-28 sm:h-32"
                       />
                       <img
                         src={track.illustration}
-                        alt={`Ilustrasi ${track.title}`}
+                        alt={`Ilustrasi ${loc?.title ?? track.title}`}
                         className="w-full h-28 sm:h-32 object-contain"
                       />
                     </div>
 
                     <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight leading-snug">
-                      {track.title}
+                      <ScrambleText text={loc?.title ?? track.title} />
                     </h3>
                     <p
                       className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${
                         isDev ? 'text-[#52606A]' : 'text-[#A3BBC6]'
                       }`}
                     >
-                      {track.caption}
+                      <ScrambleText text={loc?.caption ?? track.caption} />
                     </p>
 
-                    {/* Concise Capability Pills */}
                     <div className="mt-4 flex flex-wrap gap-1.5">
-                      {track.chips.map((chip) => (
+                      {(loc?.chips ?? track.chips).map((chip) => (
                         <span
                           key={chip}
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
@@ -176,13 +181,12 @@ export default function DualCraftSection() {
                               : 'bg-white/10 text-[#F7F4EE] border border-white/12'
                           }`}
                         >
-                          {chip}
+                          <ScrambleText text={chip} />
                         </span>
                       ))}
                     </div>
                   </div>
 
-                  {/* Official Brand Logos Row + Direct Jump */}
                   <div
                     className={`mt-5 pt-4 border-t flex items-center justify-between gap-3 ${
                       isDev ? 'border-[#131A20]/10' : 'border-white/12'
@@ -210,7 +214,7 @@ export default function DualCraftSection() {
                         isDev ? 'text-[#CC5731] hover:text-[#131A20]' : 'text-[#E59856] hover:text-white'
                       }`}
                     >
-                      <span>{isDev ? 'Lihat Karya' : 'Lihat Ratecard'}</span>
+                      <ScrambleText text={loc?.cta ?? (isDev ? 'Lihat Karya' : 'Lihat Ratecard')} />
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
                   </div>
@@ -220,7 +224,7 @@ export default function DualCraftSection() {
           })}
         </div>
 
-        {/* Full 46-Tool Tech Stack & Creative Arsenal Wall + Dual Opposite Marquee */}
+        {/* Full 46-Tool Tech Stack & Creative Arsenal Wall */}
         <TechStackShowcase />
       </div>
     </section>

@@ -16,6 +16,9 @@ import {
   STORY_SLIDES,
   STUDIO_TOUR_STATIONS,
 } from './portfolio'
+import { DICT_EN } from '../i18n/dict-en'
+import { DICT_ID } from '../i18n/dict-id'
+import { DICT_ZH } from '../i18n/dict-zh'
 
 const publicDir = resolve(process.cwd(), 'public')
 
@@ -89,4 +92,49 @@ describe('portfolio data integrity & local asset existence', () => {
     expect(PALUGADA_ROLES.length).toBeGreaterThanOrEqual(5)
     expect(BRAND_LOGOS.length).toBeGreaterThanOrEqual(40)
   })
+
+  it('maintains 100% i18n parity across ID, EN, and ZH-CN dictionaries with zero forbidden strings', () => {
+    const dicts = [
+      { code: 'id', dict: DICT_ID },
+      { code: 'en', dict: DICT_EN },
+      { code: 'zh', dict: DICT_ZH },
+    ] as const
+
+    for (const { code, dict } of dicts) {
+      const serialized = JSON.stringify(dict).toLowerCase()
+      expect(serialized, `${code} must not mention gemini neon`).not.toContain('gemini neon')
+      expect(serialized, `${code} must not mention carbon`).not.toContain('carbon')
+      expect(serialized, `${code} must not contain ig story meta-label`).not.toContain('ig story')
+
+      expect(Object.keys(dict.chapters), `${code} chapters`).toHaveLength(7)
+      expect(dict.hero.highlightLabels, `${code} highlight labels`).toHaveLength(5)
+      expect(dict.hero.metrics, `${code} metrics`).toHaveLength(4)
+      expect(dict.craft.hats, `${code} Palugada hats`).toHaveLength(7)
+      expect(dict.craft.tracks, `${code} dual tracks`).toHaveLength(2)
+      expect(dict.tour.stations, `${code} studio stations`).toHaveLength(5)
+      expect(dict.career.timeline, `${code} career timeline`).toHaveLength(6)
+      expect(dict.story.slides, `${code} story slides`).toHaveLength(8)
+      expect(dict.wizard.steps, `${code} wizard steps`).toHaveLength(4)
+      expect(dict.ratecard.steps, `${code} cooperation steps`).toHaveLength(5)
+
+      for (const project of PROJECTS) {
+        expect(
+          dict.works.projects[project.id],
+          `${code} missing translation for project ${project.id}`,
+        ).toBeDefined()
+      }
+
+      for (const cat of RATECARDS) {
+        const catLoc = dict.ratecard.categories[cat.id]
+        expect(catLoc, `${code} missing ratecard category ${cat.id}`).toBeDefined()
+        for (const pkg of cat.packages) {
+          expect(
+            catLoc.packages[pkg.id],
+            `${code} missing ratecard package ${pkg.id}`,
+          ).toBeDefined()
+        }
+      }
+    }
+  })
 })
+

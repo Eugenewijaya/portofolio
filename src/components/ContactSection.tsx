@@ -1,8 +1,10 @@
 import { type FormEvent, useState } from 'react'
 import { ArrowUpRight, CalendarCheck2, Check, Copy, Download, ExternalLink } from 'lucide-react'
 import { COLLAGE_ASSETS, CREATIVE_PROOF, PROFILE } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
 import { buildWhatsAppBriefUrl } from '../lib/contact'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
+import ScrambleText from './ScrambleText'
 
 interface ContactSectionProps {
   onOpenStory: (startIdx?: number) => void
@@ -27,9 +29,10 @@ const CONTACT_STICKERS: CollageStickerSpec[] = [
 ]
 
 export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSectionProps) {
+  const { t } = useLanguage()
   const [copied, setCopied] = useState(false)
   const [name, setName] = useState('')
-  const [service, setService] = useState('AI Editor Social Media — Paket 12 Video (Rp 1,6jt)')
+  const [serviceIdx, setServiceIdx] = useState(0)
   const [message, setMessage] = useState('')
 
   const handleCopyEmail = async () => {
@@ -44,7 +47,12 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
 
   const handleBriefSubmit = (e: FormEvent) => {
     e.preventDefault()
-    const url = buildWhatsAppBriefUrl({ name, service, message })
+    const selectedOpt = t.contact.serviceOptions[serviceIdx] ?? t.contact.serviceOptions[0]
+    const url = buildWhatsAppBriefUrl({
+      name,
+      service: selectedOpt.value,
+      message,
+    })
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
@@ -61,13 +69,13 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
           <div className="lg:col-span-6 space-y-4">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#E59856]">
-                07 · YUK NGOBROL DULU
+                <ScrambleText text={t.contact.eyebrow} />
               </p>
               <h2 className="font-display text-[clamp(1.9rem,4.2vw,3.3rem)] font-extrabold tracking-[-0.035em] leading-[0.98] mt-1.5">
-                WORK WITH ME.
+                <ScrambleText text={t.contact.title} />
               </h2>
               <p className="text-xs sm:text-sm text-[#A3BBC6] mt-2 max-w-md leading-relaxed">
-                Nggak harus langsung deal kok—mau tanya-tanya paket video AI, bikin web company profile, atau ajak ngobrol soal posisi di timmu, pintu selalu kebuka.
+                <ScrambleText text={t.contact.subtitle} />
               </p>
             </div>
 
@@ -97,7 +105,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   <span className="text-[#E59856] font-mono text-xs ml-1">{PROFILE.handle}</span>
                 </div>
                 <p className="text-xs text-[#A3BBC6]">
-                  Paling cepet dibales di WhatsApp · {PROFILE.location}
+                  <ScrambleText text={t.contact.fastResponse} /> · {PROFILE.location}
                 </p>
 
                 <div className="flex flex-wrap justify-center sm:justify-start gap-2 pt-0.5">
@@ -148,7 +156,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   </span>
                   <div className="min-w-0">
                     <div className="font-mono text-[10px] uppercase text-[#A3BBC6] group-hover:text-white/80">
-                      WhatsApp
+                      <ScrambleText text={t.contact.whatsappLabel} />
                     </div>
                     <div className="text-sm font-bold truncate tabular-nums">
                       {PROFILE.whatsappDisplay}
@@ -167,7 +175,9 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   <img src="/logos/gmail.svg" alt="" className="w-5 h-5 shrink-0" />
                   <div className="min-w-0">
                     <div className="font-mono text-[10px] uppercase text-[#A3BBC6]">
-                      {copied ? 'Email Disalin!' : 'Salin Email'}
+                      <ScrambleText
+                        text={copied ? t.contact.copiedLabel : t.contact.copyEmailLabel}
+                      />
                     </div>
                     <div className="text-sm font-bold truncate">{PROFILE.email}</div>
                   </div>
@@ -187,7 +197,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#CC5731] hover:bg-[#B04422] text-white text-xs font-bold transition min-h-[42px]"
               >
                 <CalendarCheck2 className="w-4 h-4" />
-                <span>Buka Booking Wizard</span>
+                <ScrambleText text={t.contact.openWizardBtn} />
               </button>
               <a
                 href={PROFILE.cvPdfUrl}
@@ -195,7 +205,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-[#131A20] hover:bg-[#E59856] hover:text-white text-xs font-bold transition min-h-[42px]"
               >
                 <Download className="w-4 h-4" />
-                <span>CV 2026 (PDF)</span>
+                <ScrambleText text={t.contact.cvBtn} />
               </a>
               <a
                 href={PROFILE.canvaUrl}
@@ -204,7 +214,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/25 hover:bg-white/12 text-xs font-bold transition min-h-[42px]"
               >
                 <img src="/logos/canva.svg" alt="" className="w-4 h-4" />
-                <span>Deck Canva Asli</span>
+                <ScrambleText text={t.contact.canvaBtn} />
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -213,16 +223,16 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
           {/* Right: Fast WhatsApp Brief Form */}
           <div className="lg:col-span-6 rounded-[1.75rem] bg-[#F6F2EB] text-[#131A20] p-5 sm:p-7 shadow-2xl">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#CC5731]">
-              TULIS PESAN SINGKAT
+              <ScrambleText text={t.contact.formEyebrow} />
             </p>
             <h3 className="font-display text-xl sm:text-2xl font-extrabold mt-1">
-              Ceritain Aja Maumu, Langsung Masuk WhatsApp
+              <ScrambleText text={t.contact.formTitle} />
             </h3>
 
             <form onSubmit={handleBriefSubmit} className="mt-4 space-y-3.5">
               <div>
                 <label htmlFor="brief-name" className="block text-xs font-bold text-[#131A20] mb-1">
-                  Namamu / Brand / Tim
+                  <ScrambleText text={t.contact.labelName} />
                 </label>
                 <input
                   id="brief-name"
@@ -231,42 +241,32 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   maxLength={80}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Contoh: Budi — Kopi Nusantara / HR PT Maju"
+                  placeholder={t.contact.placeholderName}
                   className="w-full px-3.5 py-3 rounded-xl bg-white border border-[#131A20]/14 text-sm text-[#131A20] placeholder:text-[#52606A]/65 focus:border-[#CC5731] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label htmlFor="brief-service" className="block text-xs font-bold text-[#131A20] mb-1">
-                  Mau Ngobrolin Apa?
+                  <ScrambleText text={t.contact.labelService} />
                 </label>
                 <select
                   id="brief-service"
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
+                  value={serviceIdx}
+                  onChange={(e) => setServiceIdx(Number(e.target.value))}
                   className="w-full px-3.5 py-3 rounded-xl bg-white border border-[#131A20]/14 text-sm text-[#131A20] focus:border-[#CC5731] focus:outline-none"
                 >
-                  <option value="AI Editor Social Media — Paket 12 Video (Rp 1,6jt)">
-                    AI Editor Social Media — 12 Video (Rp 1.600.000)
-                  </option>
-                  <option value="AI Editor Social Media — Satuan 1 Video (Rp 185rb)">
-                    AI Editor Social Media — 1 Video Max 3 Mnt (Rp 185.000)
-                  </option>
-                  <option value="Jasa Web Company Profile — Basic + Hosting 1 Thn (Rp 500rb)">
-                    Web Company Profile — Basic + cPanel &amp; Hosting 1 Thn (Rp 500.000)
-                  </option>
-                  <option value="Jasa Web Company Profile — Source Code Only (Rp 300rb)">
-                    Web Company Profile — Source Code Only (Rp 300.000)
-                  </option>
-                  <option value="Rekrutmen Full-Time / Kolaborasi Custom App">
-                    Rekrutmen Full-Time / Ajak Gabung Tim / Custom App
-                  </option>
+                  {t.contact.serviceOptions.map((opt, idx) => (
+                    <option key={idx} value={idx}>
+                      {opt.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               <div>
                 <label htmlFor="brief-msg" className="block text-xs font-bold text-[#131A20] mb-1">
-                  Cerita Singkat / Brief Awal
+                  <ScrambleText text={t.contact.labelMessage} />
                 </label>
                 <textarea
                   id="brief-msg"
@@ -275,7 +275,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   maxLength={500}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Santai aja, tulis konsep singkat, target waktu, atau info peran yang lagi dicari..."
+                  placeholder={t.contact.placeholderMessage}
                   className="w-full px-3.5 py-3 rounded-xl bg-white border border-[#131A20]/14 text-sm text-[#131A20] placeholder:text-[#52606A]/65 focus:border-[#CC5731] focus:outline-none resize-none"
                 />
               </div>
@@ -287,7 +287,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                 <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center p-1 shrink-0">
                   <img src="/logos/whatsapp.svg" alt="" className="w-full h-full" />
                 </span>
-                <span>Kirim &amp; Mulai Obrolan di WhatsApp</span>
+                <ScrambleText text={t.contact.submitBtn} />
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </button>
             </form>
@@ -297,8 +297,8 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
         {/* Footer */}
         <footer className="mt-10 pt-5 border-t border-white/14 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A3BBC6]">
           <p>
-            © 2026 <span className="text-[#F7F4EE] font-bold">{PROFILE.name}</span> ({PROFILE.handle}) ·
-            Hosted on Vercel.
+            © 2026 <span className="text-[#F7F4EE] font-bold">{PROFILE.name}</span> ({PROFILE.handle}) ·{' '}
+            <ScrambleText text={t.contact.footerHosted} />
           </p>
           <div className="flex items-center gap-5">
             <button
@@ -306,10 +306,10 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
               onClick={() => onOpenStory(0)}
               className="text-[#E59856] hover:text-white font-bold transition"
             >
-              Putar Cerita Singkat
+              <ScrambleText text={t.contact.footerStory} />
             </button>
             <a href="#hero" className="hover:text-white font-semibold transition">
-              Kembali ke Atas ↑
+              <ScrambleText text={t.contact.footerTop} />
             </a>
           </div>
         </footer>
@@ -317,3 +317,4 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
     </section>
   )
 }
+

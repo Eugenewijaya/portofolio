@@ -1,12 +1,13 @@
 import { Award, ChevronRight, Download } from 'lucide-react'
 import {
-  CAREER_TIMELINE,
   CERTIFICATIONS,
   COLLAGE_ASSETS,
   PARTNER_LOGOS,
   PROFILE,
 } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
+import ScrambleText from './ScrambleText'
 
 const CAREER_STICKERS: CollageStickerSpec[] = [
   {
@@ -26,6 +27,8 @@ const CAREER_STICKERS: CollageStickerSpec[] = [
 ]
 
 export default function CareerSection() {
+  const { t } = useLanguage()
+
   return (
     <section
       id="career"
@@ -37,10 +40,10 @@ export default function CareerSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-8">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
-              06 · CERITA PERJALANANKU
+              <ScrambleText text={t.career.eyebrow} />
             </p>
             <h2 className="font-display text-[clamp(1.65rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.03em] leading-[1.05] mt-1.5">
-              Dari Freelance Kuliah Sampai Sekarang (2022–2026)
+              <ScrambleText text={t.career.title} />
             </h2>
           </div>
 
@@ -50,7 +53,7 @@ export default function CareerSection() {
             className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#131A20] hover:bg-[#CC5731] text-[#F7F4EE] text-xs font-bold transition min-h-[42px]"
           >
             <Download className="w-4 h-4" />
-            <span>Ambil CV Lengkapku (PDF)</span>
+            <ScrambleText text={t.career.downloadCvBtn} />
           </a>
         </div>
 
@@ -58,28 +61,30 @@ export default function CareerSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Timeline */}
           <div className="lg:col-span-7 space-y-3">
-            {CAREER_TIMELINE.map((item) => (
+            {t.career.timeline.map((item, idx) => (
               <article
-                key={`${item.period}-${item.org}`}
+                key={idx}
                 className="rounded-2xl bg-white border border-[#131A20]/10 p-4 sm:p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <span className="font-mono text-xs font-bold text-[#CC5731] tabular-nums">
-                    {item.period}
+                    <ScrambleText text={item.period} />
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#F6F2EB] font-mono text-[10px] font-bold uppercase tracking-wider text-[#52606A]">
-                    {item.tag}
+                    <ScrambleText text={item.tag} />
                   </span>
                 </div>
                 <h3 className="font-display text-sm sm:text-base font-bold leading-snug">
-                  {item.role}
+                  <ScrambleText text={item.role} />
                 </h3>
-                <p className="text-xs font-semibold text-[#1F4B5E] mt-0.5">{item.org}</p>
+                <p className="text-xs font-semibold text-[#1F4B5E] mt-0.5">
+                  <ScrambleText text={item.org} />
+                </p>
                 <ul className="mt-2 space-y-1">
-                  {item.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-1.5 text-xs text-[#52606A]">
+                  {item.points.map((pt, ptIdx) => (
+                    <li key={ptIdx} className="flex items-start gap-1.5 text-xs text-[#52606A]">
                       <ChevronRight className="w-3.5 h-3.5 text-[#CC5731] mt-0.5 shrink-0" />
-                      <span>{pt}</span>
+                      <ScrambleText text={pt} />
                     </li>
                   ))}
                 </ul>
@@ -92,7 +97,9 @@ export default function CareerSection() {
             {/* Verified Certs */}
             <div className="rounded-2xl bg-white border border-[#131A20]/10 p-5">
               <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#131A20]/10">
-                <h3 className="font-display text-base sm:text-lg font-bold">Bekal Sertifikasi</h3>
+                <h3 className="font-display text-base sm:text-lg font-bold">
+                  <ScrambleText text={t.career.certsTitle} />
+                </h3>
                 <Award className="w-5 h-5 text-[#CC5731]" />
               </div>
               <ul className="space-y-2">
@@ -129,9 +136,11 @@ export default function CareerSection() {
               <div className="flex items-center justify-between gap-3 mb-3.5">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E59856] font-bold">
-                    PERNAH BARENG-BARENG
+                    <ScrambleText text={t.career.partnersEyebrow} />
                   </p>
-                  <h3 className="font-display text-base sm:text-lg font-bold">Client &amp; Partner</h3>
+                  <h3 className="font-display text-base sm:text-lg font-bold">
+                    <ScrambleText text={t.career.partnersTitle} />
+                  </h3>
                 </div>
                 <img
                   src={COLLAGE_ASSETS.slashes}
@@ -180,11 +189,11 @@ export default function CareerSection() {
                     className="w-44 h-auto"
                   />
                   <span className="absolute inset-0 flex items-center justify-center pb-1 font-display text-[11px] font-extrabold text-[#131A20] tracking-tight">
-                    Hello, Future Partner!
+                    <ScrambleText text={t.career.bubbleText} />
                   </span>
                 </div>
                 <p className="text-xs text-[#A3BBC6] leading-relaxed">
-                  Lagi cari partner buat proyek web/konten atau lagi buka lowongan buat timmu? Yuk ngobrol santai dulu!
+                  <ScrambleText text={t.career.bubbleDesc} />
                 </p>
               </div>
               <img
@@ -200,3 +209,4 @@ export default function CareerSection() {
     </section>
   )
 }
+

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Grid2x2, User } from 'lucide-react'
+import { useLanguage } from '../i18n/LanguageContext'
+import ScrambleText from './ScrambleText'
 
 interface HalftonePortraitCanvasProps {
   src: string
@@ -27,6 +29,7 @@ interface DotParticle {
  * proximity, with an instant toggle back to crisp studio photography.
  */
 export default function HalftonePortraitCanvas({ src, alt }: HalftonePortraitCanvasProps) {
+  const { t } = useLanguage()
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [mode, setMode] = useState<'halftone' | 'photo'>('halftone')
@@ -270,7 +273,9 @@ export default function HalftonePortraitCanvas({ src, alt }: HalftonePortraitCan
       <div className="absolute top-3 left-3 z-10 pointer-events-none">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#071E2B]/78 backdrop-blur-md border border-white/15 font-mono text-[10px] font-semibold text-[#F7F4EE]/90">
           <Grid2x2 className="w-3 h-3 text-[#E59856]" />
-          <span>{mode === 'halftone' ? 'Geser kursor di potret' : 'Potret Studio Asli'}</span>
+          <ScrambleText
+            text={mode === 'halftone' ? t.hero.portraitHintHalftone : t.hero.portraitHintPhoto}
+          />
         </span>
       </div>
 
@@ -287,7 +292,7 @@ export default function HalftonePortraitCanvas({ src, alt }: HalftonePortraitCan
           }`}
         >
           <Grid2x2 className="w-3 h-3" />
-          <span>Dot-Matrix</span>
+          <ScrambleText text={t.hero.portraitBtnMatrix} />
         </button>
         <button
           type="button"
@@ -300,7 +305,7 @@ export default function HalftonePortraitCanvas({ src, alt }: HalftonePortraitCan
           }`}
         >
           <User className="w-3 h-3" />
-          <span>Foto</span>
+          <ScrambleText text={t.hero.portraitBtnPhoto} />
         </button>
       </div>
     </div>

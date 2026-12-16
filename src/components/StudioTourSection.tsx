@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowRight, CalendarCheck2, CheckCircle2, Clock } from 'lucide-react'
 import { COLLAGE_ASSETS, STUDIO_TOUR_STATIONS } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
+import ScrambleText from './ScrambleText'
 
 interface StudioTourSectionProps {
   onOpenBooking: (presetCategory?: 'video' | 'web') => void
@@ -32,12 +34,8 @@ const TOUR_STICKERS: CollageStickerSpec[] = [
   },
 ]
 
-/**
- * Scroll-driven interactive Studio Tour inspired directly by reference video 1 (nadi.):
- * Sticky editorial readout on the left + scroll-linked terracotta path connecting
- * 5 visual studio stations on the right (01 Brief -> 05 Tayang & Handover).
- */
 export default function StudioTourSection({ onOpenBooking }: StudioTourSectionProps) {
+  const { t } = useLanguage()
   const [activeIdx, setActiveIdx] = useState(0)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const cardRefs = useRef<Array<HTMLButtonElement | null>>([])
@@ -72,7 +70,8 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
     return () => observer.disconnect()
   }, [])
 
-  const activeStation = STUDIO_TOUR_STATIONS[activeIdx] ?? STUDIO_TOUR_STATIONS[0]
+  const activeBase = STUDIO_TOUR_STATIONS[activeIdx] ?? STUDIO_TOUR_STATIONS[0]
+  const activeLoc = t.tour.stations[activeIdx] ?? t.tour.stations[0]
 
   const jumpStation = (idx: number) => {
     setActiveIdx(idx)
@@ -95,56 +94,55 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-9">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
-              03 · CARA KERJA BARENG
+              <ScrambleText text={t.tour.eyebrow} />
             </p>
             <h2 className="font-display text-[clamp(1.65rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.03em] leading-[1.04] mt-1.5">
-              Kalau Kita Kerja Bareng, Alurnya Kayak Gini.
+              <ScrambleText text={t.tour.title} />
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#52606A] max-w-md leading-relaxed">
-            Scroll aja atau klik angka <strong className="text-[#131A20]">01–05</strong> biar kebayang gimana serunya proses dari obrolan awal sampai hasilmu tayang.
+            <ScrambleText text={t.tour.subtitleBefore} />
+            <strong className="text-[#131A20]">{t.tour.subtitleStrong}</strong>
+            <ScrambleText text={t.tour.subtitleAfter} />
           </p>
         </div>
 
-        {/* Sticky Split Studio Journey (Video 1 nadi. motion mechanics) */}
+        {/* Sticky Split Studio Journey */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* LEFT: Sticky Live Station Readout Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
             <div className="rounded-[1.75rem] bg-[#071E2B] text-[#F7F4EE] p-5 sm:p-6 shadow-[0_24px_55px_-22px_rgba(7,30,43,0.48)] border border-white/12 relative overflow-hidden">
-              {/* Top Station Progress Strip */}
               <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/12">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded-full bg-[#CC5731] text-white font-mono text-[11px] font-bold tabular-nums">
-                    {activeStation.num} / 05
+                    {activeBase.num} / 05
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E59856] font-bold">
-                    {activeStation.roomTag}
+                    <ScrambleText text={activeLoc.roomTag} />
                   </span>
                 </div>
                 <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#A3BBC6]">
                   <Clock className="w-3.5 h-3.5 text-[#E59856]" />
-                  <span>{activeStation.eta}</span>
+                  <ScrambleText text={activeLoc.eta} />
                 </span>
               </div>
 
-              {/* Animated Swap Content */}
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeStation.num}
+                  key={activeBase.num}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.22 }}
                 >
-                  {/* Visual Stage: Illustration + Real Halftone Sticker */}
                   <div className="relative rounded-2xl bg-[#F6F2EB] p-4 mb-4 flex items-center justify-between gap-3 overflow-hidden">
                     <img
-                      src={activeStation.illustration}
-                      alt={`Ilustrasi ${activeStation.title}`}
+                      src={activeBase.illustration}
+                      alt={`Ilustrasi ${activeLoc.title}`}
                       className="w-36 sm:w-44 h-28 sm:h-32 object-contain"
                     />
                     <img
-                      src={activeStation.sticker}
+                      src={activeBase.sticker}
                       alt=""
                       aria-hidden="true"
                       className="w-20 sm:w-24 h-20 sm:h-24 object-contain drop-shadow-[0_10px_14px_rgba(7,30,43,0.28)]"
@@ -152,24 +150,24 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
                   </div>
 
                   <h3 className="font-display text-lg sm:text-xl font-extrabold leading-snug">
-                    {activeStation.title}
+                    <ScrambleText text={activeLoc.title} />
                   </h3>
                   <p className="text-xs sm:text-sm text-[#A3BBC6] mt-1.5 leading-relaxed">
-                    {activeStation.subtitle}
+                    <ScrambleText text={activeLoc.subtitle} />
                   </p>
 
                   <ul className="mt-4 space-y-2">
-                    {activeStation.deliverables.map((d) => (
+                    {activeLoc.deliverables.map((d) => (
                       <li key={d} className="flex items-start gap-2 text-xs sm:text-sm text-[#F7F4EE]/92">
                         <CheckCircle2 className="w-4 h-4 text-[#E59856] shrink-0 mt-0.5" />
-                        <span>{d}</span>
+                        <ScrambleText text={d} />
                       </li>
                     ))}
                   </ul>
 
                   <div className="mt-4 pt-4 border-t border-white/12 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      {activeStation.logos.map((logo) => (
+                      {activeBase.logos.map((logo) => (
                         <span
                           key={logo}
                           className="w-8 h-8 rounded-lg bg-white p-1.5 flex items-center justify-center"
@@ -179,22 +177,22 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
                       ))}
                     </div>
                     <span className="font-mono text-[10px] uppercase tracking-wider text-[#E59856] font-bold text-right">
-                      {activeStation.accentLabel}
+                      <ScrambleText text={activeLoc.accentLabel} />
                     </span>
                   </div>
                 </motion.div>
               </AnimatePresence>
 
-              {/* Station Quick Jump Tabs */}
               <div className="mt-5 grid grid-cols-5 gap-1.5">
                 {STUDIO_TOUR_STATIONS.map((st, idx) => {
                   const isActive = idx === activeIdx
+                  const locSt = t.tour.stations[idx]
                   return (
                     <button
                       key={st.num}
                       type="button"
                       onClick={() => jumpStation(idx)}
-                      aria-label={`Lihat tahap ${st.num}: ${st.title}`}
+                      aria-label={`${t.tour.stepPrefix} ${st.num}: ${locSt?.title ?? st.title}`}
                       className={`py-2 rounded-xl font-mono text-xs font-bold tabular-nums transition min-h-[38px] ${
                         isActive
                           ? 'bg-[#CC5731] text-white'
@@ -208,7 +206,6 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
               </div>
             </div>
 
-            {/* Direct CTA to Video 1 Multi-Step Booking Wizard */}
             <button
               type="button"
               onClick={() => onOpenBooking()}
@@ -216,20 +213,18 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
             >
               <span className="inline-flex items-center gap-2">
                 <CalendarCheck2 className="w-4 h-4 shrink-0" />
-                <span>Mulai Booking &amp; Susun Brief Cepat</span>
+                <ScrambleText text={t.tour.ctaBooking} />
               </span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
 
-          {/* RIGHT: Scroll-Connected Studio Pipeline Map (Animated Terracotta Path) */}
+          {/* RIGHT: Scroll-Connected Studio Pipeline Map */}
           <div className="lg:col-span-7 relative pl-7 sm:pl-9">
-            {/* Background Track Rail */}
             <div
               aria-hidden="true"
               className="absolute left-2.5 sm:left-3.5 top-4 bottom-4 w-[3px] rounded-full bg-[#131A20]/12"
             />
-            {/* Scroll-Driven Active Terracotta Path */}
             <motion.div
               aria-hidden="true"
               style={{ scaleY: smoothProgress, transformOrigin: 'top' }}
@@ -240,6 +235,7 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
               {STUDIO_TOUR_STATIONS.map((st, idx) => {
                 const isActive = idx === activeIdx
                 const isPassed = idx <= activeIdx
+                const loc = t.tour.stations[idx]
                 return (
                   <button
                     key={st.num}
@@ -255,7 +251,6 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
                         : 'bg-white/82 border-[#131A20]/10 hover:bg-white hover:border-[#131A20]/25'
                     }`}
                   >
-                    {/* Route Waypoint Node */}
                     <span
                       aria-hidden="true"
                       className={`absolute -left-[29px] sm:-left-[33px] top-6 w-5 h-5 rounded-full border-2 flex items-center justify-center transition ${
@@ -277,17 +272,17 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
                                 : 'bg-[#071E2B]/8 text-[#071E2B]'
                             }`}
                           >
-                            STEP {st.num}
+                            {t.tour.stepPrefix} {st.num}
                           </span>
                           <span className="font-mono text-[10px] uppercase tracking-wider text-[#52606A] font-semibold">
-                            {st.roomTag} · {st.eta}
+                            <ScrambleText text={`${loc.roomTag} · ${loc.eta}`} />
                           </span>
                         </div>
                         <h3 className="font-display text-base sm:text-lg font-extrabold text-[#131A20]">
-                          {st.title}
+                          <ScrambleText text={loc.title} />
                         </h3>
                         <p className="text-xs sm:text-sm text-[#52606A] mt-1 leading-snug">
-                          {st.subtitle}
+                          <ScrambleText text={loc.subtitle} />
                         </p>
                       </div>
 

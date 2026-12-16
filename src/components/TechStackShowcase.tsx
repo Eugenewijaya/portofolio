@@ -2,13 +2,15 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Layers } from 'lucide-react'
 import { BRAND_LOGOS, type BrandLogo } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
+import ScrambleText from './ScrambleText'
 
-const STACK_TABS: Array<{ id: 'all' | BrandLogo['group']; label: string }> = [
-  { id: 'all', label: 'Semua Tools' },
-  { id: 'frontend', label: 'Frontend & Motion' },
-  { id: 'backend', label: 'Backend & Cloud' },
-  { id: 'desktop', label: 'Desktop, Vision & QA' },
-  { id: 'creative', label: 'Video, Design & AI' },
+const STACK_TAB_IDS: Array<'all' | BrandLogo['group']> = [
+  'all',
+  'frontend',
+  'backend',
+  'desktop',
+  'creative',
 ]
 
 /**
@@ -16,6 +18,7 @@ const STACK_TABS: Array<{ id: 'all' | BrandLogo['group']; label: string }> = [
  * kinetic marquees + interactive categorized grid featuring staggered spring animations.
  */
 export default function TechStackShowcase() {
+  const { t } = useLanguage()
   const [activeGroup, setActiveGroup] = useState<'all' | BrandLogo['group']>('all')
 
   const rowEngineering = useMemo(() => {
@@ -40,34 +43,36 @@ export default function TechStackShowcase() {
         <div>
           <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#E59856]">
             <Layers className="w-3.5 h-3.5" />
-            <span>FULL TECH STACK &amp; CREATIVE ARSENAL ({BRAND_LOGOS.length} TOOLS)</span>
+            <span>
+              <ScrambleText text={`${t.craft.stackEyebrow} (${BRAND_LOGOS.length})`} />
+            </span>
           </div>
           <h3 className="font-display text-lg sm:text-2xl font-extrabold mt-1">
-            Semua Senjata yang Beneran Aku Pakai Sehari-hari
+            <ScrambleText text={t.craft.stackTitle} />
           </h3>
         </div>
 
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter kategori tech stack">
-          {STACK_TABS.map((tab) => {
-            const active = activeGroup === tab.id
+          {STACK_TAB_IDS.map((tabId) => {
+            const active = activeGroup === tabId
             const count =
-              tab.id === 'all'
+              tabId === 'all'
                 ? BRAND_LOGOS.length
-                : BRAND_LOGOS.filter((b) => b.group === tab.id).length
+                : BRAND_LOGOS.filter((b) => b.group === tabId).length
             return (
               <button
-                key={tab.id}
+                key={tabId}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveGroup(tab.id)}
+                onClick={() => setActiveGroup(tabId)}
                 className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition min-h-[36px] inline-flex items-center gap-1.5 ${
                   active
                     ? 'bg-[#CC5731] text-white'
                     : 'bg-white/8 text-[#A3BBC6] hover:bg-white/16 hover:text-white border border-white/10'
                 }`}
               >
-                <span>{tab.label}</span>
+                <ScrambleText text={t.craft.stackTabs[tabId]} />
                 <span className="font-mono text-[10px] opacity-80 tabular-nums">{count}</span>
               </button>
             )

@@ -1,10 +1,14 @@
 import { CHAPTERS } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
+import ScrambleText from './ScrambleText'
 
 interface ChapterDockProps {
   activeSection: string
 }
 
 export default function ChapterDock({ activeSection }: ChapterDockProps) {
+  const { t } = useLanguage()
+
   const jumpTo = (id: string) => {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
@@ -17,6 +21,7 @@ export default function ChapterDock({ activeSection }: ChapterDockProps) {
     >
       {CHAPTERS.map((ch) => {
         const isActive = activeSection === ch.id
+        const label = t.chapters[ch.id] ?? ch.label
         return (
           <button
             key={ch.id}
@@ -29,7 +34,7 @@ export default function ChapterDock({ activeSection }: ChapterDockProps) {
             }`}
           >
             <span className="font-mono text-[10px] opacity-80 tabular-nums">{ch.num}</span>
-            <span>{ch.label}</span>
+            <ScrambleText text={label} />
           </button>
         )
       })}

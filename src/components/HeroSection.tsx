@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, CalendarCheck2, Download, Play } from 'lucide-react'
-import { COLLAGE_ASSETS, PROFILE, STORY_SLIDES, VERIFIED_METRICS } from '../data/portfolio'
+import { COLLAGE_ASSETS, PROFILE, VERIFIED_METRICS } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
 import CountUpMetric from './CountUpMetric'
 import HalftonePortraitCanvas from './HalftonePortraitCanvas'
 import KineticRoleFlip from './KineticRoleFlip'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
+import ScrambleText from './ScrambleText'
 import TiltCard from './TiltCard'
 
 interface HeroSectionProps {
@@ -12,12 +14,12 @@ interface HeroSectionProps {
   onOpenBooking: (presetCategory?: 'video' | 'web') => void
 }
 
-const STORY_HIGHLIGHTS = [
-  { slideIdx: 0, label: 'Kenalan', img: PROFILE.avatarStudio },
-  { slideIdx: 3, label: 'Karya', img: '/projects/seeyou-babe-photobooth.webp' },
-  { slideIdx: 4, label: 'Video', img: '/creative/reel-3.webp' },
-  { slideIdx: 5, label: 'Web', img: '/projects/star-champs.webp' },
-  { slideIdx: 7, label: 'Ngobrol', img: PROFILE.avatarCandid },
+const STORY_HIGHLIGHT_MEDIA = [
+  { slideIdx: 0, img: PROFILE.avatarStudio },
+  { slideIdx: 3, img: '/projects/seeyou-babe-photobooth.webp' },
+  { slideIdx: 4, img: '/creative/reel-3.webp' },
+  { slideIdx: 5, img: '/projects/star-champs.webp' },
+  { slideIdx: 7, img: PROFILE.avatarCandid },
 ]
 
 const HERO_PARALLAX_STICKERS: CollageStickerSpec[] = [
@@ -52,6 +54,8 @@ const HERO_PARALLAX_STICKERS: CollageStickerSpec[] = [
 ]
 
 export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionProps) {
+  const { t } = useLanguage()
+
   return (
     <section
       id="hero"
@@ -71,7 +75,9 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
             aria-hidden="true"
             className="hidden sm:block h-4 w-auto opacity-85"
           />
-          <span className="tracking-wide font-mono text-xs uppercase">Kenalan Yuk · 2026</span>
+          <span className="tracking-wide font-mono text-xs uppercase">
+            <ScrambleText text={t.hero.topRight} />
+          </span>
         </div>
 
         {/* Main Asymmetric Dense Grid */}
@@ -103,49 +109,52 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
             </h1>
 
             <p className="mt-3 text-base sm:text-xl font-semibold text-[#F7F4EE]/95 max-w-xl leading-snug">
-              Hai, kenalin aku Evid — lulusan Sistem Informasi yang sehari-hari ngoding web &amp; aplikasi, sekaligus ngedit konten video buat media sosial.
+              <ScrambleText text={t.hero.headlineIntro} />
             </p>
 
             <p className="mt-2 text-sm text-[#A3BBC6] max-w-xl leading-relaxed">
-              Aku tipe yang senang ngerjain ide sampai beneran jalan—dari bikin sistem kerja, company profile bisnis, sampai nge-cut video Reels &amp; animasi. Baik kamu lagi cari partner proyek atau kandidat buat timmu, santai aja kenalan lebih dekat di sini.
+              <ScrambleText text={t.hero.bio} />
             </p>
 
-            {/* Personal Highlights Strip (Zero IG Story meta-jargon!) */}
+            {/* Personal Highlights Strip */}
             <div className="mt-5 w-full rounded-2xl bg-white/[0.05] border border-white/12 p-3 sm:p-4 backdrop-blur-sm">
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#A3BBC6]">
-                  Cerita Singkatku · Tap Buat Kenalan
+                  <ScrambleText text={t.hero.highlightsTitle} />
                 </span>
                 <span className="font-mono text-[10px] sm:text-[11px] text-[#E59856] font-bold tabular-nums shrink-0">
-                  {STORY_SLIDES.length} Bagian
+                  <ScrambleText text={t.hero.highlightsCount} />
                 </span>
               </div>
               <div className="grid grid-cols-5 sm:flex sm:items-center gap-1.5 sm:gap-3.5">
-                {STORY_HIGHLIGHTS.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => onOpenStory(item.slideIdx)}
-                    className="group flex flex-col items-center gap-1"
-                  >
-                    <span className="w-12 h-12 sm:w-15 sm:h-15 rounded-full p-[2px] sm:p-[2.5px] ig-story-ring group-hover:scale-105 active:scale-95 transition-transform">
-                      <span className="w-full h-full rounded-full bg-[#071E2B] p-[2px] flex items-center justify-center overflow-hidden">
-                        <img
-                          src={item.img}
-                          alt={`Highlight ${item.label}`}
-                          className="w-full h-full rounded-full object-cover object-top"
-                        />
+                {STORY_HIGHLIGHT_MEDIA.map((item, idx) => {
+                  const label = t.hero.highlightLabels[idx] ?? ''
+                  return (
+                    <button
+                      key={item.slideIdx}
+                      type="button"
+                      onClick={() => onOpenStory(item.slideIdx)}
+                      className="group flex flex-col items-center gap-1"
+                    >
+                      <span className="w-12 h-12 sm:w-15 sm:h-15 rounded-full p-[2px] sm:p-[2.5px] ig-story-ring group-hover:scale-105 active:scale-95 transition-transform">
+                        <span className="w-full h-full rounded-full bg-[#071E2B] p-[2px] flex items-center justify-center overflow-hidden">
+                          <img
+                            src={item.img}
+                            alt={`Highlight ${label}`}
+                            className="w-full h-full rounded-full object-cover object-top"
+                          />
+                        </span>
                       </span>
-                    </span>
-                    <span className="text-[10px] sm:text-[11px] font-medium text-[#F7F4EE]/90 group-hover:text-[#E59856] transition-colors truncate max-w-full">
-                      {item.label}
-                    </span>
-                  </button>
-                ))}
+                      <span className="text-[10px] sm:text-[11px] font-medium text-[#F7F4EE]/90 group-hover:text-[#E59856] transition-colors truncate max-w-full">
+                        <ScrambleText text={label} />
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
             </div>
 
-            {/* Action Buttons: Personal Quick Intro + Booking Wizard + CV Download */}
+            {/* Action Buttons */}
             <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
@@ -153,7 +162,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#CC5731] hover:bg-[#B04422] active:scale-[0.98] text-white font-bold text-xs sm:text-sm transition min-h-[46px]"
               >
                 <Play className="w-4 h-4 fill-current shrink-0" />
-                <span>Kenalan Cepat</span>
+                <ScrambleText text={t.hero.ctaStory} />
               </button>
 
               <button
@@ -162,7 +171,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#F6F2EB] hover:bg-[#E59856] hover:text-white text-[#131A20] font-bold text-xs sm:text-sm transition min-h-[46px]"
               >
                 <CalendarCheck2 className="w-4 h-4 shrink-0" />
-                <span>Booking Paket</span>
+                <ScrambleText text={t.hero.ctaBooking} />
               </button>
 
               <a
@@ -171,7 +180,7 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                 className="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-white/28 hover:border-white/60 hover:bg-white/10 text-[#F7F4EE] font-semibold text-xs sm:text-sm transition min-h-[46px]"
               >
                 <Download className="w-4 h-4 shrink-0" />
-                <span>CV 2026</span>
+                <ScrambleText text={t.hero.ctaCv} />
               </a>
             </div>
           </motion.div>
@@ -184,7 +193,6 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
             className="lg:col-span-5 flex flex-col items-center lg:items-end"
           >
             <div className="relative w-full max-w-[390px]">
-              {/* Signature Canva Slide 1 Halftone Rose Cutout (Floating Top-Right) */}
               <motion.img
                 src={COLLAGE_ASSETS.rose}
                 alt=""
@@ -195,7 +203,6 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                 className="pointer-events-none select-none float-organic absolute -top-7 -right-5 sm:-right-7 z-20 w-24 sm:w-28 h-auto drop-shadow-[0_14px_22px_rgba(4,16,24,0.55)]"
               />
 
-              {/* Signature Canva Slide 1 Halftone Reaching Hand Cutout (Bottom-Left frame overlap) */}
               <motion.img
                 src={COLLAGE_ASSETS.hand}
                 alt=""
@@ -206,20 +213,18 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                 className="pointer-events-none select-none absolute bottom-14 sm:bottom-14 -left-7 sm:-left-10 z-20 w-22 sm:w-26 h-auto drop-shadow-[0_16px_24px_rgba(4,16,24,0.55)]"
               />
 
-              {/* Interactive 2.5D Halftone Dot-Matrix Portrait Canvas */}
               <HalftonePortraitCanvas
                 src={PROFILE.avatarStudio}
                 alt="Potret Studio Evid Wijaya"
               />
 
-              {/* Dense Below-Frame Caption Bar */}
               <div className="mt-3.5 px-1 flex items-center justify-between gap-3">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A3BBC6]">
                     {PROFILE.location}
                   </p>
                   <p className="text-xs sm:text-sm font-semibold text-[#F7F4EE] mt-0.5">
-                    Developer · Video Editor · Graphic Designer
+                    <ScrambleText text={t.hero.portraitCaption} />
                   </p>
                 </div>
                 <a
@@ -236,28 +241,33 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
 
         {/* Interactive 3D Tilt + Animated Count-Up Verified Metrics Strip */}
         <div className="pt-5 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
-          {VERIFIED_METRICS.map((m) => (
-            <TiltCard
-              key={m.label}
-              tone="dark"
-              maxTilt={5}
-              className="rounded-2xl bg-white/[0.045] border border-white/12 px-4 py-3.5 hover:border-[#E59856]/50 transition-colors"
-            >
-              <div className="font-display text-xl sm:text-2xl font-extrabold text-[#F7F4EE] tabular-nums">
-                <CountUpMetric
-                  numeric={m.numeric}
-                  prefix={m.prefix}
-                  suffix={m.suffix}
-                  decimals={m.decimals}
-                  fallback={m.value}
-                />
-              </div>
-              <div className="text-xs font-semibold text-[#E59856] mt-0.5">{m.label}</div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-[#A3BBC6] mt-0.5">
-                {m.source}
-              </div>
-            </TiltCard>
-          ))}
+          {VERIFIED_METRICS.map((m, idx) => {
+            const loc = t.hero.metrics[idx]
+            return (
+              <TiltCard
+                key={m.label}
+                tone="dark"
+                maxTilt={5}
+                className="rounded-2xl bg-white/[0.045] border border-white/12 px-4 py-3.5 hover:border-[#E59856]/50 transition-colors"
+              >
+                <div className="font-display text-xl sm:text-2xl font-extrabold text-[#F7F4EE] tabular-nums">
+                  <CountUpMetric
+                    numeric={m.numeric}
+                    prefix={m.prefix}
+                    suffix={m.suffix}
+                    decimals={m.decimals}
+                    fallback={m.value}
+                  />
+                </div>
+                <div className="text-xs font-semibold text-[#E59856] mt-0.5">
+                  <ScrambleText text={loc?.label ?? m.label} />
+                </div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#A3BBC6] mt-0.5">
+                  <ScrambleText text={loc?.source ?? m.source} />
+                </div>
+              </TiltCard>
+            )
+          })}
         </div>
       </div>
     </section>

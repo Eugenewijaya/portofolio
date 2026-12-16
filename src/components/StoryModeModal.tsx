@@ -11,14 +11,16 @@ import {
   X,
 } from 'lucide-react'
 import {
-  CAREER_TIMELINE,
   PROFILE,
   PROJECTS,
   STORY_SLIDES,
   VERIFIED_METRICS,
   type StorySlide,
 } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
+import type { StorySlideTranslation, TranslationDictionary } from '../i18n/schema'
 import { buildStoryReplyUrl, buildWhatsAppOrderUrl } from '../lib/contact'
+import ScrambleText from './ScrambleText'
 
 interface StoryModeModalProps {
   isOpen: boolean
@@ -29,6 +31,7 @@ interface StoryModeModalProps {
 const SLIDE_DURATION_MS = 6000
 
 export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryModeModalProps) {
+  const { t } = useLanguage()
   const [currentIdx, setCurrentIdx] = useState(initialSlide)
   const [isPaused, setIsPaused] = useState(false)
   const [holdPaused, setHoldPaused] = useState(false)
@@ -44,6 +47,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
 
   const total = STORY_SLIDES.length
   const slide = STORY_SLIDES[currentIdx] ?? STORY_SLIDES[0]
+  const slideLoc = t.story.slides[currentIdx] ?? t.story.slides[0]
 
   useEffect(() => {
     if (isOpen) {
@@ -76,7 +80,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
     setLiked(false)
   }, [total])
 
-  // Auto-advance rAF loop (authentic IG Story progress bar)
+  // Auto-advance rAF loop
   useEffect(() => {
     if (!isOpen) return
     lastTick.current = 0
@@ -153,7 +157,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
 
   const handleReplySubmit = (e: FormEvent) => {
     e.preventDefault()
-    const url = buildStoryReplyUrl(slide.title, replyText)
+    const url = buildStoryReplyUrl(slideLoc?.title ?? slide.title, replyText)
     window.open(url, '_blank', 'noopener,noreferrer')
     setReplyText('')
   }
@@ -184,7 +188,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
         <ChevronLeft className="w-6 h-6" />
       </button>
 
-      {/* Authentic 9:16 Instagram Story Frame */}
+      {/* Vertical 9:16 Personal Intro Frame */}
       <div
         className={`relative w-full h-[100dvh] sm:w-[410px] sm:h-[min(810px,90dvh)] sm:rounded-[2rem] overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.7)] border border-white/15 flex flex-col justify-between ${surfaceClass}`}
         onTouchStart={(e) => {
@@ -200,17 +204,18 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
           }
         }}
       >
-        {/* Top Segmented IG Progress Bars + Author Header */}
+        {/* Top Segmented Progress Bars + Author Header */}
         <div className="relative z-30 px-3.5 pt-3.5 pb-2">
           <div className="grid grid-cols-8 gap-1 mb-3">
             {STORY_SLIDES.map((s, idx) => {
               const widthPct =
                 idx < currentIdx ? 100 : idx === currentIdx ? Math.min(100, progress * 100) : 0
+              const lbl = t.story.slides[idx]?.ringLabel ?? s.ringLabel
               return (
                 <button
                   key={s.id}
                   type="button"
-                  aria-label={`Lompat ke slide ${idx + 1}: ${s.ringLabel}`}
+                  aria-label={`Lompat ke slide ${idx + 1}: ${lbl}`}
                   onClick={() => {
                     setCurrentIdx(idx)
                     setProgress(0)
@@ -229,7 +234,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
             })}
           </div>
 
-          {/* IG Author Row */}
+          {/* Author Row */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="w-9 h-9 rounded-full p-[2px] ig-story-ring shrink-0">
@@ -247,7 +252,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
                       isLightSlide ? 'text-[#52606A]' : 'text-white/70'
                     }`}
                   >
-                    · {slide.timeLabel}
+                    · <ScrambleText text={slideLoc?.timeLabel ?? slide.timeLabel} />
                   </span>
                 </div>
                 <div
@@ -259,7 +264,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
                         : 'text-[#E59856]'
                   }`}
                 >
-                  {slide.chapter} · {slide.ringLabel}
+                  {slide.chapter} · <ScrambleText text={slideLoc?.ringLabel ?? slide.ringLabel} />
                 </div>
               </div>
             </div>
@@ -288,7 +293,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Tutup Quick Review Story"
+                aria-label="Tutup cerita singkat"
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition ${
                   isLightSlide
                     ? 'bg-[#131A20]/10 hover:bg-[#CC5731] hover:text-white'
@@ -329,16 +334,16 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
               transition={{ type: 'spring', stiffness: 130, damping: 20 }}
               className="relative z-20 pointer-events-none space-y-4"
             >
-              <StorySlideVisual slide={slide} onClose={onClose} />
+              <StorySlideVisual slide={slide} slideLoc={slideLoc} t={t} onClose={onClose} />
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Authentic Bottom IG Story Reply Bar */}
+        {/* Bottom Direct Reply Bar */}
         <div className="relative z-30 px-3.5 pb-4 pt-2 flex items-center gap-2">
           <form onSubmit={handleReplySubmit} className="flex-1 flex items-center gap-2">
             <label htmlFor="story-reply-input" className="sr-only">
-              Kirim balasan story ke WhatsApp
+              Kirim balasan ke WhatsApp
             </label>
             <input
               id="story-reply-input"
@@ -347,7 +352,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
               value={replyText}
               onFocus={() => setIsPaused(true)}
               onChange={(e) => setReplyText(e.target.value)}
-              placeholder={`Kirim pesan singkat buat ${PROFILE.handle}...`}
+              placeholder={t.story.replyPlaceholder}
               className={`w-full px-4 py-2.5 rounded-full text-xs focus:outline-none border ${
                 isLightSlide
                   ? 'bg-white border-[#131A20]/20 text-[#131A20] placeholder:text-[#52606A]'
@@ -366,7 +371,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
           <button
             type="button"
             onClick={() => setLiked((prev) => !prev)}
-            aria-label="Sukai story"
+            aria-label="Sukai slide"
             className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90 ${
               liked
                 ? 'bg-[#CC5731] text-white'
@@ -393,7 +398,21 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
   )
 }
 
-function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () => void }) {
+function StorySlideVisual({
+  slide,
+  slideLoc,
+  t,
+  onClose,
+}: {
+  slide: StorySlide
+  slideLoc: StorySlideTranslation
+  t: TranslationDictionary
+  onClose: () => void
+}) {
+  const kicker = slideLoc?.kicker ?? slide.kicker
+  const title = slideLoc?.title ?? slide.title
+  const subtitle = slideLoc?.subtitle ?? slide.subtitle
+
   switch (slide.visualType) {
     case 'portrait':
       return (
@@ -407,12 +426,14 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
           </div>
           <div className="text-center space-y-2">
             <span className="inline-block px-3 py-1 rounded-full bg-[#CC5731] text-white font-mono text-[10px] font-bold uppercase tracking-wider">
-              {slide.kicker}
+              <ScrambleText text={kicker} />
             </span>
             <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight">
-              {slide.title}
+              <ScrambleText text={title} />
             </h3>
-            <p className="text-sm text-[#A3BBC6] leading-relaxed">{slide.subtitle}</p>
+            <p className="text-sm text-[#A3BBC6] leading-relaxed">
+              <ScrambleText text={subtitle} />
+            </p>
           </div>
         </div>
       )
@@ -421,9 +442,11 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
       return (
         <div className="space-y-3.5">
           <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#CC5731]">
-            {slide.kicker}
+            <ScrambleText text={kicker} />
           </span>
-          <h3 className="font-display text-2xl font-extrabold leading-tight">{slide.title}</h3>
+          <h3 className="font-display text-2xl font-extrabold leading-tight">
+            <ScrambleText text={title} />
+          </h3>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-white p-3.5 border border-[#131A20]/10 text-center">
               <img
@@ -431,8 +454,12 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
                 alt="Developer"
                 className="w-full h-24 object-contain mb-2"
               />
-              <div className="font-display text-xs font-bold">Web &amp; App Dev</div>
-              <div className="text-[11px] text-[#52606A] mt-0.5">Next.js · Cloud · Rust</div>
+              <div className="font-display text-xs font-bold">
+                <ScrambleText text={t.story.dualDevTitle} />
+              </div>
+              <div className="text-[11px] text-[#52606A] mt-0.5">
+                <ScrambleText text={t.story.dualDevSub} />
+              </div>
             </div>
             <div className="rounded-2xl bg-[#071E2B] text-[#F7F4EE] p-3.5 text-center">
               <img
@@ -440,11 +467,17 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
                 alt="AI Video Editor"
                 className="w-full h-24 object-contain mb-2 bg-[#F6F2EB] rounded-xl p-1"
               />
-              <div className="font-display text-xs font-bold">AI Video Editor</div>
-              <div className="text-[11px] text-[#E59856] mt-0.5">Motion · Reels · TikTok</div>
+              <div className="font-display text-xs font-bold">
+                <ScrambleText text={t.story.dualEditTitle} />
+              </div>
+              <div className="text-[11px] text-[#E59856] mt-0.5">
+                <ScrambleText text={t.story.dualEditSub} />
+              </div>
             </div>
           </div>
-          <p className="text-xs text-[#52606A] leading-relaxed">{slide.subtitle}</p>
+          <p className="text-xs text-[#52606A] leading-relaxed">
+            <ScrambleText text={subtitle} />
+          </p>
         </div>
       )
 
@@ -452,22 +485,31 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
       return (
         <div className="space-y-4">
           <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E59856]">
-            {slide.kicker}
+            <ScrambleText text={kicker} />
           </span>
-          <h3 className="font-display text-2xl font-extrabold leading-tight">{slide.title}</h3>
+          <h3 className="font-display text-2xl font-extrabold leading-tight">
+            <ScrambleText text={title} />
+          </h3>
           <div className="grid grid-cols-2 gap-3">
-            {VERIFIED_METRICS.map((m) => (
-              <div
-                key={m.label}
-                className="rounded-2xl bg-[#0E2F40] border border-white/12 p-4"
-              >
-                <div className="font-display text-2xl font-extrabold text-[#E59856] tabular-nums">
-                  {m.value}
+            {VERIFIED_METRICS.map((m, idx) => {
+              const mLoc = t.hero.metrics[idx]
+              return (
+                <div
+                  key={m.value}
+                  className="rounded-2xl bg-[#0E2F40] border border-white/12 p-4"
+                >
+                  <div className="font-display text-2xl font-extrabold text-[#E59856] tabular-nums">
+                    {m.value}
+                  </div>
+                  <div className="text-xs font-bold text-[#F7F4EE] mt-1">
+                    <ScrambleText text={mLoc?.label ?? m.label} />
+                  </div>
+                  <div className="font-mono text-[10px] text-[#A3BBC6] mt-0.5">
+                    <ScrambleText text={mLoc?.source ?? m.source} />
+                  </div>
                 </div>
-                <div className="text-xs font-bold text-[#F7F4EE] mt-1">{m.label}</div>
-                <div className="font-mono text-[10px] text-[#A3BBC6] mt-0.5">{m.source}</div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       )
@@ -476,28 +518,37 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
       return (
         <div className="space-y-3.5">
           <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E59856]">
-            {slide.kicker}
+            <ScrambleText text={kicker} />
           </span>
-          <h3 className="font-display text-2xl font-extrabold leading-tight">{slide.title}</h3>
+          <h3 className="font-display text-2xl font-extrabold leading-tight">
+            <ScrambleText text={title} />
+          </h3>
           <div className="grid grid-cols-2 gap-2.5">
-            {PROJECTS.slice(0, 4).map((p) => (
-              <div
-                key={p.id}
-                className="rounded-2xl overflow-hidden bg-[#0E2F40] border border-white/14"
-              >
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  className="w-full h-24 object-cover object-top"
-                />
-                <div className="p-2.5">
-                  <div className="font-display text-[11px] font-bold truncate">{p.title}</div>
-                  <div className="font-mono text-[9px] text-[#A3BBC6] truncate">{p.category}</div>
+            {PROJECTS.slice(0, 4).map((p) => {
+              const pLoc = t.works.projects[p.id]
+              return (
+                <div
+                  key={p.id}
+                  className="rounded-2xl overflow-hidden bg-[#0E2F40] border border-white/14"
+                >
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    className="w-full h-24 object-cover object-top"
+                  />
+                  <div className="p-2.5">
+                    <div className="font-display text-[11px] font-bold truncate">{p.title}</div>
+                    <div className="font-mono text-[9px] text-[#A3BBC6] truncate">
+                      <ScrambleText text={pLoc?.categoryLabel ?? p.category} />
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
-          <p className="text-xs text-[#A3BBC6]">{slide.subtitle}</p>
+          <p className="text-xs text-[#A3BBC6]">
+            <ScrambleText text={subtitle} />
+          </p>
         </div>
       )
 
@@ -505,28 +556,36 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
       return (
         <div className="space-y-3.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#071E2B] text-white font-mono text-[10px] font-bold uppercase">
-            <span>{slide.kicker}</span>
+            <ScrambleText text={kicker} />
           </span>
-          <h3 className="font-display text-2xl font-extrabold leading-tight">{slide.title}</h3>
+          <h3 className="font-display text-2xl font-extrabold leading-tight">
+            <ScrambleText text={title} />
+          </h3>
           <div className="space-y-2.5">
             <div className="rounded-2xl bg-[#071E2B]/90 border border-white/15 p-4">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-sm">Paket 12 Video</span>
-                <span className="font-display text-lg font-extrabold text-[#E59856] tabular-nums">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-sm">
+                  <ScrambleText text={t.story.video12Name} />
+                </span>
+                <span className="font-display text-lg font-extrabold text-[#E59856] tabular-nums shrink-0">
                   Rp 1,6jt
                 </span>
               </div>
               <p className="text-[11px] text-[#A3BBC6] mt-1">
-                A-Roll Real Talent + B-Roll Animasi / Full Animasi · Gratis 4x Revisi
+                <ScrambleText text={t.story.video12Sub} />
               </p>
             </div>
             <div className="rounded-2xl bg-white/14 border border-white/20 p-4">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-sm">Satuan 1 Video</span>
-                <span className="font-display text-lg font-extrabold tabular-nums">Rp 185rb</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-sm">
+                  <ScrambleText text={t.story.video1Name} />
+                </span>
+                <span className="font-display text-lg font-extrabold tabular-nums shrink-0">
+                  Rp 185rb
+                </span>
               </div>
               <p className="text-[11px] text-white/85 mt-1">
-                Durasi max 3 menit · Brief jelas · Gratis 4x Tiket Revisi
+                <ScrambleText text={t.story.video1Sub} />
               </p>
             </div>
           </div>
@@ -537,7 +596,7 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
             className="pointer-events-auto w-full py-3 rounded-full bg-white text-[#131A20] font-bold text-xs flex items-center justify-center gap-2"
           >
             <img src="/logos/whatsapp.svg" alt="" className="w-4 h-4" />
-            <span>Tanya Slot Editing</span>
+            <ScrambleText text={t.story.videoWaCta} />
           </a>
         </div>
       )
@@ -546,30 +605,36 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
       return (
         <div className="space-y-3.5">
           <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#CC5731]">
-            {slide.kicker}
+            <ScrambleText text={kicker} />
           </span>
-          <h3 className="font-display text-2xl font-extrabold leading-tight">{slide.title}</h3>
+          <h3 className="font-display text-2xl font-extrabold leading-tight">
+            <ScrambleText text={title} />
+          </h3>
           <div className="space-y-2.5">
             <div className="rounded-2xl bg-[#071E2B] text-[#F7F4EE] p-4">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-sm">Basic All-In</span>
-                <span className="font-display text-lg font-extrabold text-[#E59856] tabular-nums">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-sm">
+                  <ScrambleText text={t.story.webBasicName} />
+                </span>
+                <span className="font-display text-lg font-extrabold text-[#E59856] tabular-nums shrink-0">
                   Rp 500rb
                 </span>
               </div>
               <p className="text-[11px] text-[#A3BBC6] mt-1">
-                + cPanel sederhana &amp; Include Hosting 1 Tahun · Gratis 4x Revisi
+                <ScrambleText text={t.story.webBasicSub} />
               </p>
             </div>
             <div className="rounded-2xl bg-white border border-[#131A20]/12 p-4">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-sm">Source Code Only</span>
-                <span className="font-display text-lg font-extrabold text-[#CC5731] tabular-nums">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-sm">
+                  <ScrambleText text={t.story.webSourceName} />
+                </span>
+                <span className="font-display text-lg font-extrabold text-[#CC5731] tabular-nums shrink-0">
                   Rp 300rb
                 </span>
               </div>
               <p className="text-[11px] text-[#52606A] mt-1">
-                Full source code rapi siap deploy mandiri · Gratis 4x Revisi
+                <ScrambleText text={t.story.webSourceSub} />
               </p>
             </div>
           </div>
@@ -580,7 +645,7 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
             className="pointer-events-auto w-full py-3 rounded-full bg-[#CC5731] text-white font-bold text-xs flex items-center justify-center gap-2"
           >
             <img src="/logos/whatsapp.svg" alt="" className="w-4 h-4" />
-            <span>Order Web Company Profile</span>
+            <ScrambleText text={t.story.webWaCta} />
           </a>
         </div>
       )
@@ -589,20 +654,28 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
       return (
         <div className="space-y-3">
           <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E59856]">
-            {slide.kicker}
+            <ScrambleText text={kicker} />
           </span>
-          <h3 className="font-display text-xl font-extrabold leading-tight">{slide.title}</h3>
+          <h3 className="font-display text-xl font-extrabold leading-tight">
+            <ScrambleText text={title} />
+          </h3>
           <div className="space-y-2">
-            {CAREER_TIMELINE.slice(0, 4).map((c) => (
+            {t.career.timeline.slice(0, 4).map((c, idx) => (
               <div
-                key={c.org}
+                key={idx}
                 className="rounded-2xl bg-[#0E2F40] border border-white/12 px-4 py-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-xs text-[#F7F4EE] truncate">{c.role}</span>
-                  <span className="font-mono text-[10px] text-[#E59856] shrink-0">{c.period}</span>
+                  <span className="font-bold text-xs text-[#F7F4EE] truncate">
+                    <ScrambleText text={c.role} />
+                  </span>
+                  <span className="font-mono text-[10px] text-[#E59856] shrink-0">
+                    <ScrambleText text={c.period} />
+                  </span>
                 </div>
-                <div className="text-[11px] text-[#A3BBC6] truncate mt-0.5">{c.org}</div>
+                <div className="text-[11px] text-[#A3BBC6] truncate mt-0.5">
+                  <ScrambleText text={c.org} />
+                </div>
               </div>
             ))}
           </div>
@@ -621,10 +694,14 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
           </div>
           <div>
             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-white/80">
-              {slide.kicker}
+              <ScrambleText text={kicker} />
             </span>
-            <h3 className="font-display text-3xl font-extrabold mt-1">{slide.title}</h3>
-            <p className="text-xs text-white/85 mt-1.5 leading-relaxed">{slide.subtitle}</p>
+            <h3 className="font-display text-3xl font-extrabold mt-1">
+              <ScrambleText text={title} />
+            </h3>
+            <p className="text-xs text-white/85 mt-1.5 leading-relaxed">
+              <ScrambleText text={subtitle} />
+            </p>
           </div>
           <div className="pointer-events-auto flex flex-col gap-2.5 pt-1">
             <a
@@ -634,7 +711,9 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
               className="w-full py-3.5 rounded-full bg-[#071E2B] hover:bg-[#131A20] text-white font-bold text-xs flex items-center justify-center gap-2"
             >
               <img src="/logos/whatsapp.svg" alt="" className="w-4 h-4" />
-              <span>Chat WhatsApp ({PROFILE.whatsappDisplay})</span>
+              <span>
+                <ScrambleText text={t.story.ctaWaPrefix} /> ({PROFILE.whatsappDisplay})
+              </span>
             </a>
             <a
               href={PROFILE.cvPdfUrl}
@@ -642,17 +721,18 @@ function StorySlideVisual({ slide, onClose }: { slide: StorySlide; onClose: () =
               className="w-full py-3 rounded-full bg-white text-[#131A20] font-bold text-xs flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4" />
-              <span>Unduh CV PDF 2026</span>
+              <ScrambleText text={t.story.ctaCvBtn} />
             </a>
             <button
               type="button"
               onClick={onClose}
               className="w-full py-2.5 rounded-full border border-white/35 text-white text-xs font-semibold"
             >
-              Lihat Web Lengkap
+              <ScrambleText text={t.story.ctaBackWeb} />
             </button>
           </div>
         </div>
       )
   }
 }
+

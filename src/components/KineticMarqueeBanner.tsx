@@ -1,20 +1,12 @@
 import { COLLAGE_ASSETS } from '../data/portfolio'
-
-const ITEMS = [
-  'FULL-STACK WEB & APP',
-  'AI VIDEO EDITING',
-  'MOTION GRAPHICS',
-  'GRAPHIC DESIGN',
-  'CLOUD & SYSTEM BUILDER',
-  'RUST & NEXT.JS',
-  'A BOY WITH PALUGADA',
-]
+import { useLanguage } from '../i18n/LanguageContext'
 
 /**
  * High-energy editorial kinetic strip separating major chapters with Canva slash motifs.
  */
 export default function KineticMarqueeBanner() {
-  const repeated = [...ITEMS, ...ITEMS, ...ITEMS]
+  const { t } = useLanguage()
+  const repeated = [...t.marquee, ...t.marquee, ...t.marquee]
 
   return (
     <div
