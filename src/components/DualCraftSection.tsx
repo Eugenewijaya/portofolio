@@ -36,14 +36,14 @@ export default function DualCraftSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-8">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
-              02 · DUAL IDENTITY
+              02 · KERJAANKU SEHARI-HARI
             </p>
             <h2 className="font-display text-[clamp(1.65rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.03em] leading-[1.04] mt-1.5">
-              Satu Orang. Dua Eksekusi Penuh.
+              Kenapa Satu Orang, Dua Bidang?
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#52606A] max-w-md md:pr-12 leading-relaxed">
-            Tidak perlu cari dua vendor terpisah—dari sistem web yang rapi sampai video sosial media yang menahan perhatian.
+            Simpel sih: aku betah di dua-duanya. Pagi bisa ngoding web buat operasional, sore lanjut ngedit Reels biar pesan brand-nya nyampe—jadi kamu nggak perlu bolak-balik ke dua orang terpisah.
           </p>
         </div>
 

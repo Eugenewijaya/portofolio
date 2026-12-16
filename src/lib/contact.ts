@@ -11,7 +11,7 @@ export function sanitizeField(value: string, maxLen = MAX_FIELD_LEN): string {
 export function buildWhatsAppOrderUrl(packageName: string, priceLabel: string): string {
   const safePkg = sanitizeField(packageName, 140)
   const safePrice = sanitizeField(priceLabel, 60)
-  const text = `Halo Evid, saya tertarik dengan ${safePkg} (${safePrice}). Saya sudah menyiapkan brief singkat dan ingin diskusi lebih lanjut.`
+  const text = `Hai Evid! Aku habis lihat portofoliomu dan tertarik ngobrol soal ${safePkg} (${safePrice}). Brief singkatnya udah ada, boleh diskusi bentar?`
   return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }
 
@@ -20,13 +20,13 @@ export function buildWhatsAppBriefUrl(params: {
   service: string
   message: string
 }): string {
-  const safeName = sanitizeField(params.name, 80) || 'Calon Klien'
-  const safeService = sanitizeField(params.service, 100) || 'Diskusi Proyek'
-  const safeMsg = sanitizeField(params.message, MAX_NOTE_LEN) || 'Halo Evid, saya ingin konsultasi proyek.'
+  const safeName = sanitizeField(params.name, 80) || 'Teman Baru'
+  const safeService = sanitizeField(params.service, 100) || 'Ngobrol Proyek / Kolaborasi'
+  const safeMsg = sanitizeField(params.message, MAX_NOTE_LEN) || 'Hai Evid, yuk ngobrol sebentar soal proyek atau kerja sama.'
   const lines = [
-    `Halo Evid (@epidoey), saya ${safeName}.`,
-    `Layanan: ${safeService}`,
-    `Brief singkat: ${safeMsg}`,
+    `Hai Evid (@epidoey), aku ${safeName}.`,
+    `Topik / Layanan: ${safeService}`,
+    `Cerita singkatnya: ${safeMsg}`,
   ].join('\n')
   return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`
 }
@@ -35,8 +35,8 @@ export function buildStoryReplyUrl(slideTitle: string, message: string): string 
   const safeSlide = sanitizeField(slideTitle, 80)
   const safeMsg = sanitizeField(message, 280)
   const text = safeMsg
-    ? `Halo Evid, balas dari Story "${safeSlide}": ${safeMsg}`
-    : `Halo Evid, saya baru lihat Quick Review Story "${safeSlide}" di portofoliomu dan ingin diskusi!`
+    ? `Hai Evid, habis lihat Story "${safeSlide}": ${safeMsg}`
+    : `Hai Evid, baru selesai swipe Story "${safeSlide}" di portofoliomu—yuk ngobrol!`
   return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }
 
@@ -53,18 +53,18 @@ export function buildOrderTicketWhatsAppUrl(params: {
   const safePkg = sanitizeField(params.packageName, 100)
   const safePrice = sanitizeField(params.price, 40)
   const safeFormat = params.formatOption ? sanitizeField(params.formatOption, 100) : ''
-  const safeClient = sanitizeField(params.clientName, 80) || 'Calon Klien'
+  const safeClient = sanitizeField(params.clientName, 80) || 'Teman Baru'
   const safeTimeline = sanitizeField(params.timeline, 60) || 'Fleksibel'
-  const safeBrief = sanitizeField(params.brief, MAX_NOTE_LEN) || 'Brief akan didiskusikan via chat.'
+  const safeBrief = sanitizeField(params.brief, MAX_NOTE_LEN) || 'Nanti kita obrolin detailnya di chat ya.'
 
   const lines = [
-    `Halo Evid (@epidoey), saya ingin booking layanan:`,
+    `Hai Evid (@epidoey), aku habis susun tiket order di portofoliomu:`,
     `• Layanan: ${safeCat}`,
     `• Paket: ${safePkg} (${safePrice})`,
     ...(safeFormat ? [`• Format: ${safeFormat}`] : []),
-    `• Nama / Brand: ${safeClient}`,
-    `• Target Tayang: ${safeTimeline}`,
-    `• Ringkasan Brief: ${safeBrief}`,
+    `• Dari: ${safeClient}`,
+    `• Target waktu: ${safeTimeline}`,
+    `• Brief singkat: ${safeBrief}`,
     `• Termasuk Gratis 4x Tiket Revisi (minor).`,
   ].join('\n')
 

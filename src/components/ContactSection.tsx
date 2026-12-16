@@ -61,13 +61,13 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
           <div className="lg:col-span-6 space-y-4">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#E59856]">
-                07 · WORK WITH ME
+                07 · YUK NGOBROL DULU
               </p>
               <h2 className="font-display text-[clamp(1.9rem,4.2vw,3.3rem)] font-extrabold tracking-[-0.035em] leading-[0.98] mt-1.5">
                 WORK WITH ME.
               </h2>
               <p className="text-xs sm:text-sm text-[#A3BBC6] mt-2 max-w-md leading-relaxed">
-                Siap bantu proyek web company profile, aplikasi custom, atau stok konten video AI untuk brand kamu.
+                Nggak harus langsung deal kok—mau tanya-tanya paket video AI, bikin web company profile, atau ajak ngobrol soal posisi di timmu, pintu selalu kebuka.
               </p>
             </div>
 
@@ -97,7 +97,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   <span className="text-[#E59856] font-mono text-xs ml-1">{PROFILE.handle}</span>
                 </div>
                 <p className="text-xs text-[#A3BBC6]">
-                  Fast response via WhatsApp · {PROFILE.location}
+                  Paling cepet dibales di WhatsApp · {PROFILE.location}
                 </p>
 
                 <div className="flex flex-wrap justify-center sm:justify-start gap-2 pt-0.5">
@@ -213,16 +213,16 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
           {/* Right: Fast WhatsApp Brief Form */}
           <div className="lg:col-span-6 rounded-[1.75rem] bg-[#F6F2EB] text-[#131A20] p-5 sm:p-7 shadow-2xl">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#CC5731]">
-              KIRIM BRIEF SINGKAT
+              TULIS PESAN SINGKAT
             </p>
             <h3 className="font-display text-xl sm:text-2xl font-extrabold mt-1">
-              Langsung Terhubung ke WhatsApp
+              Ceritain Aja Maumu, Langsung Masuk WhatsApp
             </h3>
 
             <form onSubmit={handleBriefSubmit} className="mt-4 space-y-3.5">
               <div>
                 <label htmlFor="brief-name" className="block text-xs font-bold text-[#131A20] mb-1">
-                  Nama / Brand
+                  Namamu / Brand / Tim
                 </label>
                 <input
                   id="brief-name"
@@ -231,14 +231,14 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   maxLength={80}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Contoh: Budi — Kopi Nusantara"
+                  placeholder="Contoh: Budi — Kopi Nusantara / HR PT Maju"
                   className="w-full px-3.5 py-3 rounded-xl bg-white border border-[#131A20]/14 text-sm text-[#131A20] placeholder:text-[#52606A]/65 focus:border-[#CC5731] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label htmlFor="brief-service" className="block text-xs font-bold text-[#131A20] mb-1">
-                  Pilih Layanan / Paket
+                  Mau Ngobrolin Apa?
                 </label>
                 <select
                   id="brief-service"
@@ -258,15 +258,15 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   <option value="Jasa Web Company Profile — Source Code Only (Rp 300rb)">
                     Web Company Profile — Source Code Only (Rp 300.000)
                   </option>
-                  <option value="Rekrutmen / Kolaborasi Custom App">
-                    Rekrutmen Full-Time / Proyek Custom App
+                  <option value="Rekrutmen Full-Time / Kolaborasi Custom App">
+                    Rekrutmen Full-Time / Ajak Gabung Tim / Custom App
                   </option>
                 </select>
               </div>
 
               <div>
                 <label htmlFor="brief-msg" className="block text-xs font-bold text-[#131A20] mb-1">
-                  Ringkasan Brief
+                  Cerita Singkat / Brief Awal
                 </label>
                 <textarea
                   id="brief-msg"
@@ -275,7 +275,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   maxLength={500}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tulis konsep singkat, target tayang, atau link referensi..."
+                  placeholder="Santai aja, tulis konsep singkat, target waktu, atau info peran yang lagi dicari..."
                   className="w-full px-3.5 py-3 rounded-xl bg-white border border-[#131A20]/14 text-sm text-[#131A20] placeholder:text-[#52606A]/65 focus:border-[#CC5731] focus:outline-none resize-none"
                 />
               </div>
@@ -287,7 +287,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                 <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center p-1 shrink-0">
                   <img src="/logos/whatsapp.svg" alt="" className="w-full h-full" />
                 </span>
-                <span>Kirim Brief ke WhatsApp</span>
+                <span>Kirim &amp; Mulai Obrolan di WhatsApp</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </button>
             </form>

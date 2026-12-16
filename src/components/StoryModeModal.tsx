@@ -347,7 +347,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
               value={replyText}
               onFocus={() => setIsPaused(true)}
               onChange={(e) => setReplyText(e.target.value)}
-              placeholder={`Balas story ${PROFILE.handle}...`}
+              placeholder={`Balas story ${PROFILE.handle}, santai aja...`}
               className={`w-full px-4 py-2.5 rounded-full text-xs focus:outline-none border ${
                 isLightSlide
                   ? 'bg-white border-[#131A20]/20 text-[#131A20] placeholder:text-[#52606A]'

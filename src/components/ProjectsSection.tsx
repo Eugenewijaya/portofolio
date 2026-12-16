@@ -74,11 +74,14 @@ export default function ProjectsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7 sm:mb-8">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#E59856]">
-              04 · SELECTED WORKS · CODE × CONTENT
+              04 · KARYA NYATA · CODE × KONTEN
             </p>
             <h2 className="font-display text-[clamp(1.7rem,3.5vw,2.9rem)] font-extrabold tracking-[-0.03em] leading-[1.04] mt-1.5">
-              Karya Nyata, Bukan Mockup.
+              Ini yang Beneran Udah Aku Bikin.
             </h2>
+            <p className="text-xs sm:text-sm text-[#A3BBC6] mt-1.5 max-w-xl">
+              Bukan sekadar pajangan slide—semua di bawah ini bisa kamu klik &amp; buka langsung buat lihat gaya kerjaku.
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-1.5 sm:gap-2" role="tablist" aria-label="Filter kategori proyek">
@@ -264,10 +267,10 @@ export default function ProjectsSection() {
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#E59856]">
                 <Film className="w-3.5 h-3.5" />
-                <span>CONTENT EDITING, DESIGN &amp; EVENT PROOF</span>
+                <span>SISI DESAIN, REELS &amp; DOKUMENTASI</span>
               </div>
               <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#F7F4EE] mt-1">
-                Output Reels, Feed @starchamps.id &amp; Dokumentasi Event
+                Kalau Mau Lihat Hasil Kontenku, Ini Buktinya
               </h3>
             </div>
             <img

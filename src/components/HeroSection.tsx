@@ -10,11 +10,11 @@ interface HeroSectionProps {
 }
 
 const STORY_HIGHLIGHTS = [
-  { slideIdx: 0, label: 'Intro', img: PROFILE.avatarStudio },
+  { slideIdx: 0, label: 'Kenalan', img: PROFILE.avatarStudio },
   { slideIdx: 3, label: 'Karya', img: '/projects/seeyou-babe-photobooth.webp' },
   { slideIdx: 4, label: 'Video AI', img: '/creative/reel-3.webp' },
   { slideIdx: 5, label: 'Web', img: '/projects/star-champs.webp' },
-  { slideIdx: 7, label: 'Kontak', img: PROFILE.avatarCandid },
+  { slideIdx: 7, label: 'Ngobrol', img: PROFILE.avatarCandid },
 ]
 
 const HERO_PARALLAX_STICKERS: CollageStickerSpec[] = [
@@ -61,12 +61,12 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
             aria-hidden="true"
             className="hidden sm:block h-4 w-auto opacity-85"
           />
-          <span className="tracking-wide font-mono text-xs uppercase">Portofolio 2026</span>
+          <span className="tracking-wide font-mono text-xs uppercase">Kenalan Yuk · 2026</span>
         </div>
 
         {/* Main Asymmetric Dense Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
-          {/* Left Column — Wide Canva-Matched Display Typography + Dense Quick Controls */}
+          {/* Left Column — Wide Canva-Matched Display Typography + Friendly Storytelling Intro */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -96,20 +96,18 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
             </h1>
 
             <p className="mt-3 text-base sm:text-xl font-semibold text-[#F7F4EE]/95 max-w-xl leading-snug">
-              {PROFILE.roleHeadline}
+              Hai, kenalin aku Evid — Full-Stack Developer yang juga aktif jadi AI Social Media Video Editor.
             </p>
 
-            <p className="mt-2 text-sm text-[#A3BBC6] max-w-lg leading-relaxed">
-              Bangun web company profile &amp; sistem SaaS produksi sekaligus edit video Reels/TikTok{' '}
-              <span className="text-[#F7F4EE] font-semibold">A-Roll + B-Roll Animasi</span> atau{' '}
-              <span className="text-[#F7F4EE] font-semibold">Full Animation</span>.
+            <p className="mt-2 text-sm text-[#A3BBC6] max-w-xl leading-relaxed">
+              Lagi nyari partner buat bikin web &amp; konten video, atau lagi nge-review kandidat buat timmu? Santai aja, scroll pelan-pelan—atau langsung intip versi ringkasnya kayak lagi buka IG Story di bawah.
             </p>
 
             {/* Instagram Story Highlights Strip (Using real Reels & Live App thumbnails) */}
             <div className="mt-5 w-full rounded-2xl bg-white/[0.05] border border-white/12 p-3 sm:p-4 backdrop-blur-sm">
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#A3BBC6]">
-                  Quick Review · Buka Seperti IG Story
+                  Lagi buru-buru? Cek Quick Review ala IG Story
                 </span>
                 <span className="font-mono text-[10px] sm:text-[11px] text-[#E59856] font-bold tabular-nums shrink-0">
                   {STORY_SLIDES.length} Slides

@@ -136,10 +136,10 @@ export default function OrderWizardModal({ isOpen, preset, onClose }: OrderWizar
             </div>
 
             <h2 id="booking-wizard-title" className="font-display text-lg sm:text-xl font-extrabold leading-tight">
-              Susun Paket &amp; Brief Cepat
+              Yuk Susun Paket &amp; Brief-mu
             </h2>
             <p className="text-xs text-[#A3BBC6] mt-1.5 leading-relaxed">
-              Pilih paket, atur format, dan langsung kirim tiket order rapi ke WhatsApp Evid.
+              Pilih paket, atur format, terus tinggal kirim tiket ringkasnya ke WhatsApp-ku biar langsung nyambung.
             </p>
 
             {/* Step Progress List */}
@@ -184,7 +184,7 @@ export default function OrderWizardModal({ isOpen, preset, onClose }: OrderWizar
           {/* Live Selected Summary Pill */}
           <div className="hidden md:block rounded-2xl bg-white/[0.06] border border-white/12 p-4 space-y-2">
             <div className="font-mono text-[10px] uppercase tracking-wider text-[#A3BBC6]">
-              Estimasi Terpilih
+              Estimasi Paket Pilihanmu
             </div>
             <div className="font-display text-xl font-extrabold text-[#F7F4EE] tabular-nums">
               {currentPkg.price}
@@ -228,10 +228,10 @@ export default function OrderWizardModal({ isOpen, preset, onClose }: OrderWizar
                 >
                   <div>
                     <h3 className="font-display text-lg sm:text-xl font-extrabold">
-                      Layanan apa yang sedang kamu butuhkan?
+                      Lagi butuh dibantuin yang mana nih?
                     </h3>
                     <p className="text-xs sm:text-sm text-[#52606A] mt-1">
-                      Pilih salah satu track layanan studio Evid Wijaya.
+                      Pilih dulu salah satu layanan di bawah, nanti kita lanjut pilih paketnya.
                     </p>
                   </div>
 

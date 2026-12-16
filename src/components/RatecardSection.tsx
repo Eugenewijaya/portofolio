@@ -49,14 +49,14 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-9">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
-              05 · RATECARD &amp; LAYANAN
+              05 · RATECARD TERBUKA
             </p>
             <h2 className="font-display text-[clamp(1.7rem,3.5vw,2.9rem)] font-extrabold tracking-[-0.03em] leading-[1.04] mt-1.5">
-              Harga Jelas. Tanpa Biaya Tersembunyi.
+              Biar Enak di Awal, Ini Harga Paketku.
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#52606A] max-w-md leading-relaxed">
-            Pilih paket konten video AI atau website company profile—semua sudah termasuk{' '}
+            Kalau kamu lagi butuh stok video AI atau web company profile, aku taruh angkanya terbuka di sini—semua sudah include{' '}
             <strong className="text-[#131A20]">Gratis 4x Tiket Revisi</strong>.
           </p>
         </div>
@@ -227,10 +227,10 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pb-5 mb-5 border-b border-white/12">
             <div className="lg:col-span-8">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#E59856]">
-                ATURAN REVISI TRANSPARAN · STANDAR INDUSTRI
+                BIAR SAMA-SAMA NYAMAN · ATURAN REVISI
               </p>
               <h3 className="font-display text-xl sm:text-2xl font-extrabold mt-1.5 leading-tight">
-                Bedanya Revisi Minor &amp; Revisi Mayor
+                Sekalian Aku Jelasin Bedanya Revisi Minor &amp; Mayor
               </h3>
               <p className="text-xs sm:text-sm text-[#A3BBC6] mt-1.5 max-w-2xl leading-relaxed">
                 {REVISION_POLICY.ticketRule}

@@ -95,14 +95,14 @@ export default function StudioTourSection({ onOpenBooking }: StudioTourSectionPr
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-9">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
-              03 · ALUR KERJA STUDIO (INTERACTIVE TOUR)
+              03 · CARA KERJA BARENG
             </p>
             <h2 className="font-display text-[clamp(1.65rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.03em] leading-[1.04] mt-1.5">
-              Dari Brief Singkat ke Tayang Live.
+              Kalau Kita Kerja Bareng, Alurnya Kayak Gini.
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#52606A] max-w-md leading-relaxed">
-            Scroll atau pilih stasiun <strong className="text-[#131A20]">01–05</strong> untuk melihat alur produksi video AI &amp; website di studio Evid.
+            Scroll aja atau klik angka <strong className="text-[#131A20]">01–05</strong> biar kebayang gimana serunya proses dari obrolan awal sampai hasilmu tayang.
           </p>
         </div>
 
