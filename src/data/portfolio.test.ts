@@ -3,12 +3,17 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   BRAND_LOGOS,
+  CHAPTERS,
+  COLLAGE_ASSETS,
+  CREATIVE_PROOF,
   DUAL_TRACKS,
+  PARTNER_LOGOS,
   PROFILE,
   PROJECTS,
   RATECARDS,
   REVISION_POLICY,
   STORY_SLIDES,
+  STUDIO_TOUR_STATIONS,
 } from './portfolio'
 
 const publicDir = resolve(process.cwd(), 'public')
@@ -43,14 +48,22 @@ describe('portfolio data integrity & local asset existence', () => {
     expect(REVISION_POLICY.major.webExamples.length).toBeGreaterThanOrEqual(3)
   })
 
-  it('verifies every referenced local asset exists in public/', () => {
+  it('verifies every referenced local asset (including halftone cutouts, Reels & partner logos) exists in public/', () => {
     const paths = [
       PROFILE.avatarStudio,
       PROFILE.avatarCandid,
       PROFILE.cvPdfUrl,
+      ...Object.values(COLLAGE_ASSETS),
       ...BRAND_LOGOS.map((b) => b.file),
       ...DUAL_TRACKS.flatMap((t) => [t.illustration, t.lottiePath, ...t.logos]),
+      ...STUDIO_TOUR_STATIONS.flatMap((s) => [s.illustration, s.sticker, ...s.logos]),
       ...PROJECTS.map((p) => p.image),
+      CREATIVE_PROOF.starChampsGrid,
+      CREATIVE_PROOF.starChampsProfile,
+      CREATIVE_PROOF.evidReading,
+      ...CREATIVE_PROOF.reels.map((r) => r.image),
+      ...CREATIVE_PROOF.events.map((e) => e.image),
+      ...PARTNER_LOGOS.map((p) => p.file),
       ...RATECARDS.flatMap((r) => [r.illustration, r.lottiePath]),
       '/illustrations/cloud-hosting.svg',
       '/illustrations/revision-guide.svg',
@@ -63,8 +76,11 @@ describe('portfolio data integrity & local asset existence', () => {
     }
   })
 
-  it('has 8 IG Story Quick Review slides and 14 live GitHub projects', () => {
+  it('has 7 chapters, 5 studio tour stations, 8 IG Story slides, 14 live GitHub projects & 8 real partner logos', () => {
+    expect(CHAPTERS).toHaveLength(7)
+    expect(STUDIO_TOUR_STATIONS).toHaveLength(5)
     expect(STORY_SLIDES).toHaveLength(8)
     expect(PROJECTS).toHaveLength(14)
+    expect(PARTNER_LOGOS).toHaveLength(8)
   })
 })

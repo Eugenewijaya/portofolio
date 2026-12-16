@@ -1,50 +1,82 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { AlertCircle, ArrowUpRight, CheckCircle2, Info, ShieldCheck } from 'lucide-react'
-import { COOPERATION_STEPS, RATECARDS, REVISION_POLICY } from '../data/portfolio'
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CalendarCheck2,
+  CheckCircle2,
+  Info,
+  ShieldCheck,
+} from 'lucide-react'
+import { COLLAGE_ASSETS, COOPERATION_STEPS, RATECARDS, REVISION_POLICY } from '../data/portfolio'
 import { buildWhatsAppOrderUrl } from '../lib/contact'
 import LottieVisual from './LottieVisual'
+import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
 
-export default function RatecardSection() {
+interface RatecardSectionProps {
+  onOpenBooking: (presetCategory?: 'video' | 'web', packageId?: string) => void
+}
+
+const RATECARD_STICKERS: CollageStickerSpec[] = [
+  {
+    src: COLLAGE_ASSETS.rose,
+    className: 'top-8 -right-8 sm:right-2 w-24 sm:w-32 h-auto',
+    parallaxY: [-22, 24],
+    rotateRange: [6, -6],
+    opacity: 0.9,
+  },
+  {
+    src: COLLAGE_ASSETS.camera,
+    className: 'bottom-16 -left-8 sm:left-2 w-24 sm:w-32 h-auto',
+    parallaxY: [24, -22],
+    rotateRange: [-5, 5],
+    opacity: 0.88,
+  },
+]
+
+export default function RatecardSection({ onOpenBooking }: RatecardSectionProps) {
   const [revisionTab, setRevisionTab] = useState<'video' | 'web'>('video')
 
   return (
-    <section id="ratecard" className="surface-cream scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 text-[#131A20]">
-      <div className="max-w-7xl mx-auto">
+    <section
+      id="ratecard"
+      className="surface-cream relative scroll-mt-20 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 text-[#131A20] overflow-hidden"
+    >
+      <PaperCollageLayer stickers={RATECARD_STICKERS} />
+
+      <div className="relative z-10 max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-9">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
-              04 · RATECARD &amp; LAYANAN
+              05 · RATECARD &amp; LAYANAN
             </p>
-            <h2 className="font-display text-[clamp(1.85rem,3.8vw,3.1rem)] font-extrabold tracking-[-0.03em] leading-[1.04] mt-2">
-              Harga Jelas.
-              <br />
-              Tanpa Biaya Tersembunyi.
+            <h2 className="font-display text-[clamp(1.7rem,3.5vw,2.9rem)] font-extrabold tracking-[-0.03em] leading-[1.04] mt-1.5">
+              Harga Jelas. Tanpa Biaya Tersembunyi.
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#52606A] max-w-md leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#52606A] max-w-md leading-relaxed">
             Pilih paket konten video AI atau website company profile—semua sudah termasuk{' '}
             <strong className="text-[#131A20]">Gratis 4x Tiket Revisi</strong>.
           </p>
         </div>
 
-        {/* Two Service Pillars */}
-        <div className="space-y-10">
+        {/* Two Service Pillars (Dense Cards) */}
+        <div className="space-y-6">
           {RATECARDS.map((cat) => (
             <div
               key={cat.id}
-              className="rounded-[2rem] bg-white border border-[#131A20]/10 p-6 sm:p-8 lg:p-10 shadow-[0_22px_50px_-28px_rgba(19,26,32,0.16)]"
+              className="rounded-[1.75rem] bg-white border border-[#131A20]/10 p-5 sm:p-7 shadow-[0_20px_44px_-24px_rgba(19,26,32,0.14)]"
             >
-              {/* Visual Header Band (Illustration + Lottie + Concise Intro) */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-8 mb-8 border-b border-[#131A20]/10">
+              {/* Visual Header Band */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pb-5 mb-5 border-b border-[#131A20]/10">
                 <div className="lg:col-span-7">
-                  <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#CC5731]">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#CC5731]">
                       {cat.eyebrow}
                     </span>
                     {cat.engineNote && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#071E2B] text-[#F7F4EE] text-[11px] font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#071E2B] text-[#F7F4EE] text-[10px] font-bold">
                         <img
                           src="/logos/googlegemini.svg"
                           alt="Google Gemini"
@@ -54,61 +86,63 @@ export default function RatecardSection() {
                       </span>
                     )}
                   </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight">
                     {cat.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#52606A] mt-2 max-w-xl leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#52606A] mt-1.5 max-w-xl leading-relaxed">
                     {cat.tagline}
                   </p>
 
                   {/* Requirement Pill */}
-                  <div className="mt-4 inline-flex items-start gap-2.5 px-4 py-2.5 rounded-2xl bg-[#F6F2EB] border border-[#131A20]/8 text-xs font-medium text-[#131A20]">
+                  <div className="mt-3 inline-flex items-start gap-2 px-3.5 py-2 rounded-xl bg-[#F6F2EB] border border-[#131A20]/8 text-xs font-medium text-[#131A20]">
                     <Info className="w-4 h-4 text-[#CC5731] shrink-0 mt-0.5" />
                     <span>{cat.requirement}</span>
                   </div>
                 </div>
 
                 {/* Real Internet Illustration + Lottie Visual */}
-                <div className="lg:col-span-5 rounded-2xl bg-[#F6F2EB] p-4 grid grid-cols-2 gap-3 items-center">
+                <div className="lg:col-span-5 rounded-2xl bg-[#F6F2EB] p-3.5 grid grid-cols-2 gap-3 items-center">
                   <img
                     src={cat.illustration}
                     alt={`Ilustrasi ${cat.title}`}
-                    className="w-full h-32 sm:h-36 object-contain"
+                    className="w-full h-28 sm:h-32 object-contain"
                   />
                   <LottieVisual
                     src={cat.lottiePath}
                     fallbackIllustration={
-                      cat.id === 'web' ? '/illustrations/cloud-hosting.svg' : '/illustrations/video-editor.svg'
+                      cat.id === 'web'
+                        ? '/illustrations/cloud-hosting.svg'
+                        : '/illustrations/video-editor.svg'
                     }
                     alt={`Animasi ${cat.title}`}
-                    className="w-full h-32 sm:h-36"
+                    className="w-full h-28 sm:h-32"
                   />
                 </div>
               </div>
 
-              {/* Packages Grid (2 Asymmetric/Balanced Cards — NO 3-equal AI-slop boxes) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* Packages Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {cat.packages.map((pkg, idx) => (
                   <motion.div
                     key={pkg.id}
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
-                    transition={{ type: 'spring', stiffness: 100, damping: 20, delay: idx * 0.08 }}
-                    className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition ${
+                    transition={{ type: 'spring', stiffness: 105, damping: 20, delay: idx * 0.06 }}
+                    className={`rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition ${
                       pkg.recommended
                         ? 'bg-[#071E2B] text-[#F7F4EE] border border-[#071E2B]'
                         : 'bg-[#F6F2EB] text-[#131A20] border border-[#131A20]/12'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <span className="font-display text-lg sm:text-xl font-bold leading-snug">
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="font-display text-base sm:text-lg font-bold leading-snug">
                           {pkg.name}
                         </span>
                         {pkg.badge && (
                           <span
-                            className={`shrink-0 px-3 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider ${
+                            className={`shrink-0 px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider ${
                               pkg.recommended
                                 ? 'bg-[#CC5731] text-white'
                                 : 'bg-[#131A20] text-[#F7F4EE]'
@@ -119,12 +153,12 @@ export default function RatecardSection() {
                         )}
                       </div>
 
-                      <div className="pb-5 mb-5 border-b border-current/12">
-                        <div className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">
+                      <div className="pb-4 mb-4 border-b border-current/12">
+                        <div className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums">
                           {pkg.price}
                         </div>
                         <p
-                          className={`font-mono text-xs mt-1.5 ${
+                          className={`font-mono text-xs mt-1 ${
                             pkg.recommended ? 'text-[#E59856]' : 'text-[#52606A]'
                           }`}
                         >
@@ -132,9 +166,9 @@ export default function RatecardSection() {
                         </p>
                       </div>
 
-                      <ul className="space-y-2.5">
+                      <ul className="space-y-2">
                         {pkg.highlights.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-sm leading-snug">
+                          <li key={item} className="flex items-start gap-2 text-xs sm:text-sm leading-snug">
                             <CheckCircle2
                               className={`w-4 h-4 shrink-0 mt-0.5 ${
                                 pkg.recommended ? 'text-[#E59856]' : 'text-[#CC5731]'
@@ -148,22 +182,39 @@ export default function RatecardSection() {
                       </ul>
                     </div>
 
-                    <a
-                      href={buildWhatsAppOrderUrl(pkg.whatsappLabel, pkg.price)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`mt-7 w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-full text-sm font-bold transition min-h-[48px] active:scale-[0.98] ${
-                        pkg.recommended
-                          ? 'bg-[#CC5731] hover:bg-[#B04422] text-white'
-                          : 'bg-[#131A20] hover:bg-[#CC5731] text-[#F7F4EE]'
-                      }`}
-                    >
-                      <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center p-1 shrink-0">
-                        <img src="/logos/whatsapp.svg" alt="" className="w-full h-full" />
-                      </span>
-                      <span>Pesan Paket Ini via WhatsApp</span>
-                      <ArrowUpRight className="w-4 h-4 shrink-0" />
-                    </a>
+                    {/* Dual Action: Interactive Booking Wizard + Direct WhatsApp */}
+                    <div className="mt-5 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onOpenBooking(cat.id, pkg.id)}
+                        className={`flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full text-xs sm:text-sm font-bold transition min-h-[46px] active:scale-[0.98] ${
+                          pkg.recommended
+                            ? 'bg-[#CC5731] hover:bg-[#B04422] text-white'
+                            : 'bg-[#131A20] hover:bg-[#CC5731] text-[#F7F4EE]'
+                        }`}
+                      >
+                        <CalendarCheck2 className="w-4 h-4 shrink-0" />
+                        <span>Atur Brief &amp; Pesan</span>
+                      </button>
+
+                      <a
+                        href={buildWhatsAppOrderUrl(pkg.whatsappLabel, pkg.price)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Chat WhatsApp langsung untuk ${pkg.name}`}
+                        title="Chat WhatsApp langsung"
+                        className={`shrink-0 inline-flex items-center justify-center gap-1 px-3.5 py-3 rounded-full text-xs font-bold transition min-h-[46px] border ${
+                          pkg.recommended
+                            ? 'border-white/25 hover:bg-white/12 text-[#F7F4EE]'
+                            : 'border-[#131A20]/20 hover:bg-white text-[#131A20]'
+                        }`}
+                      >
+                        <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center p-0.5">
+                          <img src="/logos/whatsapp.svg" alt="" className="w-full h-full" />
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -171,26 +222,25 @@ export default function RatecardSection() {
           ))}
         </div>
 
-        {/* Standard Minor vs Major Revision Guide (Industry Standard — Transparent & Easy to Scan) */}
-        <div className="mt-10 rounded-[2rem] bg-[#071E2B] text-[#F7F4EE] p-6 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-7 mb-7 border-b border-white/12">
+        {/* Standard Minor vs Major Revision Guide */}
+        <div className="mt-6 rounded-[1.75rem] bg-[#071E2B] text-[#F7F4EE] p-5 sm:p-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pb-5 mb-5 border-b border-white/12">
             <div className="lg:col-span-8">
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E59856]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#E59856]">
                 ATURAN REVISI TRANSPARAN · STANDAR INDUSTRI
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold mt-1.5 leading-tight">
                 Bedanya Revisi Minor &amp; Revisi Mayor
               </h3>
-              <p className="text-sm text-[#A3BBC6] mt-2 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#A3BBC6] mt-1.5 max-w-2xl leading-relaxed">
                 {REVISION_POLICY.ticketRule}
               </p>
 
-              {/* Toggle Video vs Web examples so text stays super clean */}
-              <div className="mt-5 inline-flex p-1 rounded-full bg-white/8 border border-white/12">
+              <div className="mt-4 inline-flex p-1 rounded-full bg-white/8 border border-white/12">
                 <button
                   type="button"
                   onClick={() => setRevisionTab('video')}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition min-h-[38px] ${
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition min-h-[36px] ${
                     revisionTab === 'video' ? 'bg-[#CC5731] text-white' : 'text-[#A3BBC6] hover:text-white'
                   }`}
                 >
@@ -199,7 +249,7 @@ export default function RatecardSection() {
                 <button
                   type="button"
                   onClick={() => setRevisionTab('web')}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition min-h-[38px] ${
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition min-h-[36px] ${
                     revisionTab === 'web' ? 'bg-[#CC5731] text-white' : 'text-[#A3BBC6] hover:text-white'
                   }`}
                 >
@@ -209,38 +259,38 @@ export default function RatecardSection() {
             </div>
 
             <div className="lg:col-span-4 flex justify-center">
-              <div className="rounded-2xl bg-[#F6F2EB] p-4 w-full max-w-[260px]">
+              <div className="rounded-2xl bg-[#F6F2EB] p-3.5 w-full max-w-[230px]">
                 <img
                   src="/illustrations/revision-guide.svg"
                   alt="Ilustrasi panduan revisi minor dan mayor"
-                  className="w-full h-32 object-contain"
+                  className="w-full h-28 object-contain"
                   loading="lazy"
                 />
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Minor Revision Box */}
-            <div className="rounded-3xl bg-[#0E2F40] border border-white/12 p-6">
-              <div className="flex items-center gap-2.5 mb-2">
+            <div className="rounded-2xl bg-[#0E2F40] border border-white/12 p-5">
+              <div className="flex items-center gap-2 mb-1.5">
                 <ShieldCheck className="w-5 h-5 text-[#E59856]" />
-                <h4 className="font-display text-lg font-bold text-[#F7F4EE]">
+                <h4 className="font-display text-base sm:text-lg font-bold text-[#F7F4EE]">
                   {REVISION_POLICY.minor.title}
                 </h4>
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#E59856] font-bold">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#E59856] font-bold">
                 {REVISION_POLICY.minor.subtitle}
               </p>
-              <p className="text-xs sm:text-sm text-[#A3BBC6] mt-2 leading-relaxed">
+              <p className="text-xs text-[#A3BBC6] mt-1.5 leading-relaxed">
                 {REVISION_POLICY.minor.summary}
               </p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-2">
                 {(revisionTab === 'video'
                   ? REVISION_POLICY.minor.videoExamples
                   : REVISION_POLICY.minor.webExamples
                 ).map((ex) => (
-                  <li key={ex} className="flex items-start gap-2.5 text-sm text-[#F7F4EE]/92">
+                  <li key={ex} className="flex items-start gap-2 text-xs sm:text-sm text-[#F7F4EE]/92">
                     <CheckCircle2 className="w-4 h-4 text-[#E59856] shrink-0 mt-0.5" />
                     <span>{ex}</span>
                   </li>
@@ -249,23 +299,25 @@ export default function RatecardSection() {
             </div>
 
             {/* Major Revision Box */}
-            <div className="rounded-3xl bg-white text-[#131A20] p-6">
-              <div className="flex items-center gap-2.5 mb-2">
+            <div className="rounded-2xl bg-white text-[#131A20] p-5">
+              <div className="flex items-center gap-2 mb-1.5">
                 <AlertCircle className="w-5 h-5 text-[#CC5731]" />
-                <h4 className="font-display text-lg font-bold">{REVISION_POLICY.major.title}</h4>
+                <h4 className="font-display text-base sm:text-lg font-bold">
+                  {REVISION_POLICY.major.title}
+                </h4>
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#CC5731] font-bold">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#CC5731] font-bold">
                 {REVISION_POLICY.major.subtitle}
               </p>
-              <p className="text-xs sm:text-sm text-[#52606A] mt-2 leading-relaxed">
+              <p className="text-xs text-[#52606A] mt-1.5 leading-relaxed">
                 {REVISION_POLICY.major.summary}
               </p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-2">
                 {(revisionTab === 'video'
                   ? REVISION_POLICY.major.videoExamples
                   : REVISION_POLICY.major.webExamples
                 ).map((ex) => (
-                  <li key={ex} className="flex items-start gap-2.5 text-sm text-[#131A20]">
+                  <li key={ex} className="flex items-start gap-2 text-xs sm:text-sm text-[#131A20]">
                     <AlertCircle className="w-4 h-4 text-[#CC5731] shrink-0 mt-0.5" />
                     <span>{ex}</span>
                   </li>
@@ -274,27 +326,21 @@ export default function RatecardSection() {
             </div>
           </div>
 
-          {/* 5-Step Cooperation Process Strip (Direct callback to Canva Slide 5) */}
-          <div className="mt-8 pt-7 border-t border-white/12">
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A3BBC6] font-bold">
-                ALUR KERJA · COOPERATION PROCESS
-              </span>
-              <span className="font-mono text-[11px] text-[#E59856]">5 LANGKAH RINGKAS</span>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          {/* Compact 5-Step Strip */}
+          <div className="mt-6 pt-5 border-t border-white/12">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
               {COOPERATION_STEPS.map((st) => (
                 <div
                   key={st.num}
-                  className="rounded-2xl border border-white/18 bg-white/[0.04] px-4 py-3.5"
+                  className="rounded-xl border border-white/16 bg-white/[0.04] px-3.5 py-2.5"
                 >
-                  <span className="font-mono text-[11px] font-bold text-[#E59856] tabular-nums">
+                  <span className="font-mono text-[10px] font-bold text-[#E59856] tabular-nums">
                     {st.num}
                   </span>
-                  <div className="font-display text-sm font-bold text-[#F7F4EE] mt-0.5">
+                  <div className="font-display text-xs sm:text-sm font-bold text-[#F7F4EE] mt-0.5">
                     {st.title}
                   </div>
-                  <p className="text-[11px] text-[#A3BBC6] mt-1 leading-snug">{st.desc}</p>
+                  <p className="text-[11px] text-[#A3BBC6] mt-0.5 leading-snug">{st.desc}</p>
                 </div>
               ))}
             </div>

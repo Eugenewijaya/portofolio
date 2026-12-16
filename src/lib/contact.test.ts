@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  buildOrderTicketWhatsAppUrl,
   buildStoryReplyUrl,
   buildWhatsAppBriefUrl,
   buildWhatsAppOrderUrl,
@@ -37,5 +38,22 @@ describe('contact helpers', () => {
     const url = buildStoryReplyUrl('AI Editor Social Media', 'Mau tanya slot 12 video')
     expect(decodeURIComponent(url)).toContain('AI Editor Social Media')
     expect(decodeURIComponent(url)).toContain('Mau tanya slot 12 video')
+  })
+
+  it('builds a structured Booking Wizard WhatsApp ticket with 4x revision guarantee', () => {
+    const url = buildOrderTicketWhatsAppUrl({
+      categoryLabel: 'AI Editor Social Media',
+      packageName: 'Paket 12 Video Konten',
+      price: 'Rp 1.600.000',
+      formatOption: 'A-Roll Real Talent + B-Roll Animation',
+      clientName: 'Budi Kopi',
+      timeline: 'Minggu ini',
+      brief: '12 video edukasi kopi untuk Reels',
+    })
+    const decoded = decodeURIComponent(url)
+    expect(url.startsWith(`https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=`)).toBe(true)
+    expect(decoded).toContain('Paket 12 Video Konten')
+    expect(decoded).toContain('A-Roll Real Talent + B-Roll Animation')
+    expect(decoded).toContain('Gratis 4x Tiket Revisi')
   })
 })

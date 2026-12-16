@@ -16,9 +16,9 @@
 ## 2. Frontend & Asset Security
 
 - [x] **No `dangerouslySetInnerHTML`:** Verified zero raw HTML injection in `src/` via static grep.
-- [x] **SVG Isolation:** All downloaded SVGs (`public/logos/`, `public/illustrations/`) sanitized for zero `<script>` / `on*=` attributes and rendered via `<img>`.
+- [x] **SVG Isolation & Canvas Safety:** All downloaded SVGs (`public/logos/`, `public/illustrations/`, `public/collage/`) sanitized for zero `<script>` / `on*=` attributes and rendered via `<img>`; `HalftonePortraitCanvas` reads only local same-origin `/avatar.png`.
 - [x] **External Link Hygiene:** All `target="_blank"` links include `rel="noopener noreferrer"`.
-- [x] **Safe Deep-Link Construction:** WhatsApp / Story brief helpers sanitize, cap length, and URL-encode inputs (verified by Vitest `src/lib/contact.test.ts`).
+- [x] **Safe Deep-Link Construction:** WhatsApp, Story & Booking Wizard brief helpers sanitize, cap length, and URL-encode inputs (verified by Vitest `src/lib/contact.test.ts`).
 
 ---
 
@@ -39,7 +39,7 @@
 ## 5. Automated Testing & Audits
 
 - [x] **Dependency Audit:** `npm audit --omit=dev` reports `0 vulnerabilities`.
-- [x] **Build & Typecheck:** `npm run typecheck`, `npm test` (8/8), `npm run lint` (0 errors), and `npm run build` pass cleanly.
+- [x] **Build & Typecheck:** `npm run typecheck`, `npm test` (9/9), `npm run lint` (0 errors), and `npm run build` pass cleanly.
 - [x] **Runtime Verification:** Playwright audit confirms zero `console.error`, zero failed network requests, zero horizontal overflow across `1440px`/`768px`/`375px`, and live deployment verification on Vercel.
 
 ---

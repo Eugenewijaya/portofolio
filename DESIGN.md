@@ -1,17 +1,17 @@
 # Design System: Evid Wijaya (`@epidoey`) — Editorial Dev × AI Motion Studio
 
-> **Sumber Visual:** Sintesis Canva Portfolio (`evid-wijaya-portofolio.my.canva.site` — 14 slides) × Video Referensi 1 (`@reedcode.id` `nadi.`) × Video Referensi 2 (`@aaksanurirwan` `JAWA`)  
+> **Sumber Visual:** Sintesis Canva Portfolio PDF 14 Slide (`CyGrotesk-WideBold` + `HelveticaWorld`) × Video 1 (`@reedcode.id` `nadi.`) × Video 2 (`@aaksanurirwan` `JAWA`) × Video 3 (`MotionSites.ai` Dot-Matrix Hero)  
 > **Standar Craft:** `stitch-skills` (`taste-design`) + `anti-slop-guardrails` + `animation-motion-skills` (`motion-design`)
 
 ---
 
 ## 1. Visual Theme & Atmosphere
 
-Antarmuka **editorial modern yang hangat, tajam, dan manusiawi** — memadukan atmosfer gelap *deep ocean teal* + *film grain* + bokeh terracotta khas dek Canva Evid Wijaya dengan keterbacaan terang *warm studio paper* ala `nadi.` dan komposisi galeri bento asimetris gelap ala `JAWA`.
+Antarmuka **editorial zine padat yang hangat, taktil, dan penuh dimensi** — memadukan atmosfer gelap *deep ocean teal* + *film grain* + bokeh terracotta & stiker **halftone paper cutout asli** dari portofolio Canva Evid dengan keterbacaan kertas cetak *warm studio paper* (`nadi.`), kedalaman parallax & bento padat (`JAWA`), dan potret partikel *halftone dot-matrix* interaktif (`MotionSites.ai`).
 
-- **Density:** `4/10` — *Editorial Gallery Balanced*. Setiap section fokus pada 1 ide utama, minim kalimat, didominasi ilustrasi vektor, animasi Lottie, dan screenshot proyek nyata.
-- **Variance:** `8/10` — *Asymmetric Editorial Rhythm*. Tidak ada grid 3 kotak seragam yang berulang. Bergantian antara split-screen asimetris (Hero), 2-track visual studio (Dual Role), bento 1-besar + 2-bertumpuk (Selected Works), kartu harga 2-kolom (Ratecard), dan timeline padat (Career).
-- **Motion:** `7/10` — *Tactile Editorial Choreography*. Menggunakan fisika pegas (`stiffness: 100, damping: 20`), animasi Lottie asli untuk ilustrasi hidup, dan pengalaman tap/hold/swipe **Instagram Story** yang responsif 60fps.
+- **Density:** `7.5/10` — *Dense Editorial Magazine*. Padding vertikal dirapatkan (`py-10 sm:py-14`), minim ruang kosong, tekstur titik kertas halus pada permukaan terang, pemisah kertas sobek (`TornPaperDivider`), serta stiker halftone cutout di margin luar.
+- **Variance:** `9/10` — *Asymmetric Editorial Rhythm*. Hero dot-matrix + IG highlights → 2-track Dual Craft → Sticky Scroll Studio Tour (`01–05`) → Dark Bento 14 Live Apps + Reels/Event Proof → Ratecard + Minor/Major Guide + Multi-Step Booking Wizard → Career + 8 Real Partner Logos + Bucket-Hat Collage → Work With Me.
+- **Motion:** `8/10` — *Reference-Matched Choreography*. 2.5D interactive halftone dot-matrix canvas (Video 3), scroll-drawn sticky terracotta route + 4-step booking wizard (Video 1), multi-layer scroll parallax paper cutouts (Video 2), Lottie JSON asli, dan 60fps IG Story Mode.
 
 ---
 

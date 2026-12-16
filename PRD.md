@@ -157,3 +157,19 @@ Menggunakan ilustrasi editorial unDraw + animasi Lottie ringan agar minim teks n
 4. Audit keamanan `docs/security/` (4 dokumen lengkap + zero secret leak + `npm audit` clean).
 5. Verifikasi visual Playwright di 3 viewport (`1440×900`, `768×1024`, `375×812`) termasuk menguji mode **IG Story Quick Review**, filter proyek, modal detail, dan tab ratecard dengan zero `console.error` dan zero horizontal overflow.
 6. Live production berhasil di-deploy ke **Vercel** dan diverifikasi HTTP 200.
+
+---
+
+## 6. Pembaruan v2.5 — Analisis 3 Video Referensi Drive & Collage Kertas Padat
+
+Berdasarkan analisis penuh 3 video referensi dan deck PDF 14 slide yang diunggah di Google Drive (`ref/`):
+
+1. **Video Referensi 3 (`MotionSites.ai` Dot-Matrix Hero):** Hero potret kini menjalankan **Interactive 2.5D Halftone Dot-Matrix Portrait** (`HalftonePortraitCanvas.tsx`) berbasis HTML5 Canvas yang merespons kursor secara real-time dengan tombol cepat `Dot-Matrix ↔ Foto` serta fallback `prefers-reduced-motion`.
+2. **Video Referensi 1 (`nadi.` Scroll Studio Tour + Multi-Step Booking Wizard):**
+   - Ditambahkan **Section 03 — Alur Kerja Studio (`#tour`, `StudioTourSection.tsx`)** dengan panel kiri *sticky* dan jalur terracotta beranimasi mengikuti scroll (`01 Brief Jelas` → `05 Tayang & Handover`).
+   - Ditambahkan **Multi-Step Booking Wizard (`OrderWizardModal.tsx`)** ber-sidebar gelap untuk menyusun layanan, paket, format video (`A-Roll + B-Roll Animasi` / `Full Animation`), brief, dan tiket order WhatsApp 1-klik.
+3. **Video Referensi 2 (`JAWA` Z-Depth Parallax + Layout Padat Minim Ruang Kosong):**
+   - Seluruh padding vertikal dirapatkan (`py-10 sm:py-14`) dengan tekstur kertas titik (*editorial dot-paper*) dan pemisah kertas sobek (`TornPaperDivider.tsx`).
+   - Area margin diisi stiker **halftone paper cutout asli** dari portofolio Canva Evid (`halftone-rose`, `halftone-hand`, `halftone-camera`, `halftone-megaphone`, `halftone-butterfly`, `halftone-eyes`, `evid-buckethat` + `speech-bubble`, bokeh flares) bergerak parallax via `PaperCollageLayer.tsx`.
+   - Ditambahkan **Output Reels, Feed `@starchamps.id` & Dokumentasi Event** nyata di `#works` serta **8 Logo Client & Partner asli** (Slide 13) di `#career`.
+

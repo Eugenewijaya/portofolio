@@ -94,10 +94,164 @@ export const VERIFIED_METRICS = [
 export const CHAPTERS = [
   { id: 'hero', num: '01', label: 'Intro' },
   { id: 'craft', num: '02', label: 'Peran' },
-  { id: 'works', num: '03', label: 'Karya' },
-  { id: 'ratecard', num: '04', label: 'Ratecard' },
-  { id: 'career', num: '05', label: 'Karir' },
-  { id: 'contact', num: '06', label: 'Kontak' },
+  { id: 'tour', num: '03', label: 'Alur' },
+  { id: 'works', num: '04', label: 'Karya' },
+  { id: 'ratecard', num: '05', label: 'Ratecard' },
+  { id: 'career', num: '06', label: 'Karir' },
+  { id: 'contact', num: '07', label: 'Kontak' },
+] as const
+
+export const COLLAGE_ASSETS = {
+  rose: '/collage/halftone-rose.webp',
+  roseAlt: '/collage/halftone-rose-alt.webp',
+  hand: '/collage/halftone-hand.webp',
+  camera: '/collage/halftone-camera.webp',
+  megaphone: '/collage/halftone-megaphone.webp',
+  butterfly: '/collage/halftone-butterfly.webp',
+  eyes: '/collage/halftone-eyes.webp',
+  buckethat: '/collage/evid-buckethat.webp',
+  speechBubble: '/collage/speech-bubble.webp',
+  bokehArc: '/collage/bokeh-arc.webp',
+  bokehGlow: '/collage/bokeh-glow.webp',
+  bokehOrb: '/collage/bokeh-orb.webp',
+  slashes: '/collage/canva-slashes.svg',
+  chevrons: '/collage/canva-chevrons.svg',
+  dots: '/collage/canva-dots.svg',
+} as const
+
+export interface StudioTourStation {
+  num: string
+  roomTag: string
+  title: string
+  subtitle: string
+  eta: string
+  deliverables: string[]
+  illustration: string
+  sticker: string
+  logos: string[]
+  accentLabel: string
+}
+
+export const STUDIO_TOUR_STATIONS: StudioTourStation[] = [
+  {
+    num: '01',
+    roomTag: 'MEJA BRIEFING',
+    title: 'Brief Jelas & Riset Referensi',
+    subtitle: 'Sepakati tujuan bisnis, gaya visual, target audiens, dan aset mentah sejak hari pertama.',
+    eta: 'Hari 1',
+    deliverables: ['Checklist brief video/web jelas', 'Referensi tone & referensi kompetitor', 'Lock scope paket & deadline'],
+    illustration: '/illustrations/revision-guide.svg',
+    sticker: '/collage/halftone-eyes.webp',
+    logos: ['/logos/figma.svg', '/logos/canva.svg'],
+    accentLabel: 'Syarat wajib agar revisi hemat',
+  },
+  {
+    num: '02',
+    roomTag: 'STORYBOARD & WIREFRAME',
+    title: 'Konsep Alur, Hook & Struktur',
+    subtitle: 'Susun hook 3 detik pertama untuk Reels/TikTok atau kerangka layout company profile.',
+    eta: 'Hari 1–2',
+    deliverables: ['Hook & pacing script video AI', 'Wireframe section web responsif', 'Approval arah sebelum produksi'],
+    illustration: '/illustrations/content-creator.svg',
+    sticker: '/collage/halftone-camera.webp',
+    logos: ['/logos/googlegemini.svg', '/logos/framer.svg'],
+    accentLabel: 'Gemini Neon / Carbon Assist',
+  },
+  {
+    num: '03',
+    roomTag: 'DEV & AI MOTION LAB',
+    title: 'Eksekusi Coding & AI Editing',
+    subtitle: 'Bangun web React/Next.js/cPanel atau rakit A-Roll talent + B-Roll animasi / full animation.',
+    eta: 'Hari 2–4',
+    deliverables: ['Build cepat mobile-first & SEO siap', 'Subtitle dinamis, SFX, color & motion', 'Preview tautan staging / draft HD'],
+    illustration: '/illustrations/developer.svg',
+    sticker: '/collage/halftone-megaphone.webp',
+    logos: ['/logos/react.svg', '/logos/nextjs.svg', '/logos/ffmpeg.svg'],
+    accentLabel: 'Dual Craft · 1 Studio',
+  },
+  {
+    num: '04',
+    roomTag: 'RUANG KONTROL KUALITAS',
+    title: 'Gratis 4x Tiket Revisi Minor',
+    subtitle: 'Kumpulkan catatan koreksi per tiket agar perubahan rapi, cepat, dan terukur.',
+    eta: 'Hari 4–5',
+    deliverables: ['4x kuota revisi minor transparan', 'Cek kualitas mobile & ritme visual', 'Zero biaya kejutan di tengah jalan'],
+    illustration: '/illustrations/video-editor.svg',
+    sticker: '/collage/halftone-butterfly.webp',
+    logos: ['/logos/typescript.svg', '/logos/tailwindcss.svg'],
+    accentLabel: 'Standar Minor vs Mayor Jelas',
+  },
+  {
+    num: '05',
+    roomTag: 'GATE TAYANG & HANDOVER',
+    title: 'File Final HD & Web Live Online',
+    subtitle: 'Serah terima master video siap upload atau website online di cPanel/Vercel + panduan.',
+    eta: 'Selesai',
+    deliverables: ['Master video 9:16 / 16:9 bebas watermark', 'Akses cPanel + hosting 1 thn / source code', 'Dukungan serah terima via WhatsApp'],
+    illustration: '/illustrations/launch.svg',
+    sticker: '/collage/halftone-hand.webp',
+    logos: ['/logos/vercel.svg', '/logos/github.svg', '/logos/googlecloud.svg'],
+    accentLabel: 'Siap Tayang & Konversi',
+  },
+]
+
+export const CREATIVE_PROOF = {
+  starChampsGrid: '/creative/starchamps-grid.webp',
+  starChampsProfile: '/creative/starchamps-profile.webp',
+  reels: [
+    {
+      title: 'Anak Yaa.. — Edukasi Terapi',
+      handle: '@starchamps.id',
+      format: 'Reels 9:16 · A-Roll + Subtitle Motion',
+      image: '/creative/reel-1.webp',
+    },
+    {
+      title: 'Parenting Insight — Sesi Klinik',
+      handle: '@starchamps.id',
+      format: 'Reels 9:16 · Pacing & Color',
+      image: '/creative/reel-2.webp',
+    },
+    {
+      title: 'Anak Sering Dibentak — Hook Viral',
+      handle: '@starchamps.id',
+      format: 'Reels 9:16 · Kinetic Typography',
+      image: '/creative/reel-3.webp',
+    },
+  ],
+  events: [
+    {
+      title: 'Buddhist Worship — Stage & Candlelight',
+      role: 'PIC Dokumentasi & Fotografi',
+      image: '/creative/bw-stage.webp',
+    },
+    {
+      title: 'KLB HIMPSI 2024 — Novotel TangCity',
+      role: 'Koordinator Sistem Informasi & Fotografer',
+      image: '/creative/himpsi-congress.webp',
+    },
+    {
+      title: 'PadiCareID — Bangkit Capstone App',
+      role: 'Cloud Computing API Developer',
+      image: '/creative/padicare-mockup.webp',
+    },
+    {
+      title: 'Web Konseling Gratis KLB HIMPSI',
+      role: 'Full-Stack Web Registrasi',
+      image: '/creative/himpsi-web.webp',
+    },
+  ],
+  evidReading: '/creative/evid-reading.webp',
+} as const
+
+export const PARTNER_LOGOS = [
+  { name: 'Star Champs Indonesia', file: '/partners/starchamps.webp', darkBg: true },
+  { name: 'Sagara Karya Kreanusati', file: '/partners/skk.webp', darkBg: false },
+  { name: 'Bangkit Academy', file: '/partners/bangkit.webp', darkBg: false },
+  { name: 'KLB HIMPSI 2024', file: '/partners/klb-himpsi.webp', darkBg: true },
+  { name: 'Buddhist Worship', file: '/partners/buddhist-worship.webp', darkBg: false },
+  { name: 'STMIK Kuwera', file: '/partners/stmik-kuwera.webp', darkBg: true },
+  { name: 'TheraCare', file: '/partners/theracare.webp', darkBg: false },
+  { name: 'Yayasan Dasa Paramita', file: '/partners/dasa-paramita.webp', darkBg: false },
 ] as const
 
 export const BRAND_LOGOS: BrandLogo[] = [

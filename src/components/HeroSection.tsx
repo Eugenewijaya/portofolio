@@ -1,109 +1,138 @@
 import { motion } from 'framer-motion'
-import { ArrowDownRight, Download, Play } from 'lucide-react'
-import { PROFILE, STORY_SLIDES, VERIFIED_METRICS } from '../data/portfolio'
+import { ArrowDownRight, CalendarCheck2, Download, Play } from 'lucide-react'
+import { COLLAGE_ASSETS, PROFILE, STORY_SLIDES, VERIFIED_METRICS } from '../data/portfolio'
+import HalftonePortraitCanvas from './HalftonePortraitCanvas'
+import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
 
 interface HeroSectionProps {
   onOpenStory: (startIdx: number) => void
+  onOpenBooking: (presetCategory?: 'video' | 'web') => void
 }
 
 const STORY_HIGHLIGHTS = [
   { slideIdx: 0, label: 'Intro', img: PROFILE.avatarStudio },
   { slideIdx: 3, label: 'Karya', img: '/projects/seeyou-babe-photobooth.webp' },
-  { slideIdx: 4, label: 'Video AI', img: '/illustrations/video-editor.svg', isIcon: true },
+  { slideIdx: 4, label: 'Video AI', img: '/creative/reel-3.webp' },
   { slideIdx: 5, label: 'Web', img: '/projects/star-champs.webp' },
   { slideIdx: 7, label: 'Kontak', img: PROFILE.avatarCandid },
 ]
 
-export default function HeroSection({ onOpenStory }: HeroSectionProps) {
+const HERO_PARALLAX_STICKERS: CollageStickerSpec[] = [
+  {
+    src: COLLAGE_ASSETS.bokehGlow,
+    className: '-bottom-16 right-[-4%] w-[24rem] sm:w-[32rem] h-auto',
+    parallaxY: [-18, 22],
+    rotateRange: [-2, 3],
+    opacity: 0.55,
+  },
+  {
+    src: COLLAGE_ASSETS.bokehOrb,
+    className: 'top-10 -left-24 w-64 sm:w-80 h-auto',
+    parallaxY: [16, -20],
+    rotateRange: [2, -3],
+    opacity: 0.32,
+  },
+  {
+    src: COLLAGE_ASSETS.dots,
+    className: 'top-24 right-4 sm:right-10 w-16 sm:w-20 h-auto invert opacity-35',
+    parallaxY: [-12, 16],
+    rotateRange: [0, 0],
+    opacity: 0.35,
+  },
+]
+
+export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="surface-ocean relative min-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 pb-24 sm:pb-28 px-4 sm:px-6 lg:px-8 text-[#F7F4EE] overflow-hidden"
+      className="surface-ocean relative pt-20 sm:pt-24 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 text-[#F7F4EE] overflow-hidden"
     >
-      {/* Ambient Soft Bokeh Accents (Canva Slide 1 aesthetic — painterly, non-neon) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 right-[-6%] w-[26rem] h-[26rem] rounded-full bg-[#CC5731]/25 blur-[110px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-28 right-[14%] w-64 h-64 rounded-full bg-[#E59856]/15 blur-[90px]"
-      />
+      {/* Multi-Layer Z-Depth Canva Bokeh & Halftone Dot Parallax */}
+      <PaperCollageLayer stickers={HERO_PARALLAX_STICKERS} />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full flex-1 flex flex-col justify-between gap-8">
-        {/* Top Editorial Rule (Exact Canva Slide 1 motif: @EPIDOEY ────────── Portofolio) */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-7">
+        {/* Top Editorial Rule (Exact Canva Slide 1 motif: @EPIDOEY ────────── Portofolio 2026) */}
         <div className="flex items-center gap-4 text-xs sm:text-sm font-medium tracking-wider text-[#F7F4EE]/85">
           <span className="font-mono uppercase tracking-[0.2em]">{PROFILE.handle}</span>
           <span className="h-[1px] flex-1 bg-white/30" />
-          <span className="tracking-wide">Portofolio 2026</span>
+          <img
+            src={COLLAGE_ASSETS.slashes}
+            alt=""
+            aria-hidden="true"
+            className="hidden sm:block h-4 w-auto opacity-85"
+          />
+          <span className="tracking-wide font-mono text-xs uppercase">Portofolio 2026</span>
         </div>
 
-        {/* Main Asymmetric Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center my-auto py-2">
-          {/* Left Column — Wide Canva-Matched Display Typography */}
+        {/* Main Asymmetric Dense Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+          {/* Left Column — Wide Canva-Matched Display Typography + Dense Quick Controls */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+            transition={{ type: 'spring', stiffness: 110, damping: 20 }}
             className="lg:col-span-7 flex flex-col items-start"
           >
-            <div className="flex flex-wrap items-center gap-3 mb-4">
+            <div className="flex flex-wrap items-center gap-2.5 mb-3">
               <span className="px-3.5 py-1.5 rounded-full bg-[#CC5731] text-white font-display text-[11px] font-bold tracking-wider uppercase">
                 {PROFILE.tagline}
               </span>
               <span
-                className="text-lg sm:text-xl font-medium tracking-widest text-[#F7F4EE]/85"
+                className="text-lg sm:text-xl font-medium tracking-widest text-[#F7F4EE]/90"
                 style={{ fontFamily: 'var(--font-cjk)' }}
               >
                 {PROFILE.chineseName}
               </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[10px] font-semibold text-[#E59856]">
+                <img src="/logos/googlegemini.svg" alt="" className="w-3.5 h-3.5 object-contain" />
+                <span>Gemini Neon / Carbon</span>
+              </span>
             </div>
 
-            <h1 className="font-display text-[clamp(2.35rem,6.2vw,4.9rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[#F7F4EE]">
+            <h1 className="font-display text-[clamp(2.35rem,6vw,4.7rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[#F7F4EE]">
               EVID
               <br />
               WIJAYA
             </h1>
 
-            <p className="mt-4 text-base sm:text-xl font-semibold text-[#F7F4EE]/92 max-w-xl leading-snug">
+            <p className="mt-3 text-base sm:text-xl font-semibold text-[#F7F4EE]/95 max-w-xl leading-snug">
               {PROFILE.roleHeadline}
             </p>
 
-            <p className="mt-2.5 text-sm sm:text-base text-[#A3BBC6] max-w-lg leading-relaxed">
-              Bangun web &amp; aplikasi produksi sekaligus edit video media sosial bertenaga{' '}
-              <span className="text-[#F7F4EE] font-semibold">Gemini Neon / Carbon</span>.
+            <p className="mt-2 text-sm text-[#A3BBC6] max-w-lg leading-relaxed">
+              Bangun web company profile &amp; sistem SaaS produksi sekaligus edit video Reels/TikTok{' '}
+              <span className="text-[#F7F4EE] font-semibold">A-Roll + B-Roll Animasi</span> atau{' '}
+              <span className="text-[#F7F4EE] font-semibold">Full Animation</span>.
             </p>
 
-            {/* Instagram Story Highlights Strip */}
-            <div className="mt-7 w-full">
-              <div className="flex items-center justify-between max-w-md mb-2.5">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A3BBC6]">
+            {/* Instagram Story Highlights Strip (Using real Reels & Live App thumbnails) */}
+            <div className="mt-5 w-full rounded-2xl bg-white/[0.05] border border-white/12 p-3 sm:p-4 backdrop-blur-sm">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#A3BBC6]">
                   Quick Review · Buka Seperti IG Story
                 </span>
-                <span className="font-mono text-[11px] text-[#E59856] font-semibold tabular-nums">
+                <span className="font-mono text-[10px] sm:text-[11px] text-[#E59856] font-bold tabular-nums shrink-0">
                   {STORY_SLIDES.length} Slides
                 </span>
               </div>
-              <div className="flex items-center gap-3.5 overflow-x-auto pb-1">
+              <div className="grid grid-cols-5 sm:flex sm:items-center gap-1.5 sm:gap-3.5">
                 {STORY_HIGHLIGHTS.map((item) => (
                   <button
                     key={item.label}
                     type="button"
                     onClick={() => onOpenStory(item.slideIdx)}
-                    className="group shrink-0 flex flex-col items-center gap-1.5 min-w-[60px]"
+                    className="group flex flex-col items-center gap-1"
                   >
-                    <span className="w-15 h-15 sm:w-16 sm:h-16 rounded-full p-[2.5px] ig-story-ring group-hover:scale-105 active:scale-95 transition-transform">
-                      <span className="w-full h-full rounded-full bg-[#071E2B] p-[2.5px] flex items-center justify-center overflow-hidden">
+                    <span className="w-12 h-12 sm:w-15 sm:h-15 rounded-full p-[2px] sm:p-[2.5px] ig-story-ring group-hover:scale-105 active:scale-95 transition-transform">
+                      <span className="w-full h-full rounded-full bg-[#071E2B] p-[2px] flex items-center justify-center overflow-hidden">
                         <img
                           src={item.img}
                           alt={`Story ${item.label}`}
-                          className={`w-full h-full rounded-full ${
-                            item.isIcon ? 'object-contain bg-[#F6F2EB] p-1.5' : 'object-cover'
-                          }`}
+                          className="w-full h-full rounded-full object-cover object-top"
                         />
                       </span>
                     </span>
-                    <span className="text-[11px] font-medium text-[#F7F4EE]/85 group-hover:text-[#E59856] transition-colors">
+                    <span className="text-[10px] sm:text-[11px] font-medium text-[#F7F4EE]/90 group-hover:text-[#E59856] transition-colors truncate max-w-full">
                       {item.label}
                     </span>
                   </button>
@@ -111,76 +140,106 @@ export default function HeroSection({ onOpenStory }: HeroSectionProps) {
               </div>
             </div>
 
-            {/* Single Primary CTA + Clean Secondary Download */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            {/* Action Buttons: Story + Multi-Step Booking Wizard + CV Download */}
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => onOpenStory(0)}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#CC5731] hover:bg-[#B04422] active:scale-[0.98] text-white font-bold text-sm transition min-h-[48px]"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#CC5731] hover:bg-[#B04422] active:scale-[0.98] text-white font-bold text-xs sm:text-sm transition min-h-[46px]"
               >
-                <Play className="w-4 h-4 fill-current" />
-                <span>Mulai Quick Review Story</span>
+                <Play className="w-4 h-4 fill-current shrink-0" />
+                <span>Quick Review Story</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onOpenBooking()}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#F6F2EB] hover:bg-[#E59856] hover:text-white text-[#131A20] font-bold text-xs sm:text-sm transition min-h-[46px]"
+              >
+                <CalendarCheck2 className="w-4 h-4 shrink-0" />
+                <span>Booking Paket</span>
               </button>
 
               <a
                 href={PROFILE.cvPdfUrl}
                 download="EVID_WIJAYA_CV_2026.pdf"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-white/28 hover:border-white/60 hover:bg-white/8 text-[#F7F4EE] font-semibold text-sm transition min-h-[48px]"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-white/28 hover:border-white/60 hover:bg-white/10 text-[#F7F4EE] font-semibold text-xs sm:text-sm transition min-h-[46px]"
               >
-                <Download className="w-4 h-4" />
-                <span>Unduh CV 2026</span>
+                <Download className="w-4 h-4 shrink-0" />
+                <span>CV 2026</span>
               </a>
             </div>
           </motion.div>
 
-          {/* Right Column — Canva Framed Studio Portrait */}
+          {/* Right Column — Video 3 Halftone Dot-Matrix Portrait + Exact Canva Slide 1 Rose & Hand Cutouts */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.12 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.1 }}
             className="lg:col-span-5 flex flex-col items-center lg:items-end"
           >
             <div className="relative w-full max-w-[390px]">
-              {/* Crisp White-Bordered Portrait Frame (direct visual callback to Canva Slide 1) */}
-              <div className="rounded-[2rem] border-2 border-white/85 overflow-hidden bg-[#5A0E16] aspect-[4/4.4] shadow-[0_30px_70px_-24px_rgba(3,10,16,0.75)]">
-                <img
-                  src={PROFILE.avatarStudio}
-                  alt="Potret Studio Evid Wijaya"
-                  className="w-full h-full object-cover object-top"
-                  loading="eager"
-                />
-              </div>
+              {/* Signature Canva Slide 1 Halftone Rose Cutout (Top-Right overlap) */}
+              <motion.img
+                src={COLLAGE_ASSETS.rose}
+                alt=""
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 0.85, rotate: -10 }}
+                animate={{ opacity: 1, scale: 1, rotate: 6 }}
+                transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.25 }}
+                className="pointer-events-none select-none absolute -top-7 -right-5 sm:-right-7 z-20 w-24 sm:w-28 h-auto drop-shadow-[0_14px_22px_rgba(4,16,24,0.55)]"
+              />
 
-              {/* Clean Below-Frame Caption Bar (No text overlapping face!) */}
-              <div className="mt-4 flex items-center justify-between gap-3 px-1">
+              {/* Signature Canva Slide 1 Halftone Reaching Hand Cutout (Bottom-Left frame overlap) */}
+              <motion.img
+                src={COLLAGE_ASSETS.hand}
+                alt=""
+                aria-hidden="true"
+                initial={{ opacity: 0, y: 18, rotate: -6 }}
+                animate={{ opacity: 1, y: 0, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 110, damping: 18, delay: 0.3 }}
+                className="pointer-events-none select-none absolute bottom-14 sm:bottom-14 -left-7 sm:-left-10 z-20 w-22 sm:w-26 h-auto drop-shadow-[0_16px_24px_rgba(4,16,24,0.55)]"
+              />
+
+              {/* Video 3 Interactive 2.5D Halftone Dot-Matrix Portrait Canvas */}
+              <HalftonePortraitCanvas
+                src={PROFILE.avatarStudio}
+                alt="Potret Studio Evid Wijaya"
+              />
+
+              {/* Dense Below-Frame Caption Bar (No text overlapping face or hand!) */}
+              <div className="mt-3.5 px-1 flex items-center justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A3BBC6]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A3BBC6]">
                     {PROFILE.location}
                   </p>
                   <p className="text-xs sm:text-sm font-semibold text-[#F7F4EE] mt-0.5">
-                    Developer · Content Editor · Graphic Designer
+                    Developer · AI Editor · Graphic Designer
                   </p>
                 </div>
                 <a
-                  href="#ratecard"
-                  aria-label="Lihat Ratecard Layanan"
-                  className="shrink-0 w-12 h-12 rounded-2xl border border-white/30 hover:bg-[#CC5731] hover:border-[#CC5731] flex items-center justify-center text-[#F7F4EE] transition"
+                  href="#tour"
+                  aria-label="Lanjut ke Alur Kerja Studio"
+                  className="shrink-0 w-11 h-11 rounded-2xl border border-white/30 hover:bg-[#CC5731] hover:border-[#CC5731] flex items-center justify-center text-[#F7F4EE] transition"
                 >
-                  <ArrowDownRight className="w-6 h-6" />
+                  <ArrowDownRight className="w-5 h-5" />
                 </a>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Bottom Verified Metrics Strip (100% factual from CV & GitHub) */}
-        <div className="pt-6 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        {/* Compact Bottom Verified Metrics Strip (100% factual from CV & GitHub) */}
+        <div className="pt-5 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
           {VERIFIED_METRICS.map((m) => (
-            <div key={m.label}>
-              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#F7F4EE] tabular-nums">
+            <div
+              key={m.label}
+              className="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-3"
+            >
+              <div className="font-display text-xl sm:text-2xl font-extrabold text-[#F7F4EE] tabular-nums">
                 {m.value}
               </div>
-              <div className="text-xs sm:text-sm font-semibold text-[#E59856] mt-0.5">{m.label}</div>
+              <div className="text-xs font-semibold text-[#E59856] mt-0.5">{m.label}</div>
               <div className="font-mono text-[10px] uppercase tracking-wider text-[#A3BBC6] mt-0.5">
                 {m.source}
               </div>

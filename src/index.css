@@ -63,9 +63,19 @@
     radial-gradient(36% 36% at 82% 24%, rgba(229, 152, 86, 0.12) 0%, transparent 65%);
 }
 
-/* Warm Studio Paper Surface (nadi. warmth + Canva white card clarity) */
+/* Warm Studio Paper Surface (nadi. warmth + tactile editorial zine dot texture) */
 .surface-cream {
   background-color: #F6F2EB;
+  background-image:
+    radial-gradient(rgba(19, 26, 32, 0.065) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.surface-stone {
+  background-color: #EFE9DF;
+  background-image:
+    radial-gradient(rgba(19, 26, 32, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 /* Authentic Instagram Story Ring Gradient (calibrated to Evid's warm terracotta-amber brand) */

@@ -39,3 +39,34 @@ export function buildStoryReplyUrl(slideTitle: string, message: string): string 
     : `Halo Evid, saya baru lihat Quick Review Story "${safeSlide}" di portofoliomu dan ingin diskusi!`
   return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }
+
+export function buildOrderTicketWhatsAppUrl(params: {
+  categoryLabel: string
+  packageName: string
+  price: string
+  formatOption?: string
+  clientName: string
+  timeline: string
+  brief: string
+}): string {
+  const safeCat = sanitizeField(params.categoryLabel, 80)
+  const safePkg = sanitizeField(params.packageName, 100)
+  const safePrice = sanitizeField(params.price, 40)
+  const safeFormat = params.formatOption ? sanitizeField(params.formatOption, 100) : ''
+  const safeClient = sanitizeField(params.clientName, 80) || 'Calon Klien'
+  const safeTimeline = sanitizeField(params.timeline, 60) || 'Fleksibel'
+  const safeBrief = sanitizeField(params.brief, MAX_NOTE_LEN) || 'Brief akan didiskusikan via chat.'
+
+  const lines = [
+    `Halo Evid (@epidoey), saya ingin booking layanan:`,
+    `• Layanan: ${safeCat}`,
+    `• Paket: ${safePkg} (${safePrice})`,
+    ...(safeFormat ? [`• Format: ${safeFormat}`] : []),
+    `• Nama / Brand: ${safeClient}`,
+    `• Target Tayang: ${safeTimeline}`,
+    `• Ringkasan Brief: ${safeBrief}`,
+    `• Termasuk Gratis 4x Tiket Revisi (minor).`,
+  ].join('\n')
+
+  return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`
+}
