@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowDownRight, CalendarCheck2, Download, Play } from 'lucide-react'
+import { ArrowDownRight, CalendarCheck2, Play } from 'lucide-react'
 import { COLLAGE_ASSETS, PROFILE, VERIFIED_METRICS } from '../data/portfolio'
 import { useLanguage } from '../i18n/LanguageContext'
 import CountUpMetric from './CountUpMetric'
@@ -21,6 +21,37 @@ const STORY_HIGHLIGHT_MEDIA = [
   { slideIdx: 5, img: '/projects/star-champs.webp' },
   { slideIdx: 7, img: PROFILE.avatarCandid },
 ]
+
+const HERO_SOCIAL_LINKS = [
+  {
+    name: 'LinkedIn',
+    href: PROFILE.linkedinUrl,
+    logo: '/logos/linkedin.svg',
+    whitePlate: false,
+    external: true,
+  },
+  {
+    name: 'Instagram',
+    href: PROFILE.instagramUrl,
+    logo: '/logos/instagram.svg',
+    whitePlate: false,
+    external: true,
+  },
+  {
+    name: 'GitHub',
+    href: PROFILE.githubUrl,
+    logo: '/logos/github.svg',
+    whitePlate: true,
+    external: true,
+  },
+  {
+    name: 'Email',
+    href: `mailto:${PROFILE.email}`,
+    logo: '/logos/gmail.svg',
+    whitePlate: false,
+    external: false,
+  },
+] as const
 
 const HERO_PARALLAX_STICKERS: CollageStickerSpec[] = [
   {
@@ -173,15 +204,35 @@ export default function HeroSection({ onOpenStory, onOpenBooking }: HeroSectionP
                 <CalendarCheck2 className="w-4 h-4 shrink-0" />
                 <ScrambleText text={t.hero.ctaBooking} />
               </button>
+            </div>
 
-              <a
-                href={PROFILE.cvPdfUrl}
-                download="EVID_WIJAYA_CV_2026.pdf"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-white/28 hover:border-white/60 hover:bg-white/10 text-[#F7F4EE] font-semibold text-xs sm:text-sm transition min-h-[46px]"
-              >
-                <Download className="w-4 h-4 shrink-0" />
-                <ScrambleText text={t.hero.ctaCv} />
-              </a>
+            {/* Social Media Logos Strip (LinkedIn, Instagram, GitHub, Email) */}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A3BBC6] mr-1">
+                <ScrambleText text={t.hero.socialLabel} />
+              </span>
+              {HERO_SOCIAL_LINKS.map((soc) => (
+                <a
+                  key={soc.name}
+                  href={soc.href}
+                  target={soc.external ? '_blank' : undefined}
+                  rel={soc.external ? 'noopener noreferrer' : undefined}
+                  aria-label={soc.name}
+                  title={soc.name}
+                  className="group inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.16] border border-white/14 hover:border-[#E59856]/60 text-xs font-semibold text-[#F7F4EE] transition min-h-[38px]"
+                >
+                  <span
+                    className={`w-4 h-4 flex items-center justify-center shrink-0 ${
+                      soc.whitePlate ? 'rounded-full bg-white p-[2px]' : ''
+                    }`}
+                  >
+                    <img src={soc.logo} alt="" className="w-full h-full object-contain" />
+                  </span>
+                  <span className="text-[11px] text-[#F7F4EE]/90 group-hover:text-white">
+                    {soc.name}
+                  </span>
+                </a>
+              ))}
             </div>
           </motion.div>
 

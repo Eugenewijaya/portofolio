@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   ChevronLeft,
   ChevronRight,
-  Download,
   Heart,
   Pause,
   Play,
@@ -19,7 +18,7 @@ import {
 } from '../data/portfolio'
 import { useLanguage } from '../i18n/LanguageContext'
 import type { StorySlideTranslation, TranslationDictionary } from '../i18n/schema'
-import { buildStoryReplyUrl, buildWhatsAppOrderUrl } from '../lib/contact'
+import { buildEmailOrderUrl, buildStoryReplyUrl } from '../lib/contact'
 import ScrambleText from './ScrambleText'
 
 interface StoryModeModalProps {
@@ -158,7 +157,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
   const handleReplySubmit = (e: FormEvent) => {
     e.preventDefault()
     const url = buildStoryReplyUrl(slideLoc?.title ?? slide.title, replyText)
-    window.open(url, '_blank', 'noopener,noreferrer')
+    window.location.href = url
     setReplyText('')
   }
 
@@ -343,7 +342,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
         <div className="relative z-30 px-3.5 pb-4 pt-2 flex items-center gap-2">
           <form onSubmit={handleReplySubmit} className="flex-1 flex items-center gap-2">
             <label htmlFor="story-reply-input" className="sr-only">
-              Kirim balasan ke WhatsApp
+              Kirim balasan ke Email
             </label>
             <input
               id="story-reply-input"
@@ -361,7 +360,7 @@ export default function StoryModeModal({ isOpen, initialSlide, onClose }: StoryM
             />
             <button
               type="submit"
-              aria-label="Kirim balasan ke WhatsApp"
+              aria-label="Kirim balasan ke Email"
               className="shrink-0 w-10 h-10 rounded-full bg-[#CC5731] hover:bg-[#B04422] text-white flex items-center justify-center transition"
             >
               <Send className="w-4 h-4" />
@@ -590,12 +589,10 @@ function StorySlideVisual({
             </div>
           </div>
           <a
-            href={buildWhatsAppOrderUrl('Paket AI Editor Social Media', 'Rp 1,6jt / Rp 185rb')}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={buildEmailOrderUrl('Paket AI Editor Social Media', 'Rp 1,6jt / Rp 185rb')}
             className="pointer-events-auto w-full py-3 rounded-full bg-white text-[#131A20] font-bold text-xs flex items-center justify-center gap-2"
           >
-            <img src="/logos/whatsapp.svg" alt="" className="w-4 h-4" />
+            <img src="/logos/gmail.svg" alt="" className="w-4 h-4" />
             <ScrambleText text={t.story.videoWaCta} />
           </a>
         </div>
@@ -639,12 +636,10 @@ function StorySlideVisual({
             </div>
           </div>
           <a
-            href={buildWhatsAppOrderUrl('Jasa Web Company Profile', 'Rp 500rb / Rp 300rb')}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={buildEmailOrderUrl('Jasa Web Company Profile', 'Rp 500rb / Rp 300rb')}
             className="pointer-events-auto w-full py-3 rounded-full bg-[#CC5731] text-white font-bold text-xs flex items-center justify-center gap-2"
           >
-            <img src="/logos/whatsapp.svg" alt="" className="w-4 h-4" />
+            <img src="/logos/gmail.svg" alt="" className="w-4 h-4" />
             <ScrambleText text={t.story.webWaCta} />
           </a>
         </div>
@@ -705,22 +700,21 @@ function StorySlideVisual({
           </div>
           <div className="pointer-events-auto flex flex-col gap-2.5 pt-1">
             <a
-              href={buildWhatsAppOrderUrl('Kolaborasi / Ratecard', 'Diskusi Brief')}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={buildEmailOrderUrl('Kolaborasi / Ratecard', 'Diskusi Brief')}
               className="w-full py-3.5 rounded-full bg-[#071E2B] hover:bg-[#131A20] text-white font-bold text-xs flex items-center justify-center gap-2"
             >
-              <img src="/logos/whatsapp.svg" alt="" className="w-4 h-4" />
+              <img src="/logos/gmail.svg" alt="" className="w-4 h-4" />
               <span>
-                <ScrambleText text={t.story.ctaWaPrefix} /> ({PROFILE.whatsappDisplay})
+                <ScrambleText text={t.story.ctaWaPrefix} /> ({PROFILE.email})
               </span>
             </a>
             <a
-              href={PROFILE.cvPdfUrl}
-              download="EVID_WIJAYA_CV_2026.pdf"
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full py-3 rounded-full bg-white text-[#131A20] font-bold text-xs flex items-center justify-center gap-2"
             >
-              <Download className="w-4 h-4" />
+              <img src="/logos/linkedin.svg" alt="" className="w-4 h-4" />
               <ScrambleText text={t.story.ctaCvBtn} />
             </a>
             <button

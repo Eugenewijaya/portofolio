@@ -71,6 +71,7 @@ export interface TranslationDictionary {
     ctaStory: string
     ctaBooking: string
     ctaCv: string
+    socialLabel: string
     portraitHintHalftone: string
     portraitHintPhoto: string
     portraitBtnMatrix: string

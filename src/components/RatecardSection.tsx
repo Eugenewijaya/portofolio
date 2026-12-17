@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import { COLLAGE_ASSETS, COOPERATION_STEPS, RATECARDS } from '../data/portfolio'
 import { useLanguage } from '../i18n/LanguageContext'
-import { buildWhatsAppOrderUrl } from '../lib/contact'
+import { buildEmailOrderUrl } from '../lib/contact'
 import LottieVisual from './LottieVisual'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
 import ScrambleText from './ScrambleText'
@@ -134,7 +134,7 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
                     const pkgBadge = pkgLoc?.badge ?? pkg.badge
                     const pkgNote = pkgLoc?.priceNote ?? pkg.priceNote
                     const pkgHighlights = pkgLoc?.highlights ?? pkg.highlights
-                    const waLabel = pkgLoc?.whatsappLabel ?? pkg.whatsappLabel
+                    const orderLabel = pkgLoc?.whatsappLabel ?? pkg.whatsappLabel
 
                     return (
                       <motion.div
@@ -207,7 +207,7 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
                             </ul>
                           </div>
 
-                          {/* Dual Action: Interactive Booking Wizard + Direct WhatsApp */}
+                          {/* Dual Action: Interactive Booking Wizard + Direct Email */}
                           <div className="mt-5 flex items-center gap-2">
                             <button
                               type="button"
@@ -223,9 +223,7 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
                             </button>
 
                             <a
-                              href={buildWhatsAppOrderUrl(waLabel, pkg.price)}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              href={buildEmailOrderUrl(orderLabel, pkg.price)}
                               aria-label={`${t.ratecard.directWaTitle} — ${pkgName}`}
                               title={t.ratecard.directWaTitle}
                               className={`shrink-0 inline-flex items-center justify-center gap-1 px-3.5 py-3 rounded-full text-xs font-bold transition min-h-[46px] border ${
@@ -235,7 +233,7 @@ export default function RatecardSection({ onOpenBooking }: RatecardSectionProps)
                               }`}
                             >
                               <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center p-0.5">
-                                <img src="/logos/whatsapp.svg" alt="" className="w-full h-full" />
+                                <img src="/logos/gmail.svg" alt="" className="w-full h-full" />
                               </span>
                               <ArrowUpRight className="w-3.5 h-3.5" />
                             </a>

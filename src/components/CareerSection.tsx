@@ -1,9 +1,8 @@
-import { Award, ChevronRight, Download } from 'lucide-react'
+import { Award, ChevronRight } from 'lucide-react'
 import {
   CERTIFICATIONS,
   COLLAGE_ASSETS,
   PARTNER_LOGOS,
-  PROFILE,
 } from '../data/portfolio'
 import { useLanguage } from '../i18n/LanguageContext'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
@@ -37,24 +36,13 @@ export default function CareerSection() {
       <PaperCollageLayer stickers={CAREER_STICKERS} />
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-8">
-          <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
-              <ScrambleText text={t.career.eyebrow} />
-            </p>
-            <h2 className="font-display text-[clamp(1.65rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.03em] leading-[1.05] mt-1.5">
-              <ScrambleText text={t.career.title} />
-            </h2>
-          </div>
-
-          <a
-            href={PROFILE.cvPdfUrl}
-            download="EVID_WIJAYA_CV_2026.pdf"
-            className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#131A20] hover:bg-[#CC5731] text-[#F7F4EE] text-xs font-bold transition min-h-[42px]"
-          >
-            <Download className="w-4 h-4" />
-            <ScrambleText text={t.career.downloadCvBtn} />
-          </a>
+        <div className="mb-7 sm:mb-8">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#CC5731]">
+            <ScrambleText text={t.career.eyebrow} />
+          </p>
+          <h2 className="font-display text-[clamp(1.65rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.03em] leading-[1.05] mt-1.5">
+            <ScrambleText text={t.career.title} />
+          </h2>
         </div>
 
         {/* Dense Asymmetric Split: Career Timeline (7) + Certs, Real Partner Logos & Bucket-Hat Collage (5) */}

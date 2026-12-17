@@ -1,5 +1,4 @@
-export const CONTACT_WHATSAPP_NUMBER = '6289526090649'
-export const CONTACT_EMAIL = 'evidwijaya@gmail.com'
+export const CONTACT_EMAIL = 'evidhuang@gmail.com'
 
 const MAX_FIELD_LEN = 120
 const MAX_NOTE_LEN = 500
@@ -8,39 +7,54 @@ export function sanitizeField(value: string, maxLen = MAX_FIELD_LEN): string {
   return value.replace(/[\r\n\t]+/g, ' ').trim().slice(0, maxLen)
 }
 
-export function buildWhatsAppOrderUrl(packageName: string, priceLabel: string): string {
-  const safePkg = sanitizeField(packageName, 140)
-  const safePrice = sanitizeField(priceLabel, 60)
-  const text = `Hai Evid! Aku habis lihat portofoliomu dan tertarik ngobrol soal ${safePkg} (${safePrice}). Brief singkatnya udah ada, boleh diskusi bentar?`
-  return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+function buildMailtoUrl(subject: string, body: string): string {
+  const safeSubject = sanitizeField(subject, 140)
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(safeSubject)}&body=${encodeURIComponent(body)}`
 }
 
-export function buildWhatsAppBriefUrl(params: {
+export function buildEmailOrderUrl(packageName: string, priceLabel: string): string {
+  const safePkg = sanitizeField(packageName, 140)
+  const safePrice = sanitizeField(priceLabel, 60)
+  const subject = `[Portofolio] Diskusi ${safePkg} (${safePrice})`
+  const body = [
+    `Hai Evid!`,
+    '',
+    `Aku habis lihat portofoliomu di evidwijaya.com dan tertarik ngobrol soal ${safePkg} (${safePrice}).`,
+    `Brief singkatnya udah ada, boleh diskusi bentar?`,
+  ].join('\n')
+  return buildMailtoUrl(subject, body)
+}
+
+export function buildEmailBriefUrl(params: {
   name: string
   service: string
   message: string
 }): string {
   const safeName = sanitizeField(params.name, 80) || 'Teman Baru'
   const safeService = sanitizeField(params.service, 100) || 'Ngobrol Proyek / Kolaborasi'
-  const safeMsg = sanitizeField(params.message, MAX_NOTE_LEN) || 'Hai Evid, yuk ngobrol sebentar soal proyek atau kerja sama.'
-  const lines = [
+  const safeMsg =
+    sanitizeField(params.message, MAX_NOTE_LEN) ||
+    'Hai Evid, yuk ngobrol sebentar soal proyek atau kerja sama.'
+  const subject = `[Brief] ${safeService} — ${safeName}`
+  const body = [
     `Hai Evid (@epidoey), aku ${safeName}.`,
     `Topik / Layanan: ${safeService}`,
     `Cerita singkatnya: ${safeMsg}`,
   ].join('\n')
-  return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`
+  return buildMailtoUrl(subject, body)
 }
 
 export function buildStoryReplyUrl(slideTitle: string, message: string): string {
   const safeSlide = sanitizeField(slideTitle, 80)
   const safeMsg = sanitizeField(message, 280)
-  const text = safeMsg
+  const subject = `[Cerita Singkat] ${safeSlide}`
+  const body = safeMsg
     ? `Hai Evid, habis lihat bagian "${safeSlide}": ${safeMsg}`
     : `Hai Evid, baru selesai baca "${safeSlide}" di portofoliomu—yuk ngobrol!`
-  return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+  return buildMailtoUrl(subject, body)
 }
 
-export function buildOrderTicketWhatsAppUrl(params: {
+export function buildOrderTicketEmailUrl(params: {
   categoryLabel: string
   packageName: string
   price: string
@@ -55,9 +69,11 @@ export function buildOrderTicketWhatsAppUrl(params: {
   const safeFormat = params.formatOption ? sanitizeField(params.formatOption, 100) : ''
   const safeClient = sanitizeField(params.clientName, 80) || 'Teman Baru'
   const safeTimeline = sanitizeField(params.timeline, 60) || 'Fleksibel'
-  const safeBrief = sanitizeField(params.brief, MAX_NOTE_LEN) || 'Nanti kita obrolin detailnya di chat ya.'
+  const safeBrief =
+    sanitizeField(params.brief, MAX_NOTE_LEN) || 'Nanti kita obrolin detailnya lewat email ya.'
 
-  const lines = [
+  const subject = `[Tiket Order] ${safePkg} (${safePrice}) — ${safeClient}`
+  const body = [
     `Hai Evid (@epidoey), aku habis susun tiket order di portofoliomu:`,
     `• Layanan: ${safeCat}`,
     `• Paket: ${safePkg} (${safePrice})`,
@@ -68,5 +84,6 @@ export function buildOrderTicketWhatsAppUrl(params: {
     `• Termasuk Gratis 4x Tiket Revisi (minor).`,
   ].join('\n')
 
-  return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`
+  return buildMailtoUrl(subject, body)
 }
+

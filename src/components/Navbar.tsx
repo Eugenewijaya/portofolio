@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarCheck2, Download, Menu, Play, X } from 'lucide-react'
+import { CalendarCheck2, Menu, Play, X } from 'lucide-react'
 import { CHAPTERS, PROFILE } from '../data/portfolio'
 import { useLanguage } from '../i18n/LanguageContext'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -94,16 +94,6 @@ export default function Navbar({ activeSection, onOpenStory, onOpenBooking }: Na
             <ScrambleText text={t.nav.bookingBtn} />
           </button>
 
-          <a
-            href={PROFILE.cvPdfUrl}
-            download="EVID_WIJAYA_CV_2026.pdf"
-            aria-label="Unduh CV PDF 2026"
-            className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/18 text-[#F7F4EE] text-xs font-semibold border border-white/15 transition min-h-[40px]"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <ScrambleText text={t.nav.cvBtn} />
-          </a>
-
           {/* Dedicated Top-Right Language Switcher (ID | EN | 中文) */}
           <LanguageSwitcher />
 
@@ -140,22 +130,27 @@ export default function Navbar({ activeSection, onOpenStory, onOpenBooking }: Na
               type="button"
               onClick={() => {
                 setMobileOpen(false)
+                onOpenStory(0)
+              }}
+              className="py-2.5 rounded-xl bg-[#CC5731] text-white text-xs font-bold min-h-[42px] inline-flex items-center justify-center gap-1.5"
+            >
+              <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+              <ScrambleText text={t.nav.storyBtn} />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false)
                 onOpenBooking()
               }}
               className="py-2.5 rounded-xl bg-[#F6F2EB] text-[#131A20] text-xs font-bold min-h-[42px]"
             >
               <ScrambleText text={t.nav.bookingFull} />
             </button>
-            <a
-              href={PROFILE.cvPdfUrl}
-              download="EVID_WIJAYA_CV_2026.pdf"
-              className="py-2.5 rounded-xl bg-white/10 text-[#F7F4EE] text-xs font-bold text-center min-h-[42px] flex items-center justify-center"
-            >
-              <ScrambleText text={t.nav.downloadCvFull} />
-            </a>
           </div>
         </div>
       )}
     </header>
   )
 }
+

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { RATECARDS } from '../data/portfolio'
 import { useLanguage } from '../i18n/LanguageContext'
-import { buildOrderTicketWhatsAppUrl } from '../lib/contact'
+import { buildOrderTicketEmailUrl } from '../lib/contact'
 import ScrambleText from './ScrambleText'
 
 export interface BookingPreset {
@@ -32,7 +32,7 @@ const STEP_NUMS = ['01', '02', '03', '04'] as const
 /**
  * Multi-step interactive booking wizard inspired directly by reference video 1 (nadi., 00:40-01:00):
  * Dark Ocean step tracker sidebar on the left + clean interactive form stage on the right,
- * producing an instant formatted WhatsApp booking ticket with 4x Minor Revision guarantee.
+ * producing an instant formatted Email booking ticket with 4x Minor Revision guarantee.
  */
 export default function OrderWizardModal({ isOpen, preset, onClose }: OrderWizardModalProps) {
   const { t } = useLanguage()
@@ -88,7 +88,7 @@ export default function OrderWizardModal({ isOpen, preset, onClose }: OrderWizar
     setPackageId(cat.packages[0].id)
   }
 
-  const whatsappUrl = buildOrderTicketWhatsAppUrl({
+  const emailTicketUrl = buildOrderTicketEmailUrl({
     categoryLabel: catTitle,
     packageName: pkgName,
     price: currentPkg.price,
@@ -567,13 +567,11 @@ export default function OrderWizardModal({ isOpen, preset, onClose }: OrderWizar
               </button>
             ) : (
               <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={emailTicketUrl}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#CC5731] hover:bg-[#B04422] text-white text-xs sm:text-sm font-bold transition min-h-[44px]"
               >
                 <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center p-0.5 shrink-0">
-                  <img src="/logos/whatsapp.svg" alt="" className="w-full h-full" />
+                  <img src="/logos/gmail.svg" alt="" className="w-full h-full" />
                 </span>
                 <ScrambleText text={t.wizard.sendWaBtn} />
                 <ArrowUpRight className="w-4 h-4 shrink-0" />

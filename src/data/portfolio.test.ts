@@ -59,7 +59,6 @@ describe('portfolio data integrity & local asset existence', () => {
     const paths = [
       PROFILE.avatarStudio,
       PROFILE.avatarCandid,
-      PROFILE.cvPdfUrl,
       ...Object.values(COLLAGE_ASSETS),
       ...BRAND_LOGOS.map((b) => b.file),
       ...DUAL_TRACKS.flatMap((t) => [t.illustration, t.lottiePath, ...t.logos]),
@@ -81,6 +80,18 @@ describe('portfolio data integrity & local asset existence', () => {
       const fullPath = resolve(publicDir, assetPath.replace(/^\//, ''))
       expect(existsSync(fullPath), `Missing local asset: ${assetPath}`).toBe(true)
     }
+
+    // Privacy check: public CV PDF must not be exposed on the live web
+    expect(existsSync(resolve(publicDir, 'EVID_WIJAYA_CV_2026.pdf'))).toBe(false)
+  })
+
+  it('protects personal privacy (uses evidhuang@gmail.com and exposes zero phone numbers)', () => {
+    expect(PROFILE.email).toBe('evidhuang@gmail.com')
+    const serialized = JSON.stringify({ PROFILE, STORY_SLIDES, DICT_ID, DICT_EN, DICT_ZH })
+    expect(serialized).not.toContain('6289526090649')
+    expect(serialized).not.toContain('0895 2609 0649')
+    expect(serialized).not.toContain('856-7822-903')
+    expect(serialized).not.toContain('evidwijaya@gmail.com')
   })
 
   it('has complete chapters, studio stations, full tech stack, roles, slides, projects & partner logos', () => {

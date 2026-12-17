@@ -1,8 +1,8 @@
 import { type FormEvent, useState } from 'react'
-import { ArrowUpRight, CalendarCheck2, Check, Copy, Download, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, CalendarCheck2, Check, Copy, ExternalLink } from 'lucide-react'
 import { COLLAGE_ASSETS, CREATIVE_PROOF, PROFILE } from '../data/portfolio'
 import { useLanguage } from '../i18n/LanguageContext'
-import { buildWhatsAppBriefUrl } from '../lib/contact'
+import { buildEmailBriefUrl } from '../lib/contact'
 import PaperCollageLayer, { type CollageStickerSpec } from './PaperCollageLayer'
 import ScrambleText from './ScrambleText'
 
@@ -48,12 +48,12 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
   const handleBriefSubmit = (e: FormEvent) => {
     e.preventDefault()
     const selectedOpt = t.contact.serviceOptions[serviceIdx] ?? t.contact.serviceOptions[0]
-    const url = buildWhatsAppBriefUrl({
+    const url = buildEmailBriefUrl({
       name,
       service: selectedOpt.value,
       message,
     })
-    window.open(url, '_blank', 'noopener,noreferrer')
+    window.location.href = url
   }
 
   return (
@@ -110,15 +110,6 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
 
                 <div className="flex flex-wrap justify-center sm:justify-start gap-2 pt-0.5">
                   <a
-                    href={PROFILE.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition min-h-[36px]"
-                  >
-                    <img src="/logos/instagram.svg" alt="" className="w-3.5 h-3.5" />
-                    <span>Instagram</span>
-                  </a>
-                  <a
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -126,6 +117,15 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                   >
                     <img src="/logos/linkedin.svg" alt="" className="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
+                  </a>
+                  <a
+                    href={PROFILE.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition min-h-[36px]"
+                  >
+                    <img src="/logos/instagram.svg" alt="" className="w-3.5 h-3.5" />
+                    <span>Instagram</span>
                   </a>
                   <a
                     href={PROFILE.githubUrl}
@@ -142,25 +142,21 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
               </div>
             </div>
 
-            {/* Direct Contact Rows */}
+            {/* Direct Contact Rows (Email Direct + Copy Email) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <a
-                href="https://wa.me/6289526090649"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${PROFILE.email}`}
                 className="flex items-center justify-between p-3.5 rounded-2xl bg-white/8 hover:bg-[#CC5731] border border-white/12 transition group"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center p-1 shrink-0">
-                    <img src="/logos/whatsapp.svg" alt="" className="w-full h-full" />
+                    <img src="/logos/gmail.svg" alt="" className="w-full h-full" />
                   </span>
                   <div className="min-w-0">
                     <div className="font-mono text-[10px] uppercase text-[#A3BBC6] group-hover:text-white/80">
                       <ScrambleText text={t.contact.whatsappLabel} />
                     </div>
-                    <div className="text-sm font-bold truncate tabular-nums">
-                      {PROFILE.whatsappDisplay}
-                    </div>
+                    <div className="text-sm font-bold truncate">{PROFILE.email}</div>
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -200,11 +196,12 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                 <ScrambleText text={t.contact.openWizardBtn} />
               </button>
               <a
-                href={PROFILE.cvPdfUrl}
-                download="EVID_WIJAYA_CV_2026.pdf"
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-[#131A20] hover:bg-[#E59856] hover:text-white text-xs font-bold transition min-h-[42px]"
               >
-                <Download className="w-4 h-4" />
+                <img src="/logos/linkedin.svg" alt="" className="w-4 h-4" />
                 <ScrambleText text={t.contact.cvBtn} />
               </a>
               <a
@@ -220,7 +217,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
             </div>
           </div>
 
-          {/* Right: Fast WhatsApp Brief Form */}
+          {/* Right: Fast Email Brief Form */}
           <div className="lg:col-span-6 rounded-[1.75rem] bg-[#F6F2EB] text-[#131A20] p-5 sm:p-7 shadow-2xl">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#CC5731]">
               <ScrambleText text={t.contact.formEyebrow} />
@@ -285,7 +282,7 @@ export default function ContactSection({ onOpenStory, onOpenBooking }: ContactSe
                 className="w-full py-3.5 px-6 rounded-full bg-[#CC5731] hover:bg-[#B04422] active:scale-[0.99] text-white font-display font-bold text-sm tracking-wide transition inline-flex items-center justify-center gap-2.5 min-h-[48px]"
               >
                 <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center p-1 shrink-0">
-                  <img src="/logos/whatsapp.svg" alt="" className="w-full h-full" />
+                  <img src="/logos/gmail.svg" alt="" className="w-full h-full" />
                 </span>
                 <ScrambleText text={t.contact.submitBtn} />
                 <ArrowUpRight className="w-4 h-4 shrink-0" />

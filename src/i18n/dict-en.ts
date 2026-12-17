@@ -46,6 +46,7 @@ export const DICT_EN: TranslationDictionary = {
     ctaStory: 'Quick Intro',
     ctaBooking: 'Book Package',
     ctaCv: 'CV 2026',
+    socialLabel: 'Find me on',
     portraitHintHalftone: 'Move cursor over portrait',
     portraitHintPhoto: 'Original Studio Portrait',
     portraitBtnMatrix: 'Dot-Matrix',
@@ -383,7 +384,7 @@ export const DICT_EN: TranslationDictionary = {
       'Need consistent social media videos or a clean company profile website? Here are my exact rates—every package includes ',
     subtitleStrong: 'Free 4x Revision Tickets',
     orderWizardBtn: 'Customize & Order',
-    directWaTitle: 'Direct WhatsApp chat',
+    directWaTitle: 'Send direct Email',
     categories: {
       video: {
         eyebrow: 'SERVICE 01 · CONTENT & MOTION',
@@ -581,15 +582,15 @@ export const DICT_EN: TranslationDictionary = {
     title: 'WORK WITH ME.',
     subtitle:
       "No pressure to commit right away—whether you're asking about video edits, a company website, or an open role on your team, my door is always open.",
-    fastResponse: 'Fastest reply on WhatsApp',
-    whatsappLabel: 'WhatsApp',
+    fastResponse: 'Fast replies via Email & LinkedIn',
+    whatsappLabel: 'Send Email',
     copyEmailLabel: 'Copy Email',
     copiedLabel: 'Email Copied!',
     openWizardBtn: 'Open Booking Wizard',
-    cvBtn: 'CV 2026 (PDF)',
+    cvBtn: 'LinkedIn',
     canvaBtn: 'Original Canva Deck',
     formEyebrow: 'DROP A QUICK NOTE',
-    formTitle: 'Tell Me What You Need — Straight to WhatsApp',
+    formTitle: 'Tell Me What You Need — Straight to Email',
     labelName: 'Your Name / Brand / Team',
     placeholderName: 'e.g. Alex — Studio Coffee / Tech Recruiter',
     labelService: 'What Shall We Talk About?',
@@ -618,7 +619,7 @@ export const DICT_EN: TranslationDictionary = {
     labelMessage: 'Quick Story / Initial Brief',
     placeholderMessage:
       'Keep it casual—share your rough idea, target timeline, or role details...',
-    submitBtn: 'Send & Start Chatting on WhatsApp',
+    submitBtn: 'Send Brief via Email',
     footerHosted: 'Hosted on Vercel.',
     footerStory: 'Play Quick Intro',
     footerTop: 'Back to Top ↑',
@@ -627,7 +628,7 @@ export const DICT_EN: TranslationDictionary = {
     badge: 'STUDIO BOOKING',
     title: "Let's Build Your Package & Brief",
     subtitle:
-      'Pick a service, choose your format, and send a neat booking ticket straight to my WhatsApp.',
+      'Pick a service, choose your format, and send a neat booking ticket straight to my email.',
     steps: ['Choose Service', 'Package & Style', 'Quick Brief', 'Order Ticket'],
     estimateLabel: 'Selected Estimate',
     guaranteeLabel: 'Free 4x Minor Revision Tickets',
@@ -657,10 +658,10 @@ export const DICT_EN: TranslationDictionary = {
     placeholderBriefVideo:
       'e.g. 12 skincare tip Reels, we already have talent A-roll footage, need animated B-roll & fast subtitles.',
     placeholderBriefWeb:
-      'e.g. Physiotherapy clinic company profile, 5 sections + WhatsApp booking button + location map.',
+      'e.g. Physiotherapy clinic company profile, 5 sections + contact CTA + location map.',
     step3Title: 'Your Booking Ticket Is Ready',
     step3Subtitle:
-      'Give your summary a quick glance, then tap below to send it straight to my WhatsApp.',
+      'Give your summary a quick glance, then tap below to send it straight to my email.',
     ticketHeader: 'BOOKING TICKET SUMMARY · @EPIDOEY',
     fieldService: 'Service',
     fieldPackage: 'Package',
@@ -669,14 +670,14 @@ export const DICT_EN: TranslationDictionary = {
     fieldClient: 'Client & Timeline',
     fieldBrief: 'Brief Summary',
     defaultClient: 'New Partner',
-    defaultBrief: "We'll chat through the details on WhatsApp.",
+    defaultBrief: "We'll chat through the details over email.",
     backBtn: 'Back',
     nextBtn: 'Continue',
-    sendWaBtn: 'Send Ticket to WhatsApp',
+    sendWaBtn: 'Send Ticket via Email',
     footerGuarantee: 'Free 4x Revision Tickets',
   },
   story: {
-    replyPlaceholder: 'Send a quick note to @epidoey...',
+    replyPlaceholder: 'Send a quick email note to @epidoey...',
     dualDevTitle: 'Web & App Dev',
     dualDevSub: 'Next.js · Cloud · Rust',
     dualEditTitle: 'AI Video Editor',
@@ -691,8 +692,8 @@ export const DICT_EN: TranslationDictionary = {
     webSourceName: 'Source Code Only',
     webSourceSub: 'Clean full source code ready for self-hosting · Free 4x Revisions',
     webWaCta: 'Order Company Profile Web',
-    ctaWaPrefix: 'Chat WhatsApp',
-    ctaCvBtn: 'Download CV PDF 2026',
+    ctaWaPrefix: 'Send Email',
+    ctaCvBtn: 'Connect on LinkedIn',
     ctaBackWeb: 'Explore Full Portfolio',
     slides: [
       {
@@ -716,7 +717,7 @@ export const DICT_EN: TranslationDictionary = {
         timeLabel: '5m',
         kicker: 'REAL TRACK RECORD',
         title: 'Verified Impact 2022–2026',
-        subtitle: '100% real numbers from daily work, CV, and live repos—zero fluff.',
+        subtitle: '100% real numbers from daily work and live repos—zero fluff.',
       },
       {
         ringLabel: 'Works',
@@ -754,7 +755,7 @@ export const DICT_EN: TranslationDictionary = {
         kicker: 'PROJECTS OR FULL-TIME · OPEN',
         title: "Let's Grab a Chat!",
         subtitle:
-          'Looking for a web/content partner or a versatile teammate? Ping me on WhatsApp or grab my CV.',
+          'Looking for a web/content partner or a versatile teammate? Drop me an email or connect on LinkedIn.',
       },
     ],
   },
