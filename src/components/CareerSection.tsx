@@ -92,7 +92,7 @@ export default function CareerSection() {
             ))}
           </div>
 
-          {/* Right Column: Certs + Real Slide-13 Partner Logos + Canva Slide 2 Evid Bucket-Hat Collage */}
+          {/* Right Column: Certs + Real Slide-13 Partner Logos */}
           <div className="lg:col-span-5 space-y-4">
             {/* Verified Certs */}
             <div className="rounded-2xl bg-white border border-[#131A20]/10 p-5">
@@ -170,38 +170,6 @@ export default function CareerSection() {
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Playful Canva Slide 2 Signature Card: Evid Bucket-Hat Cutout + Speech Bubble (Fills void organically!) */}
-            <div className="relative rounded-2xl bg-[#071E2B] text-[#F7F4EE] px-5 pt-5 pb-0 overflow-hidden border border-white/12 flex items-end justify-between gap-3 min-h-[175px]">
-              <img
-                src={COLLAGE_ASSETS.bokehGlow}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-10 -right-10 w-44 h-auto opacity-55"
-              />
-              <div className="relative z-10 pb-5 max-w-[58%]">
-                <div className="relative inline-block mb-2">
-                  <img
-                    src={COLLAGE_ASSETS.speechBubble}
-                    alt=""
-                    aria-hidden="true"
-                    className="w-44 h-auto"
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center pb-1 font-display text-[11px] font-extrabold text-[#131A20] tracking-tight">
-                    <ScrambleText text={t.career.bubbleText} />
-                  </span>
-                </div>
-                <p className="text-xs text-[#A3BBC6] leading-relaxed">
-                  <ScrambleText text={t.career.bubbleDesc} />
-                </p>
-              </div>
-              <img
-                src={COLLAGE_ASSETS.buckethat}
-                alt="Evid Wijaya mengenakan bucket hat"
-                className="relative z-10 w-28 sm:w-32 h-auto object-contain self-end shrink-0"
-                loading="lazy"
-              />
             </div>
           </div>
         </div>
